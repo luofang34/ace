@@ -111,6 +111,11 @@ impl Registry {
             .get(&(id.to_owned(), version.to_owned()))
             .map(Arc::as_ref)
     }
+
+    /// Iterate over registered authoritative analysis plugins in `(id, version)` order.
+    pub fn iter(&self) -> impl Iterator<Item = &Arc<dyn AnalysisPlugin>> {
+        self.plugins.values()
+    }
 }
 
 fn fast(spec: &PluginSpec) -> bool {

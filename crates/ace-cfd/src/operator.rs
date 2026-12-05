@@ -2,8 +2,9 @@ use crate::flux::{Convection, ausm, ausmdv, hllc, hlle, viscous};
 use crate::mesh::{Boundary, Face};
 use crate::vector::{Vector, add, dot, scale, sub};
 use crate::{CfdError, Conserved, IdealGas, Mesh, Primitive};
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 
+mod accessors;
 mod axial;
 mod axisymmetry;
 mod balance;
@@ -19,7 +20,7 @@ mod reconstruction;
 use reconstruction::{Gradient, reconstruct, reconstruct_curved, thermal_gradient};
 
 /// Heat entering a stationary isothermal wall; positive values heat the body.
-#[derive(Debug, Clone, Serialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct WallSample {
     /// Angular position from the stagnation axis in radians.
     pub theta: f64,

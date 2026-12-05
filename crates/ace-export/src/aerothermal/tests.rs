@@ -1,7 +1,9 @@
 use std::collections::BTreeMap;
 
 use ace_cfd::{FlowOperator, IdealGas, Mesh, Primitive, SolverConfig, SphereGrid, solve};
-use syspack::{MemoryPackageSource, SyspackManifest, VerifiedSyspack};
+use syspack::{
+    JointRecord, MemoryPackageSource, SubsystemManifest, SyspackManifest, VerifiedSyspack,
+};
 
 use super::*;
 
@@ -83,7 +85,7 @@ fn apollos_shape_lands_near_the_coefficients_it_ships_with() {
         capsule_params_from_wall(&newtonian_wall(APOLLO.nose_radius_m, 300), &STREAM, &APOLLO)
             .unwrap();
     close(params.normal_force_slope, 0.17, 0.02);
-    close(params.sutton_graves_k, K, K * 0.01);
+    close(params.sutton_graves_k.unwrap(), K, K * 0.01);
     assert_eq!(params.reference_point_body_m, DVec3::new(-4.69, 0.0, 0.0));
 }
 
@@ -92,7 +94,11 @@ fn the_size_of_the_solved_sphere_does_not_change_the_coefficients() {
     let large = capsule_params_from_wall(&newtonian_wall(4.69, 300), &STREAM, &APOLLO).unwrap();
     let small = capsule_params_from_wall(&newtonian_wall(0.01, 300), &STREAM, &APOLLO).unwrap();
     close(large.axial_drag_coeff, small.axial_drag_coeff, 1e-9);
-    close(large.sutton_graves_k, small.sutton_graves_k, K * 1e-9);
+    close(
+        large.sutton_graves_k.unwrap(),
+        small.sutton_graves_k.unwrap(),
+        K * 1e-9,
+    );
 }
 
 #[test]
@@ -101,7 +107,7 @@ fn the_capsule_model_reads_back_the_stagnation_heating_that_was_solved() {
     let spec = capsule_params_from_wall(&wall, &STREAM, &APOLLO).unwrap();
     let solved =
         K * (STREAM.density_kg_m3 / APOLLO.nose_radius_m).sqrt() * STREAM.speed_m_s.powi(3);
-    let modelled = spec.sutton_graves_k
+    let modelled = spec.sutton_graves_k.unwrap()
         * (STREAM.density_kg_m3 / spec.nose_radius_m).sqrt()
         * STREAM.speed_m_s.powi(3);
     close(modelled, solved, solved * 0.01);
@@ -139,6 +145,7 @@ fn the_derived_dynamics_load_through_the_package_validator() {
             attached: true,
             thermal_capacity_j_k: 0.0,
             nominal_power_w: 0.0,
+            joint: JointRecord::default(),
         }],
         dynamics,
         controls: syspack::ControlsSpec::default(),
@@ -146,10 +153,16 @@ fn the_derived_dynamics_load_through_the_package_validator() {
         instrument_pack: None,
         parts: Vec::new(),
         typeface: None,
+        subsystems: SubsystemManifest::default(),
     };
     let bytes = serde_json::to_vec(&manifest).unwrap();
     let package = VerifiedSyspack::load(&MemoryPackageSource::new(bytes, BTreeMap::new())).unwrap();
-    assert_eq!(package.capsule_aero().unwrap().params().nose_radius_m, 4.69);
+    let elements = package.build_aero_elements().unwrap();
+    assert_eq!(elements.len(), 1);
+    let mbd_aero::AeroElementKind::BluntCapsule(capsule) = &elements[0].kind else {
+        panic!("expected BluntCapsule aero element");
+    };
+    assert_eq!(capsule.params().nose_radius_m, 4.69);
 }
 
 /// A real solver run over a 1 cm sphere, stopped after `steps` iterations.
@@ -224,7 +237,7 @@ fn a_real_solvers_wall_reduces_to_drag_and_heating_with_the_right_signs() {
     .unwrap();
     assert!(params.axial_drag_coeff > 0.0, "{params:?}");
     assert!(params.normal_force_slope > 0.0, "{params:?}");
-    assert!(params.sutton_graves_k > 0.0, "{params:?}");
+    assert!(params.sutton_graves_k.unwrap() > 0.0, "{params:?}");
 }
 
 #[test]
@@ -278,12 +291,23 @@ fn a_wall_that_stops_short_of_the_rim_is_refused() {
 
 #[test]
 fn a_shape_the_capsule_model_refuses_never_becomes_coefficients() {
+    let invalid_radius = CapsuleGeometry {
+        nose_radius_m: -1.0,
+        ..APOLLO
+    };
+    assert!(matches!(
+        capsule_params_from_wall(&newtonian_wall(1.0, 300), &STREAM, &invalid_radius),
+        Err(AceExportError::InvalidCapsule(_))
+    ));
     let tighter_than_its_rim = CapsuleGeometry {
         nose_radius_m: 1.0,
         ..APOLLO
     };
     assert!(matches!(
         capsule_params_from_wall(&newtonian_wall(1.0, 300), &STREAM, &tighter_than_its_rim),
-        Err(AceExportError::InvalidCapsule(_))
+        Err(AceExportError::OutOfRange {
+            quantity: "base_radius_m",
+            ..
+        })
     ));
 }

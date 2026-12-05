@@ -2,8 +2,8 @@ use std::f64::consts::PI;
 
 use ace_cfd::{Solution, WallSample};
 use glam::DVec3;
-use mbd_core::{BluntBodyCapsuleAero, BluntBodyCapsuleParams};
-use syspack::DynamicsSpec;
+use mbd_aero::{BluntCapsuleAero, BluntCapsuleParams};
+use syspack::{AeroElementKindRecord, AeroElementRecord, DynamicsSpec};
 
 use crate::AceExportError;
 
@@ -62,17 +62,20 @@ pub fn capsule_params_from_wall(
     wall: &[WallSample],
     stream: &CapsuleFreestream,
     geometry: &CapsuleGeometry,
-) -> Result<BluntBodyCapsuleParams, AceExportError> {
-    let shape = BluntBodyCapsuleParams {
+) -> Result<BluntCapsuleParams, AceExportError> {
+    let shape = BluntCapsuleParams {
         base_radius_m: geometry.base_radius_m,
         nose_radius_m: geometry.nose_radius_m,
         reference_point_body_m: DVec3::X * (geometry.apex_x_body_m - geometry.nose_radius_m),
         normal_force_slope: 0.0,
         axial_drag_coeff: 0.0,
         pitch_damping_coeff: geometry.pitch_damping_coeff,
-        sutton_graves_k: 0.0,
+        sutton_graves_k: None,
+        subsonic_drag_coeff: None,
+        transonic_drag_rise: 0.0,
+        free_molecular_drag_coeff: None,
     };
-    BluntBodyCapsuleAero::new(shape).map_err(AceExportError::InvalidCapsule)?;
+    BluntCapsuleAero::new(shape).map_err(AceExportError::InvalidCapsule)?;
     let density = positive("density_kg_m3", stream.density_kg_m3)?;
     let speed = positive("speed_m_s", stream.speed_m_s)?;
     positive("pressure_pa", stream.pressure_pa)?;
@@ -90,6 +93,13 @@ pub fn capsule_params_from_wall(
         nose_radius_m,
         ..
     } = *geometry;
+    if base_radius_m > nose_radius_m {
+        return Err(AceExportError::OutOfRange {
+            quantity: "base_radius_m",
+            value: base_radius_m,
+            expected: "<= nose_radius_m",
+        });
+    }
     let rim_sine = base_radius_m / nose_radius_m;
     let rim_angle = rim_sine.asin();
     let cap: Vec<&WallSample> = wall.iter().filter(|s| s.theta <= rim_angle).collect();
@@ -107,18 +117,18 @@ pub fn capsule_params_from_wall(
         / (PI * base_radius_m * base_radius_m);
     let peak_cp = pressure_coefficient(stagnation, stream, q_pa);
     let heat_scale = (density / solved_radius_m).sqrt() * speed.powi(3);
-    let params = BluntBodyCapsuleParams {
+    let params = BluntCapsuleParams {
         normal_force_slope: peak_cp * rim_sine * rim_sine / 2.0,
         axial_drag_coeff: axial_force_coeff,
-        sutton_graves_k: stagnation.heat_flux / heat_scale,
+        sutton_graves_k: Some(stagnation.heat_flux / heat_scale),
         ..shape
     };
-    BluntBodyCapsuleAero::new(params).map_err(AceExportError::InvalidCapsule)?;
+    BluntCapsuleAero::new(params).map_err(AceExportError::InvalidCapsule)?;
     Ok(params)
 }
 
-/// The manifest dynamics of a converged `ace-cfd` solution. An unconverged one
-/// is refused, whatever its wall loads look like.
+/// The manifest dynamics of a converged `ace-cfd` solution attached to `site`
+/// (`"shell"` by default in [`capsule_dynamics_from_solution`]).
 pub fn capsule_dynamics_from_solution(
     solution: &Solution,
     stream: &CapsuleFreestream,
@@ -130,13 +140,21 @@ pub fn capsule_dynamics_from_solution(
         });
     }
     let params = capsule_params_from_wall(&solution.wall, stream, geometry)?;
-    Ok(DynamicsSpec::RigidBodyBluntCapsule {
-        base_radius_m: params.base_radius_m,
-        nose_radius_m: params.nose_radius_m,
-        reference_point_body_m: params.reference_point_body_m.to_array(),
-        normal_force_slope: params.normal_force_slope,
-        axial_drag_coeff: params.axial_drag_coeff,
-        pitch_damping_coeff: params.pitch_damping_coeff,
-        sutton_graves_k: params.sutton_graves_k,
+    Ok(DynamicsSpec::MultibodyComposed {
+        aero_elements: vec![AeroElementRecord {
+            site: "shell".to_owned(),
+            kind: AeroElementKindRecord::BluntCapsule {
+                base_radius_m: params.base_radius_m,
+                nose_radius_m: params.nose_radius_m,
+                reference_point_body_m: params.reference_point_body_m.to_array(),
+                normal_force_slope: params.normal_force_slope,
+                axial_drag_coeff: params.axial_drag_coeff,
+                pitch_damping_coeff: params.pitch_damping_coeff,
+                sutton_graves_k: params.sutton_graves_k,
+                subsonic_drag_coeff: params.subsonic_drag_coeff,
+                transonic_drag_rise: params.transonic_drag_rise,
+                free_molecular_drag_coeff: params.free_molecular_drag_coeff,
+            },
+        }],
     })
 }

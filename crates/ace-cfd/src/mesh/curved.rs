@@ -9,6 +9,7 @@ pub(super) fn apply(
     vertices: &[Vector],
 ) -> Result<(), CfdError> {
     let nr = grid.radial_cells;
+    mesh.curved = true;
     let angles = validate_rays(grid, vertices)?;
     let radius = |i: usize, j: usize| {
         if i == 0 {

@@ -229,6 +229,7 @@ fn output_failure_does_not_leak_an_earlier_success_log() -> Result<(), Box<dyn E
     let scenario = repository_path("examples/c172/scenario.yaml");
     let artifact = temporary.path().join("drag-polar.svg");
     let output = cargo_bin_cmd!("aex")
+        .current_dir(temporary.path())
         .env("RUST_LOG", "info")
         .args([
             "plot",

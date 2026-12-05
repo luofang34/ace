@@ -32,7 +32,7 @@ pub struct SolverConfig {
 }
 
 /// A measured convergence check; residuals are not multiplied by local time steps.
-#[derive(Debug, Clone, Serialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ConvergenceSample {
     /// Completed pseudo-time iterations.
     pub step: usize,
@@ -49,7 +49,7 @@ pub struct ConvergenceSample {
 }
 
 /// A steady-solver result; unconverged states remain explicitly distinguishable.
-#[derive(Debug, Serialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Solution {
     /// True only after consecutive residual and thermal checks pass.
     pub converged: bool,
@@ -61,6 +61,42 @@ pub struct Solution {
     pub wall: Vec<WallSample>,
     /// Recorded residual and wall convergence evidence.
     pub history: Vec<ConvergenceSample>,
+}
+
+/// Steady time-integration seam allowing explicit SSP-RK2 and future implicit/NK
+/// pseudo-time solvers to share one operator and observer contract.
+pub trait SteadyIntegrator {
+    /// Integrates `op` to steady convergence while feeding checkpoints to `observer`.
+    fn solve_checkpointed<E, F>(
+        &self,
+        op: &FlowOperator,
+        config: SolverConfig,
+        initial: Option<Vec<Conserved>>,
+        observer: F,
+    ) -> Result<Solution, ObservationError<E>>
+    where
+        E: std::error::Error + 'static,
+        F: FnMut(&ConvergenceSample, &[Conserved]) -> Result<(), E>;
+}
+
+/// Default two-stage explicit SSP-RK2 local-timestep integrator.
+#[derive(Debug, Clone, Copy, Default)]
+pub struct ExplicitSspRk2;
+
+impl SteadyIntegrator for ExplicitSspRk2 {
+    fn solve_checkpointed<E, F>(
+        &self,
+        op: &FlowOperator,
+        config: SolverConfig,
+        initial: Option<Vec<Conserved>>,
+        observer: F,
+    ) -> Result<Solution, ObservationError<E>>
+    where
+        E: std::error::Error + 'static,
+        F: FnMut(&ConvergenceSample, &[Conserved]) -> Result<(), E>,
+    {
+        solve_checkpointed(op, config, initial, observer)
+    }
 }
 
 /// Solve the steady equations with local pseudo-time SSP-RK2 and no state clipping.
