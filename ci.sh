@@ -12,4 +12,8 @@ cargo test --all-targets
 RUSTDOCFLAGS="-D missing_docs -D rustdoc::broken_intra_doc_links" cargo doc --no-deps
 cargo build --release
 python3 crates/ace-cfd/benchmarks/dependency_guard.py
-python3 -m unittest discover -s crates/ace-cfd/benchmarks
+if command -v uv >/dev/null 2>&1; then
+    python3 -m unittest discover -s crates/ace-cfd/benchmarks
+else
+    PYTHONPATH=crates/ace-cfd/benchmarks python3 -m unittest $(find crates/ace-cfd/benchmarks -maxdepth 1 -name 'test_*.py' ! -name 'test_python_toolchain.py' | sort)
+fi
