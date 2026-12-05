@@ -65,6 +65,7 @@ dependencies = [
  "ace-model",
  "glam",
  "jsbsim",
+ "mbd-aero",
  "mbd-core",
  "serde_json",
  "sha2 0.10.9",
@@ -1330,9 +1331,20 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "47e1ffaa40ddd1f3ed91f717a33c8c0ee23fff369e3aa8772b9605cc1d22f4c3"
 
 [[package]]
+name = "mbd-aero"
+version = "0.1.0"
+source = "git+https://github.com/luofang34/mbd.git?rev=fc0c7e7af6329b2f374816911f5aa7290c190bf0#fc0c7e7af6329b2f374816911f5aa7290c190bf0"
+dependencies = [
+ "glam",
+ "libm",
+ "mbd-core",
+ "mbd-multibody",
+]
+
+[[package]]
 name = "mbd-airdata"
 version = "0.1.0"
-source = "git+https://github.com/luofang34/mbd.git?rev=861574978e7e2d82a91e9688f0d145340a21b6d2#861574978e7e2d82a91e9688f0d145340a21b6d2"
+source = "git+https://github.com/luofang34/mbd.git?rev=fc0c7e7af6329b2f374816911f5aa7290c190bf0#fc0c7e7af6329b2f374816911f5aa7290c190bf0"
 dependencies = [
  "libm",
  "thiserror",
@@ -1341,9 +1353,41 @@ dependencies = [
 [[package]]
 name = "mbd-core"
 version = "0.1.0"
-source = "git+https://github.com/luofang34/mbd.git?rev=861574978e7e2d82a91e9688f0d145340a21b6d2#861574978e7e2d82a91e9688f0d145340a21b6d2"
+source = "git+https://github.com/luofang34/mbd.git?rev=fc0c7e7af6329b2f374816911f5aa7290c190bf0#fc0c7e7af6329b2f374816911f5aa7290c190bf0"
 dependencies = [
  "glam",
+ "libm",
+ "thiserror",
+]
+
+[[package]]
+name = "mbd-multibody"
+version = "0.1.0"
+source = "git+https://github.com/luofang34/mbd.git?rev=fc0c7e7af6329b2f374816911f5aa7290c190bf0#fc0c7e7af6329b2f374816911f5aa7290c190bf0"
+dependencies = [
+ "glam",
+ "libm",
+ "mbd-core",
+ "thiserror",
+]
+
+[[package]]
+name = "mbd-provenance"
+version = "0.1.0"
+source = "git+https://github.com/luofang34/mbd.git?rev=fc0c7e7af6329b2f374816911f5aa7290c190bf0#fc0c7e7af6329b2f374816911f5aa7290c190bf0"
+dependencies = [
+ "serde",
+ "thiserror",
+]
+
+[[package]]
+name = "mbd-systems"
+version = "0.1.0"
+source = "git+https://github.com/luofang34/mbd.git?rev=fc0c7e7af6329b2f374816911f5aa7290c190bf0#fc0c7e7af6329b2f374816911f5aa7290c190bf0"
+dependencies = [
+ "glam",
+ "libm",
+ "mbd-core",
  "thiserror",
 ]
 
@@ -1765,15 +1809,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "roxmltree"
-version = "0.21.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9da7f59328b09405b181fee1018925fad50f157afb43c0c0f5c522c256dd5907"
-dependencies = [
- "memchr",
-]
-
-[[package]]
 name = "rustc_version"
 version = "0.4.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2099,11 +2134,15 @@ checksum = "0bf256ce5efdfa370213c1dabab5935a12e49f2c58d15e9eac2870d3b4f27263"
 [[package]]
 name = "syspack"
 version = "0.1.0"
-source = "git+https://github.com/luofang34/mbd.git?rev=861574978e7e2d82a91e9688f0d145340a21b6d2#861574978e7e2d82a91e9688f0d145340a21b6d2"
+source = "git+https://github.com/luofang34/mbd.git?rev=fc0c7e7af6329b2f374816911f5aa7290c190bf0#fc0c7e7af6329b2f374816911f5aa7290c190bf0"
 dependencies = [
  "glam",
+ "mbd-aero",
  "mbd-airdata",
  "mbd-core",
+ "mbd-multibody",
+ "mbd-provenance",
+ "mbd-systems",
  "serde",
  "serde_json",
  "sha2 0.11.1",
