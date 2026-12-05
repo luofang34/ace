@@ -11,3 +11,5 @@ cargo clippy --all-targets -- -D warnings
 cargo test --all-targets
 RUSTDOCFLAGS="-D missing_docs -D rustdoc::broken_intra_doc_links" cargo doc --no-deps
 cargo build --release
+python3 crates/ace-cfd/benchmarks/dependency_guard.py
+python3 -m unittest discover -s crates/ace-cfd/benchmarks

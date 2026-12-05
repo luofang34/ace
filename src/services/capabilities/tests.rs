@@ -117,7 +117,14 @@ fn manifest_matches_golden_file() -> Result<(), Box<dyn std::error::Error>> {
 
 #[test]
 fn generated_reference_matches_manifest() -> Result<(), Box<dyn std::error::Error>> {
-    let value = reference_markdown(&manifest(test_backends())?);
+    let manifest_value = manifest(test_backends())?;
+    assert!(
+        manifest_value
+            .synthesis_plugins
+            .iter()
+            .any(|id| id == "aerothermal.sphere_forebody")
+    );
+    let value = reference_markdown(&manifest_value);
     assert_eq!(value, include_str!("../../../docs/capabilities.md"));
     Ok(())
 }

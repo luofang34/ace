@@ -7,8 +7,8 @@ def main():
         "cargo", "tree", "--locked", "-p", "ace-cfd", "--target", "all",
         "--edges", "normal,build,dev", "--prefix", "none", "--format", "{p}|{l}"
     ], text=True)
-    reviewed = {"AGPL-3.0-only", "MIT", "MIT OR Apache-2.0", "Apache-2.0 OR MIT", "Unlicense OR MIT",
-                "(MIT OR Apache-2.0) AND Unicode-3.0"}
+    reviewed = {"AGPL-3.0-only", "AGPL-3.0-or-later", "MIT", "MIT OR Apache-2.0", "Apache-2.0 OR MIT",
+                "Unlicense OR MIT", "(MIT OR Apache-2.0) AND Unicode-3.0"}
     packages = {}
     for line in text.splitlines():
         package, license_expression = line.split("|", 1)

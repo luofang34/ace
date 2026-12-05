@@ -6,9 +6,9 @@ use std::path::Path;
 use glam::{DMat3, DVec3};
 use sha2::{Digest, Sha256};
 use syspack::{
-    AssetDigest, ComponentRecord, ControlsSpec, DeviceKindSpec, DynamicsSpec, MANIFEST_FILE,
-    MemoryPackageSource, MountedDeviceSpec, PackageSource, SCHEMA_VERSION, SyspackManifest,
-    SystemKind, VerifiedSyspack,
+    AssetDigest, ComponentRecord, ControlsSpec, DeviceKindSpec, DynamicsSpec, JointRecord,
+    MANIFEST_FILE, MemoryPackageSource, MountedDeviceSpec, PackageSource, SCHEMA_VERSION,
+    SubsystemManifest, SyspackManifest, SystemKind, VerifiedSyspack,
 };
 
 use crate::jsbsim_xml::nose_station_m;
@@ -85,6 +85,7 @@ impl Component<'_> {
             attached: true,
             thermal_capacity_j_k: 0.0,
             nominal_power_w: 0.0,
+            joint: JointRecord::default(),
         }
     }
 }
@@ -113,6 +114,7 @@ fn components(design: &FixedWingDesign) -> Vec<ComponentRecord> {
         attached: true,
         thermal_capacity_j_k: 0.0,
         nominal_power_w: 0.0,
+        joint: JointRecord::default(),
     };
     let children = [
         Component {
@@ -193,6 +195,7 @@ fn controls(design: &FixedWingDesign) -> ControlsSpec {
         has_flaps: true,
         has_retractable_gear: false,
         has_wheel_brakes: true,
+        ..ControlsSpec::default()
     }
 }
 
@@ -239,6 +242,7 @@ pub fn compile_ace_vehicle_to_syspack(
         instrument_pack: None,
         parts: Vec::new(),
         typeface: None,
+        subsystems: SubsystemManifest::default(),
     };
     let bytes = serde_json::to_vec_pretty(&manifest).map_err(AceExportError::ManifestEncode)?;
     let source = MemoryPackageSource::new(bytes, BTreeMap::from([(entry_asset, xml)]));
