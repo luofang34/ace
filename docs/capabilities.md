@@ -120,7 +120,10 @@ A synthesis mission stage's `kind` is free text (for example `loiter` or `patrol
 ## Synthesis plugins
 
 - `aerothermal.sphere_forebody`
+- `aircraft.breguet_mission_fuel`
+- `aircraft.component_weight`
 - `aircraft.constraint_diagram`
+- `aircraft.constraint_sizing`
 - `aircraft.deck_energy_path_phase`
 - `aircraft.deck_level_flight_phase`
 - `aircraft.deck_route_cruise_phase`
@@ -133,6 +136,7 @@ A synthesis mission stage's `kind` is free text (for example `loiter` or `patrol
 - `aircraft.propeller_level_flight_phase`
 - `aircraft.propeller_route_cruise_phase`
 - `aircraft.route_cruise_phase`
+- `aircraft.swept_wing_aero`
 - `aircraft.trimmed_operating_point`
 - `aircraft.vspaero_deck_energy_path_phase`
 - `aircraft.vspaero_deck_level_flight_phase`

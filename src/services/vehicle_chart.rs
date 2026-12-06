@@ -14,7 +14,7 @@ use crate::domain::result::ConstraintResult;
 use crate::services::vehicle_payload_range::PayloadRange;
 
 /// Plugins whose run details carry enough evidence to draw a chart.
-const CHARTED_PLUGINS: [&str; 1] = ["aircraft.constraint_diagram"];
+const CHARTED_PLUGINS: [&str; 2] = ["aircraft.constraint_diagram", "aircraft.constraint_sizing"];
 
 /// Chart data for one analysis run and the SVG written from it, when requested.
 #[derive(Debug, Serialize)]
@@ -124,6 +124,28 @@ pub(crate) fn run_chart(
                     )
                 })?;
             Ok(Some(constraints(name, &diagram)))
+        }
+        "aircraft.constraint_sizing" => {
+            let diagram: ConstraintResult = serde_json::from_value(run.details["diagram"].clone())
+                .map_err(|source| {
+                    AexError::analysis(
+                        "INVALID_ANALYSIS_EVIDENCE",
+                        format!("{analysis} details are not a constraint diagram: {source}"),
+                    )
+                })?;
+            let mut spec = constraints(name, &diagram);
+            if diagram.stall_wing_loading_limit_n_m2.is_finite()
+                && let (Some(&x_min), Some(&x_max)) = (spec.x.values.first(), spec.x.values.last())
+                && diagram.stall_wing_loading_limit_n_m2 >= x_min
+                && diagram.stall_wing_loading_limit_n_m2 <= x_max
+            {
+                spec.annotations.push(crate::charts::spec::Annotation {
+                    x: diagram.stall_wing_loading_limit_n_m2,
+                    y: diagram.selected_loading,
+                    label: "landing limit".to_owned(),
+                });
+            }
+            Ok(Some(spec))
         }
         _ => Ok(None),
     }

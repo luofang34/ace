@@ -9,10 +9,12 @@ use crate::models::performance::PointAnalyzer;
 use crate::services::model_preflight::preflight_model_domains;
 
 mod constraint_diagram;
+mod constraint_sizing;
 mod inputs;
 mod operating_point;
 
 pub(super) use constraint_diagram::ConstraintDiagram;
+pub(super) use constraint_sizing::ConstraintSizing;
 pub(super) use operating_point::OperatingPoint;
 
 const ID: &str = "aircraft.performance_envelope";

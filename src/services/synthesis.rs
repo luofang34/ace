@@ -9,11 +9,14 @@ use serde::Serialize;
 
 use crate::domain::diagnostic::{AexError, AexResult};
 
+mod aero;
 mod aerothermal;
 pub(crate) mod catalog;
+mod component_weight;
 mod flight;
 mod geometry;
 mod kernel;
+mod mission_fuel;
 mod performance;
 mod vspaero;
 mod weight;
@@ -63,8 +66,12 @@ fn register_builtin_plugins(registry: &mut Registry) -> AexResult<()> {
     registry.register(Arc::new(weight::WeightPlugin::new()))?;
     registry.register(Arc::new(performance::PerformanceEnvelope::new()))?;
     registry.register(Arc::new(performance::ConstraintDiagram::new()))?;
+    registry.register(Arc::new(performance::ConstraintSizing::new()))?;
     registry.register(Arc::new(performance::OperatingPoint::new()))?;
     registry.register(Arc::new(performance::OperatingPoint::trimmed()))?;
+    registry.register(Arc::new(aero::SweptWingAero::new()))?;
+    registry.register(Arc::new(component_weight::ComponentWeight::new()))?;
+    registry.register(Arc::new(mission_fuel::BreguetMissionFuel::new()))?;
     registry.register(Arc::new(aerothermal::SphereForebody::new()))?;
     for phase in flight_phases() {
         registry.register(Arc::new(phase))?;
