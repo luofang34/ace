@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "max_evaluations": 81,
+  "method": {
+    "kind": "grid",
+    "axes": {
+      "wing.sweep": {
+        "start": { "value": 28.0, "unit": "deg" },
+        "stop": { "value": 60.0, "unit": "deg" },
+        "count": 9
+      },
+      "wing.aspect_ratio": {
+        "start": { "value": 2.2, "unit": "1" },
+        "stop": { "value": 6.2, "unit": "1" },
+        "count": 9
+      }
+    }
+  }
+}

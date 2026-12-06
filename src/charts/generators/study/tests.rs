@@ -54,6 +54,9 @@ fn two_input_grids_chart_a_row_major_surface_masked_by_feasibility() {
     assert_eq!(chart.y.values, [1.0, 2.0]);
     assert_eq!(surface.values, [1.0, 4.0, 2.0, 8.0]);
     assert_eq!(surface.feasible_mask, [true, true, true, false]);
+    assert_eq!(chart.annotations.len(), 1);
+    assert!(chart.annotations[0].label.contains("feasible optimum"));
+    assert_eq!((chart.annotations[0].x, chart.annotations[0].y), (1.0, 1.0));
 }
 
 #[test]

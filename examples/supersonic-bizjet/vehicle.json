@@ -1,0 +1,1011 @@
+{
+  "schema_version": 1,
+  "id": "supersonic_bizjet_m14",
+  "name": "Mach 1.4 8-PAX Supersonic Business Jet",
+  "domain": "fixed_wing",
+  "revision": 0,
+  "parameters": {
+    "wing.sweep": {
+      "unit": "deg",
+      "value": { "value": 48.0, "unit": "deg" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Raymer Ch. 5 supersonic business jet baseline sweep", "revision": null },
+      "owner": "concept_design",
+      "revision": 0
+    },
+    "wing.aspect_ratio": {
+      "unit": "1",
+      "value": { "value": 3.5, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Raymer Ch. 5 supersonic business jet baseline aspect ratio", "revision": null },
+      "owner": "concept_design",
+      "revision": 0
+    },
+    "wing.thickness_ratio": {
+      "unit": "1",
+      "value": { "value": 0.045, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Supersonic thin airfoil thickness ratio t/c", "revision": null },
+      "owner": "concept_design",
+      "revision": 0
+    },
+    "wing.taper_ratio": {
+      "unit": "1",
+      "value": { "value": 0.24, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Raymer swept planform taper ratio", "revision": null },
+      "owner": "concept_design",
+      "revision": 0
+    },
+    "wing.airfoil_cl_max": {
+      "unit": "1",
+      "value": { "value": 1.45, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Thin supersonic airfoil clean 2D Cl_max", "revision": null },
+      "owner": "aerodynamics",
+      "revision": 0
+    },
+    "wing.flap_delta_cl_takeoff": {
+      "unit": "1",
+      "value": { "value": 0.70, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Leading/trailing-edge high-lift takeoff flap increment", "revision": null },
+      "owner": "aerodynamics",
+      "revision": 0
+    },
+    "wing.flap_delta_cl_landing": {
+      "unit": "1",
+      "value": { "value": 1.15, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Landing flap + slat increment", "revision": null },
+      "owner": "aerodynamics",
+      "revision": 0
+    },
+    "fuselage.length": {
+      "unit": "m",
+      "value": { "value": 30.0, "unit": "m" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "8-PAX supersonic executive cabin length", "revision": null },
+      "owner": "packaging",
+      "revision": 0
+    },
+    "fuselage.diameter": {
+      "unit": "m",
+      "value": { "value": 2.15, "unit": "m" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Stand-up 8-PAX cabin external diameter", "revision": null },
+      "owner": "packaging",
+      "revision": 0
+    },
+    "mission.range": {
+      "unit": "nmi",
+      "value": { "value": 4200.0, "unit": "nmi" },
+      "expression": null,
+      "source": { "kind": "user", "reference": "SRD-RANGE-4200NMI", "revision": null },
+      "owner": "mission",
+      "revision": 0
+    },
+    "mission.cruise_mach": {
+      "unit": "1",
+      "value": { "value": 1.4, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "user", "reference": "SRD-SPEED-M14", "revision": null },
+      "owner": "mission",
+      "revision": 0
+    },
+    "mission.cruise_altitude": {
+      "unit": "m",
+      "value": { "value": 16460.0, "unit": "m" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "FL540 stratospheric supersonic cruise altitude", "revision": null },
+      "owner": "mission",
+      "revision": 0
+    },
+    "mission.reserve_loiter_time": {
+      "unit": "s",
+      "value": { "value": 2700.0, "unit": "s" },
+      "expression": null,
+      "source": { "kind": "user", "reference": "NBAA/IFR 45-minute holding reserve", "revision": null },
+      "owner": "mission",
+      "revision": 0
+    },
+    "mission.takeoff_weight_fraction": {
+      "unit": "1",
+      "value": { "value": 0.97, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Raymer Ch. 3 historical warmup/takeoff fraction", "revision": null },
+      "owner": "mission",
+      "revision": 0
+    },
+    "mission.climb_weight_fraction": {
+      "unit": "1",
+      "value": { "value": 0.945, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Raymer supersonic climb & transonic acceleration fraction", "revision": null },
+      "owner": "mission",
+      "revision": 0
+    },
+    "mission.descent_landing_weight_fraction": {
+      "unit": "1",
+      "value": { "value": 0.985, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Raymer descent and landing segment fraction", "revision": null },
+      "owner": "mission",
+      "revision": 0
+    },
+    "mission.trapped_fuel_fraction": {
+      "unit": "1",
+      "value": { "value": 0.03, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Raymer Ch. 3 3% unusable/trapped fuel allowance", "revision": null },
+      "owner": "mission",
+      "revision": 0
+    },
+    "payload.passenger_count": {
+      "unit": "1",
+      "value": { "value": 8, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "user", "reference": "SRD-PAX-8", "revision": null },
+      "owner": "mission",
+      "revision": 0
+    },
+    "payload.mass": {
+      "unit": "kg",
+      "value": { "value": 1360.0, "unit": "kg" },
+      "expression": null,
+      "source": { "kind": "user", "reference": "8 PAX + baggage + 2 flight crew at 95 kg + luggage", "revision": null },
+      "owner": "mission",
+      "revision": 0
+    },
+    "propulsion.engine_count": {
+      "unit": "1",
+      "value": { "value": 2, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Twin medium-BPR supersonic turbofan layout", "revision": null },
+      "owner": "propulsion",
+      "revision": 0
+    },
+    "propulsion.bypass_ratio": {
+      "unit": "1",
+      "value": { "value": 0.8, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Low-bypass mixed-flow supersonic turbofan", "revision": null },
+      "owner": "propulsion",
+      "revision": 0
+    },
+    "propulsion.installation_factor": {
+      "unit": "1",
+      "value": { "value": 0.94, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Supersonic inlet recovery & nozzle boattail factor", "revision": null },
+      "owner": "propulsion",
+      "revision": 0
+    },
+    "propulsion.cruise_tsfc": {
+      "unit": "kg/(N*s)",
+      "value": { "value": 0.0000222, "unit": "kg/(N*s)" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Mach 1.4 dry supercruise installed TSFC (~0.784 lb/lbf/hr)", "revision": null },
+      "owner": "propulsion",
+      "revision": 0
+    },
+    "propulsion.reserve_tsfc": {
+      "unit": "kg/(N*s)",
+      "value": { "value": 0.0000188, "unit": "kg/(N*s)" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Subsonic holding TSFC (~0.664 lb/lbf/hr)", "revision": null },
+      "owner": "propulsion",
+      "revision": 0
+    },
+    "aero.wave_drag_efficiency": {
+      "unit": "1",
+      "value": { "value": 1.85, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Area-ruled supersonic business jet wave-drag factor", "revision": null },
+      "owner": "aerodynamics",
+      "revision": 0
+    },
+    "aero.cfd_delta_cd0": {
+      "unit": "1",
+      "value": { "value": 0.0, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "CFD calibration offset for subsonic Cd0 (0 until ace-cfd calibrated)", "revision": null },
+      "owner": "aerodynamics",
+      "revision": 0
+    },
+    "aero.cfd_delta_cd_wave": {
+      "unit": "1",
+      "value": { "value": 0.0, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "CFD calibration offset for wave drag (0 until ace-cfd calibrated)", "revision": null },
+      "owner": "aerodynamics",
+      "revision": 0
+    },
+    "aero.cfd_delta_k": {
+      "unit": "1",
+      "value": { "value": 0.0, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "CFD calibration offset for induced drag factor K", "revision": null },
+      "owner": "aerodynamics",
+      "revision": 0
+    },
+    "airport.field_elevation": {
+      "unit": "m",
+      "value": { "value": 0.0, "unit": "m" },
+      "expression": null,
+      "source": { "kind": "user", "reference": "ISA sea-level balanced runway design point", "revision": null },
+      "owner": "airport",
+      "revision": 0
+    },
+    "airport.takeoff_distance_limit": {
+      "unit": "m",
+      "value": { "value": 2150.0, "unit": "m" },
+      "expression": null,
+      "source": { "kind": "user", "reference": "SRD-TOFL-2150M", "revision": null },
+      "owner": "airport",
+      "revision": 0
+    },
+    "airport.landing_distance_limit": {
+      "unit": "m",
+      "value": { "value": 1850.0, "unit": "m" },
+      "expression": null,
+      "source": { "kind": "user", "reference": "SRD-LFL-1850M", "revision": null },
+      "owner": "airport",
+      "revision": 0
+    },
+    "airport.landing_stall_speed_limit": {
+      "unit": "m/s",
+      "value": { "value": 60.0, "unit": "m/s" },
+      "expression": null,
+      "source": { "kind": "user", "reference": "Approach speed safety ceiling (117 kt stall)", "revision": null },
+      "owner": "airport",
+      "revision": 0
+    },
+    "airport.oei_climb_gradient": {
+      "unit": "1",
+      "value": { "value": 0.024, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "user", "reference": "14 CFR 25.121(b) twin-engine 2.4% OEI 2nd-segment gradient", "revision": null },
+      "owner": "certification",
+      "revision": 0
+    },
+    "sizing.wing_loading_minimum": {
+      "unit": "Pa",
+      "value": { "value": 2000.0, "unit": "Pa" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Lower wing-loading search bound", "revision": null },
+      "owner": "concept_design",
+      "revision": 0
+    },
+    "sizing.wing_loading_maximum": {
+      "unit": "Pa",
+      "value": { "value": 7500.0, "unit": "Pa" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Upper wing-loading search bound", "revision": null },
+      "owner": "concept_design",
+      "revision": 0
+    },
+    "sizing.thrust_margin_factor": {
+      "unit": "1",
+      "value": { "value": 1.02, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "2% conceptual thrust sizing margin at constraint corner", "revision": null },
+      "owner": "concept_design",
+      "revision": 0
+    },
+    "sizing.wing_loading_margin_factor": {
+      "unit": "1",
+      "value": { "value": 0.99, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "1% wing-area growth protection margin", "revision": null },
+      "owner": "concept_design",
+      "revision": 0
+    },
+    "structures.ultimate_load_factor": {
+      "unit": "1",
+      "value": { "value": 4.5, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Transport limit 3.0 g x 1.5 ultimate safety factor", "revision": null },
+      "owner": "structures",
+      "revision": 0
+    },
+    "structures.composite_factor": {
+      "unit": "1",
+      "value": { "value": 0.88, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Carbon-composite primary airframe weight factor", "revision": null },
+      "owner": "structures",
+      "revision": 0
+    },
+    "aero.leading_edge_sweep": {
+      "unit": "deg",
+      "value": { "value": 52.0, "unit": "deg" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Closure initial leading-edge sweep seed", "revision": null },
+      "owner": "aerodynamics",
+      "revision": 0
+    },
+    "aero.drag_divergence_mach": {
+      "unit": "1",
+      "value": { "value": 1.0, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Closure initial Korn drag-divergence Mach seed", "revision": null },
+      "owner": "aerodynamics",
+      "revision": 0
+    },
+    "aero.cd0_subsonic": {
+      "unit": "1",
+      "value": { "value": 0.012, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Closure initial subsonic Cd0 seed", "revision": null },
+      "owner": "aerodynamics",
+      "revision": 0
+    },
+    "aero.cd_wave": {
+      "unit": "1",
+      "value": { "value": 0.011, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Closure initial wave drag seed", "revision": null },
+      "owner": "aerodynamics",
+      "revision": 0
+    },
+    "aero.cd0_cruise": {
+      "unit": "1",
+      "value": { "value": 0.023, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Closure initial cruise Cd0 seed", "revision": null },
+      "owner": "aerodynamics",
+      "revision": 0
+    },
+    "aero.k_subsonic": {
+      "unit": "1",
+      "value": { "value": 0.115, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Closure initial subsonic K seed", "revision": null },
+      "owner": "aerodynamics",
+      "revision": 0
+    },
+    "aero.k_cruise": {
+      "unit": "1",
+      "value": { "value": 0.22, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Closure initial cruise K seed", "revision": null },
+      "owner": "aerodynamics",
+      "revision": 0
+    },
+    "aero.cruise_cl": {
+      "unit": "1",
+      "value": { "value": 0.18, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Closure initial cruise CL seed", "revision": null },
+      "owner": "aerodynamics",
+      "revision": 0
+    },
+    "aero.cruise_l_over_d": {
+      "unit": "1",
+      "value": { "value": 8.5, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Closure initial cruise L/D seed", "revision": null },
+      "owner": "aerodynamics",
+      "revision": 0
+    },
+    "aero.subsonic_l_over_d_max": {
+      "unit": "1",
+      "value": { "value": 13.5, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Closure initial subsonic L/D max seed", "revision": null },
+      "owner": "aerodynamics",
+      "revision": 0
+    },
+    "aero.cl_max_clean": {
+      "unit": "1",
+      "value": { "value": 0.85, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Closure initial clean CLmax seed", "revision": null },
+      "owner": "aerodynamics",
+      "revision": 0
+    },
+    "aero.cl_max_takeoff": {
+      "unit": "1",
+      "value": { "value": 1.50, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Closure initial takeoff CLmax seed", "revision": null },
+      "owner": "aerodynamics",
+      "revision": 0
+    },
+    "aero.cl_max_landing": {
+      "unit": "1",
+      "value": { "value": 1.75, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Closure initial landing CLmax seed", "revision": null },
+      "owner": "aerodynamics",
+      "revision": 0
+    },
+    "aero.cruise_dynamic_pressure": {
+      "unit": "Pa",
+      "value": { "value": 25000.0, "unit": "Pa" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Closure initial cruise dynamic pressure seed", "revision": null },
+      "owner": "aerodynamics",
+      "revision": 0
+    },
+    "aero.cruise_speed": {
+      "unit": "m/s",
+      "value": { "value": 413.0, "unit": "m/s" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Closure initial cruise airspeed seed", "revision": null },
+      "owner": "aerodynamics",
+      "revision": 0
+    },
+    "sizing.design_wing_loading": {
+      "unit": "Pa",
+      "value": { "value": 4800.0, "unit": "Pa" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Closure initial design wing loading seed", "revision": null },
+      "owner": "concept_design",
+      "revision": 0
+    },
+    "sizing.cruise_wing_loading": {
+      "unit": "Pa",
+      "value": { "value": 4000.0, "unit": "Pa" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Closure initial mid-cruise wing loading seed", "revision": null },
+      "owner": "concept_design",
+      "revision": 0
+    },
+    "sizing.design_thrust_to_weight": {
+      "unit": "1",
+      "value": { "value": 0.40, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Closure initial design T/W seed", "revision": null },
+      "owner": "concept_design",
+      "revision": 0
+    },
+    "wing.area": {
+      "unit": "m^2",
+      "value": { "value": 100.0, "unit": "m^2" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Closure initial wing area seed", "revision": null },
+      "owner": "concept_design",
+      "revision": 0
+    },
+    "wing.span": {
+      "unit": "m",
+      "value": { "value": 18.7, "unit": "m" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Closure initial wing span seed", "revision": null },
+      "owner": "concept_design",
+      "revision": 0
+    },
+    "sizing.required_sea_level_thrust": {
+      "unit": "N",
+      "value": { "value": 210000.0, "unit": "N" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Closure initial installed sea-level thrust seed", "revision": null },
+      "owner": "propulsion",
+      "revision": 0
+    },
+    "sizing.stall_wing_loading_limit": {
+      "unit": "Pa",
+      "value": { "value": 5500.0, "unit": "Pa" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Closure initial landing wing loading limit seed", "revision": null },
+      "owner": "concept_design",
+      "revision": 0
+    },
+    "sizing.cruise_thrust_lapse": {
+      "unit": "1",
+      "value": { "value": 0.30, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Closure initial cruise thrust lapse seed", "revision": null },
+      "owner": "propulsion",
+      "revision": 0
+    },
+    "sizing.takeoff_thrust_lapse": {
+      "unit": "1",
+      "value": { "value": 0.94, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Closure initial takeoff thrust lapse seed", "revision": null },
+      "owner": "propulsion",
+      "revision": 0
+    },
+    "sizing.feasible": {
+      "unit": "1",
+      "value": { "value": 1.0, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Closure initial corner feasibility seed", "revision": null },
+      "owner": "concept_design",
+      "revision": 0
+    },
+    "fuel.mass": {
+      "unit": "kg",
+      "value": { "value": 25000.0, "unit": "kg" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Closure initial fuel mass seed", "revision": null },
+      "owner": "mission",
+      "revision": 0
+    },
+    "fuel.fraction": {
+      "unit": "1",
+      "value": { "value": 0.48, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Closure initial fuel mass fraction seed", "revision": null },
+      "owner": "mission",
+      "revision": 0
+    },
+    "mission.cruise_weight_fraction": {
+      "unit": "1",
+      "value": { "value": 0.75, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Closure initial mid-cruise weight fraction seed", "revision": null },
+      "owner": "mission",
+      "revision": 0
+    },
+    "mission.landing_weight_fraction": {
+      "unit": "1",
+      "value": { "value": 0.60, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Closure initial landing weight fraction seed", "revision": null },
+      "owner": "mission",
+      "revision": 0
+    },
+    "mission.cruise_speed": {
+      "unit": "m/s",
+      "value": { "value": 413.0, "unit": "m/s" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Closure initial mission cruise speed seed", "revision": null },
+      "owner": "mission",
+      "revision": 0
+    },
+    "weight.wing_mass": {
+      "unit": "kg",
+      "value": { "value": 4500.0, "unit": "kg" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Closure initial wing mass seed", "revision": null },
+      "owner": "weights",
+      "revision": 0
+    },
+    "weight.fuselage_mass": {
+      "unit": "kg",
+      "value": { "value": 5000.0, "unit": "kg" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Closure initial fuselage mass seed", "revision": null },
+      "owner": "weights",
+      "revision": 0
+    },
+    "weight.tail_mass": {
+      "unit": "kg",
+      "value": { "value": 850.0, "unit": "kg" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Closure initial tail mass seed", "revision": null },
+      "owner": "weights",
+      "revision": 0
+    },
+    "weight.gear_mass": {
+      "unit": "kg",
+      "value": { "value": 1850.0, "unit": "kg" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Closure initial landing gear mass seed", "revision": null },
+      "owner": "weights",
+      "revision": 0
+    },
+    "weight.propulsion_mass": {
+      "unit": "kg",
+      "value": { "value": 6800.0, "unit": "kg" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Closure initial propulsion mass seed", "revision": null },
+      "owner": "weights",
+      "revision": 0
+    },
+    "weight.systems_mass": {
+      "unit": "kg",
+      "value": { "value": 6000.0, "unit": "kg" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Closure initial systems mass seed", "revision": null },
+      "owner": "weights",
+      "revision": 0
+    },
+    "weight.oew": {
+      "unit": "kg",
+      "value": { "value": 25000.0, "unit": "kg" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Closure initial OEW seed", "revision": null },
+      "owner": "weights",
+      "revision": 0
+    },
+    "weight.empty_weight_fraction": {
+      "unit": "1",
+      "value": { "value": 0.48, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Closure initial empty weight fraction seed", "revision": null },
+      "owner": "weights",
+      "revision": 0
+    },
+    "weight.mtow": {
+      "unit": "kg",
+      "value": { "value": 52000.0, "unit": "kg" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Closure initial MTOW seed", "revision": null },
+      "owner": "weights",
+      "revision": 0
+    },
+    "weight.residual": {
+      "unit": "kg",
+      "value": { "value": 0.0, "unit": "kg" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Closure initial weight residual seed", "revision": null },
+      "owner": "weights",
+      "revision": 0
+    },
+    "weight.closure_feasible": {
+      "unit": "1",
+      "value": { "value": 1.0, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Closure initial mass closure feasibility seed", "revision": null },
+      "owner": "weights",
+      "revision": 0
+    },
+    "wing.half_span": {
+      "unit": "m",
+      "value": null,
+      "expression": {
+        "op": "multiply",
+        "left": { "op": "constant", "value": { "value": 0.5, "unit": "1" } },
+        "right": { "op": "reference", "parameter": "wing.span" }
+      },
+      "source": { "kind": "derived", "reference": "Wing semi-span for orthographic drawing", "revision": null },
+      "owner": "concept_design",
+      "revision": 0
+    },
+    "wing.left": {
+      "unit": "m",
+      "value": null,
+      "expression": {
+        "op": "multiply",
+        "left": { "op": "constant", "value": { "value": -1.0, "unit": "1" } },
+        "right": { "op": "reference", "parameter": "wing.half_span" }
+      },
+      "source": { "kind": "derived", "reference": "Port wing tip station", "revision": null },
+      "owner": "concept_design",
+      "revision": 0
+    },
+    "wing.mean_chord": {
+      "unit": "m",
+      "value": null,
+      "expression": {
+        "op": "divide",
+        "left": { "op": "reference", "parameter": "wing.area" },
+        "right": { "op": "reference", "parameter": "wing.span" }
+      },
+      "source": { "kind": "derived", "reference": "Mean geometric chord", "revision": null },
+      "owner": "concept_design",
+      "revision": 0
+    },
+    "wing.x_aft": {
+      "unit": "m",
+      "value": null,
+      "expression": {
+        "op": "add",
+        "left": { "op": "constant", "value": { "value": 12.0, "unit": "m" } },
+        "right": { "op": "reference", "parameter": "wing.mean_chord" }
+      },
+      "source": { "kind": "derived", "reference": "Aft wing envelope station", "revision": null },
+      "owner": "concept_design",
+      "revision": 0
+    }
+  },
+  "analyses": {
+    "aero": {
+      "plugin": "aircraft.swept_wing_aero",
+      "version": "1",
+      "mode": "scalar",
+      "inputs": {
+        "wing_area": "wing.area",
+        "aspect_ratio": "wing.aspect_ratio",
+        "sweep": "wing.sweep",
+        "thickness_ratio": "wing.thickness_ratio",
+        "taper_ratio": "wing.taper_ratio",
+        "fuselage_length": "fuselage.length",
+        "fuselage_diameter": "fuselage.diameter",
+        "cruise_mach": "mission.cruise_mach",
+        "cruise_altitude": "mission.cruise_altitude",
+        "cruise_wing_loading": "sizing.cruise_wing_loading",
+        "airfoil_cl_max": "wing.airfoil_cl_max",
+        "flap_delta_cl_takeoff": "wing.flap_delta_cl_takeoff",
+        "flap_delta_cl_landing": "wing.flap_delta_cl_landing",
+        "wave_drag_efficiency": "aero.wave_drag_efficiency",
+        "cfd_delta_cd0": "aero.cfd_delta_cd0",
+        "cfd_delta_cd_wave": "aero.cfd_delta_cd_wave",
+        "cfd_delta_k": "aero.cfd_delta_k"
+      },
+      "outputs": {
+        "leading_edge_sweep": "aero.leading_edge_sweep",
+        "drag_divergence_mach": "aero.drag_divergence_mach",
+        "cd0_subsonic": "aero.cd0_subsonic",
+        "cd_wave": "aero.cd_wave",
+        "cd0_cruise": "aero.cd0_cruise",
+        "k_subsonic": "aero.k_subsonic",
+        "k_cruise": "aero.k_cruise",
+        "cruise_cl": "aero.cruise_cl",
+        "cruise_l_over_d": "aero.cruise_l_over_d",
+        "subsonic_l_over_d_max": "aero.subsonic_l_over_d_max",
+        "cl_max_clean": "aero.cl_max_clean",
+        "cl_max_takeoff": "aero.cl_max_takeoff",
+        "cl_max_landing": "aero.cl_max_landing",
+        "cruise_dynamic_pressure": "aero.cruise_dynamic_pressure",
+        "cruise_speed": "aero.cruise_speed"
+      }
+    },
+    "sizing": {
+      "plugin": "aircraft.constraint_sizing",
+      "version": "1",
+      "mode": "scalar",
+      "inputs": {
+        "mtow": "weight.mtow",
+        "aspect_ratio": "wing.aspect_ratio",
+        "engine_count": "propulsion.engine_count",
+        "bypass_ratio": "propulsion.bypass_ratio",
+        "installation_factor": "propulsion.installation_factor",
+        "cruise_mach": "mission.cruise_mach",
+        "cruise_altitude": "mission.cruise_altitude",
+        "cruise_weight_fraction": "mission.cruise_weight_fraction",
+        "landing_weight_fraction": "mission.landing_weight_fraction",
+        "cd0_cruise": "aero.cd0_cruise",
+        "cd0_subsonic": "aero.cd0_subsonic",
+        "k_cruise": "aero.k_cruise",
+        "k_subsonic": "aero.k_subsonic",
+        "cl_max_takeoff": "aero.cl_max_takeoff",
+        "cl_max_landing": "aero.cl_max_landing",
+        "field_elevation": "airport.field_elevation",
+        "takeoff_distance_limit": "airport.takeoff_distance_limit",
+        "landing_distance_limit": "airport.landing_distance_limit",
+        "landing_stall_speed_limit": "airport.landing_stall_speed_limit",
+        "oei_climb_gradient": "airport.oei_climb_gradient",
+        "wing_loading_minimum": "sizing.wing_loading_minimum",
+        "wing_loading_maximum": "sizing.wing_loading_maximum",
+        "thrust_margin_factor": "sizing.thrust_margin_factor",
+        "wing_loading_margin_factor": "sizing.wing_loading_margin_factor"
+      },
+      "outputs": {
+        "design_wing_loading": "sizing.design_wing_loading",
+        "cruise_wing_loading": "sizing.cruise_wing_loading",
+        "design_thrust_to_weight": "sizing.design_thrust_to_weight",
+        "wing_area": "wing.area",
+        "wing_span": "wing.span",
+        "required_sea_level_thrust": "sizing.required_sea_level_thrust",
+        "stall_wing_loading_limit": "sizing.stall_wing_loading_limit",
+        "cruise_thrust_lapse": "sizing.cruise_thrust_lapse",
+        "takeoff_thrust_lapse": "sizing.takeoff_thrust_lapse",
+        "feasible": "sizing.feasible"
+      }
+    },
+    "mission_fuel": {
+      "plugin": "aircraft.breguet_mission_fuel",
+      "version": "1",
+      "mode": "scalar",
+      "inputs": {
+        "mtow": "weight.mtow",
+        "cruise_range": "mission.range",
+        "cruise_mach": "mission.cruise_mach",
+        "cruise_altitude": "mission.cruise_altitude",
+        "cruise_l_over_d": "aero.cruise_l_over_d",
+        "subsonic_l_over_d_max": "aero.subsonic_l_over_d_max",
+        "cruise_tsfc": "propulsion.cruise_tsfc",
+        "reserve_tsfc": "propulsion.reserve_tsfc",
+        "reserve_loiter_time": "mission.reserve_loiter_time",
+        "takeoff_weight_fraction": "mission.takeoff_weight_fraction",
+        "climb_weight_fraction": "mission.climb_weight_fraction",
+        "descent_landing_weight_fraction": "mission.descent_landing_weight_fraction",
+        "trapped_fuel_fraction": "mission.trapped_fuel_fraction"
+      },
+      "outputs": {
+        "fuel_mass": "fuel.mass",
+        "fuel_fraction": "fuel.fraction",
+        "cruise_weight_fraction": "mission.cruise_weight_fraction",
+        "landing_weight_fraction": "mission.landing_weight_fraction",
+        "cruise_speed": "mission.cruise_speed"
+      }
+    },
+    "weights": {
+      "plugin": "aircraft.component_weight",
+      "version": "1",
+      "mode": "scalar",
+      "inputs": {
+        "mtow": "weight.mtow",
+        "wing_area": "wing.area",
+        "aspect_ratio": "wing.aspect_ratio",
+        "sweep": "wing.sweep",
+        "thickness_ratio": "wing.thickness_ratio",
+        "taper_ratio": "wing.taper_ratio",
+        "fuselage_length": "fuselage.length",
+        "fuselage_diameter": "fuselage.diameter",
+        "required_sea_level_thrust": "sizing.required_sea_level_thrust",
+        "engine_count": "propulsion.engine_count",
+        "fuel_mass": "fuel.mass",
+        "payload_mass": "payload.mass",
+        "passenger_count": "payload.passenger_count",
+        "ultimate_load_factor": "structures.ultimate_load_factor",
+        "composite_factor": "structures.composite_factor"
+      },
+      "outputs": {
+        "wing_mass": "weight.wing_mass",
+        "fuselage_mass": "weight.fuselage_mass",
+        "tail_mass": "weight.tail_mass",
+        "gear_mass": "weight.gear_mass",
+        "propulsion_mass": "weight.propulsion_mass",
+        "systems_mass": "weight.systems_mass",
+        "operating_empty_mass": "weight.oew",
+        "empty_weight_fraction": "weight.empty_weight_fraction",
+        "mtow": "weight.mtow",
+        "residual": "weight.residual",
+        "closure_feasible": "weight.closure_feasible"
+      }
+    }
+  },
+  "closures": {
+    "sizing_loop": {
+      "tolerances": {
+        "aero.leading_edge_sweep": { "absolute": { "value": 0.1, "unit": "deg" }, "relative": 1e-3 },
+        "aero.drag_divergence_mach": { "absolute": { "value": 1e-3, "unit": "1" }, "relative": 1e-3 },
+        "aero.cd0_subsonic": { "absolute": { "value": 1e-4, "unit": "1" }, "relative": 1e-3 },
+        "aero.cd_wave": { "absolute": { "value": 1e-4, "unit": "1" }, "relative": 1e-3 },
+        "aero.cd0_cruise": { "absolute": { "value": 1e-4, "unit": "1" }, "relative": 1e-3 },
+        "aero.k_subsonic": { "absolute": { "value": 1e-4, "unit": "1" }, "relative": 1e-3 },
+        "aero.k_cruise": { "absolute": { "value": 1e-4, "unit": "1" }, "relative": 1e-3 },
+        "aero.cruise_cl": { "absolute": { "value": 1e-3, "unit": "1" }, "relative": 1e-3 },
+        "aero.cruise_l_over_d": { "absolute": { "value": 1e-2, "unit": "1" }, "relative": 1e-3 },
+        "aero.subsonic_l_over_d_max": { "absolute": { "value": 1e-2, "unit": "1" }, "relative": 1e-3 },
+        "aero.cl_max_clean": { "absolute": { "value": 1e-3, "unit": "1" }, "relative": 1e-3 },
+        "aero.cl_max_takeoff": { "absolute": { "value": 1e-3, "unit": "1" }, "relative": 1e-3 },
+        "aero.cl_max_landing": { "absolute": { "value": 1e-3, "unit": "1" }, "relative": 1e-3 },
+        "aero.cruise_dynamic_pressure": { "absolute": { "value": 10.0, "unit": "Pa" }, "relative": 1e-3 },
+        "aero.cruise_speed": { "absolute": { "value": 0.5, "unit": "m/s" }, "relative": 1e-3 },
+        "sizing.design_wing_loading": { "absolute": { "value": 5.0, "unit": "Pa" }, "relative": 1e-3 },
+        "sizing.cruise_wing_loading": { "absolute": { "value": 5.0, "unit": "Pa" }, "relative": 1e-3 },
+        "sizing.design_thrust_to_weight": { "absolute": { "value": 1e-3, "unit": "1" }, "relative": 1e-3 },
+        "wing.area": { "absolute": { "value": 0.05, "unit": "m^2" }, "relative": 1e-3 },
+        "wing.span": { "absolute": { "value": 0.02, "unit": "m" }, "relative": 1e-3 },
+        "sizing.required_sea_level_thrust": { "absolute": { "value": 50.0, "unit": "N" }, "relative": 1e-3 },
+        "sizing.stall_wing_loading_limit": { "absolute": { "value": 5.0, "unit": "Pa" }, "relative": 1e-3 },
+        "sizing.cruise_thrust_lapse": { "absolute": { "value": 5e-4, "unit": "1" }, "relative": 1e-3 },
+        "sizing.takeoff_thrust_lapse": { "absolute": { "value": 5e-4, "unit": "1" }, "relative": 1e-3 },
+        "sizing.feasible": { "absolute": { "value": 5e-3, "unit": "1" }, "relative": 1e-3 },
+        "fuel.mass": { "absolute": { "value": 10.0, "unit": "kg" }, "relative": 1e-3 },
+        "fuel.fraction": { "absolute": { "value": 1e-3, "unit": "1" }, "relative": 1e-3 },
+        "mission.cruise_weight_fraction": { "absolute": { "value": 1e-3, "unit": "1" }, "relative": 1e-3 },
+        "mission.landing_weight_fraction": { "absolute": { "value": 1e-3, "unit": "1" }, "relative": 1e-3 },
+        "mission.cruise_speed": { "absolute": { "value": 0.5, "unit": "m/s" }, "relative": 1e-3 },
+        "weight.wing_mass": { "absolute": { "value": 5.0, "unit": "kg" }, "relative": 1e-3 },
+        "weight.fuselage_mass": { "absolute": { "value": 5.0, "unit": "kg" }, "relative": 1e-3 },
+        "weight.tail_mass": { "absolute": { "value": 2.0, "unit": "kg" }, "relative": 1e-3 },
+        "weight.gear_mass": { "absolute": { "value": 2.0, "unit": "kg" }, "relative": 1e-3 },
+        "weight.propulsion_mass": { "absolute": { "value": 5.0, "unit": "kg" }, "relative": 1e-3 },
+        "weight.systems_mass": { "absolute": { "value": 5.0, "unit": "kg" }, "relative": 1e-3 },
+        "weight.oew": { "absolute": { "value": 10.0, "unit": "kg" }, "relative": 1e-3 },
+        "weight.empty_weight_fraction": { "absolute": { "value": 1e-3, "unit": "1" }, "relative": 1e-3 },
+        "weight.mtow": { "absolute": { "value": 10.0, "unit": "kg" }, "relative": 1e-3 },
+        "weight.residual": { "absolute": { "value": 10.0, "unit": "kg" }, "relative": 1e-3 },
+        "weight.closure_feasible": { "absolute": { "value": 5e-3, "unit": "1" }, "relative": 1e-3 }
+      },
+      "max_iterations": 200,
+      "relaxation": 0.92
+    }
+  },
+  "requirements": {
+    "constraint_corner_feasible": {
+      "name": "Feasible takeoff/landing/OEI/cruise constraint corner",
+      "metric": "sizing.feasible",
+      "relation": "ge",
+      "target": { "value": 0.5, "unit": "1" },
+      "priority": "hard",
+      "source": { "kind": "user", "reference": "SRD-CONSTRAINT-CORNER" }
+    },
+    "weight_closure_feasible": {
+      "name": "Positive payload mass closure margin",
+      "metric": "weight.closure_feasible",
+      "relation": "ge",
+      "target": { "value": 0.5, "unit": "1" },
+      "priority": "hard",
+      "source": { "kind": "user", "reference": "SRD-MASS-CLOSURE" }
+    },
+    "max_wing_span": {
+      "name": "Executive ramp span gate limit",
+      "metric": "wing.span",
+      "relation": "le",
+      "target": { "value": 24.0, "unit": "m" },
+      "priority": "hard",
+      "source": { "kind": "user", "reference": "SRD-SPAN-24M" }
+    },
+    "max_mtow": {
+      "name": "Maximum takeoff mass screen",
+      "metric": "weight.mtow",
+      "relation": "le",
+      "target": { "value": 80000.0, "unit": "kg" },
+      "priority": "hard",
+      "source": { "kind": "user", "reference": "SRD-MTOW-80T" }
+    },
+    "max_fuel_fraction": {
+      "name": "Maximum fuel volume/fraction screen",
+      "metric": "fuel.fraction",
+      "relation": "le",
+      "target": { "value": 0.58, "unit": "1" },
+      "priority": "hard",
+      "source": { "kind": "user", "reference": "SRD-FUEL-FRACTION" }
+    }
+  },
+  "objectives": {
+    "mtow": {
+      "metric": "weight.mtow",
+      "direction": "min"
+    }
+  },
+  "design_variables": [
+    {
+      "parameter": "wing.sweep",
+      "lower": { "value": 25.0, "unit": "deg" },
+      "upper": { "value": 62.0, "unit": "deg" }
+    },
+    {
+      "parameter": "wing.aspect_ratio",
+      "lower": { "value": 2.2, "unit": "1" },
+      "upper": { "value": 6.5, "unit": "1" }
+    }
+  ],
+  "geometry": {
+    "fuselage": {
+      "role": "pressure_vessel",
+      "name": "fuselage",
+      "source": { "kind": "estimated", "reference": "Supersonic cabin and nose-cone envelope", "revision": null },
+      "bounds": {
+        "minimum": [
+          { "value": 0.0, "unit": "m" },
+          { "value": -1.075, "unit": "m" },
+          { "value": -1.075, "unit": "m" }
+        ],
+        "maximum": [
+          { "value": 30.0, "unit": "m" },
+          { "value": 1.075, "unit": "m" },
+          { "value": 1.075, "unit": "m" }
+        ]
+      },
+      "assets": []
+    },
+    "wing": {
+      "role": "wing",
+      "name": "wing",
+      "source": { "kind": "estimated", "reference": "Sized wing bounding envelope", "revision": null },
+      "bounds": {
+        "minimum": [
+          { "value": 12.0, "unit": "m" },
+          "wing.left",
+          { "value": -0.3, "unit": "m" }
+        ],
+        "maximum": [
+          "wing.x_aft",
+          "wing.half_span",
+          { "value": 0.3, "unit": "m" }
+        ]
+      },
+      "assets": []
+    },
+    "tail": {
+      "role": "structure",
+      "name": "tail",
+      "source": { "kind": "estimated", "reference": "Empennage envelope", "revision": null },
+      "bounds": {
+        "minimum": [
+          { "value": 25.5, "unit": "m" },
+          { "value": -3.8, "unit": "m" },
+          { "value": 0.0, "unit": "m" }
+        ],
+        "maximum": [
+          { "value": 29.8, "unit": "m" },
+          { "value": 3.8, "unit": "m" },
+          { "value": 3.6, "unit": "m" }
+        ]
+      },
+      "assets": []
+    }
+  },
+  "operations": null
+}

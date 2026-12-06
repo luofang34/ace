@@ -8,6 +8,8 @@ use crate::domain::warning::WarningCode;
 use crate::models::aerodynamics::coefficient_evaluation_at_mach;
 use crate::models::atmosphere::scenario_atmosphere;
 
+pub(crate) mod corner;
+
 /// Mission speed and requirement values the diagram is drawn against.
 #[derive(Debug, Clone, Copy)]
 pub(crate) struct ConstraintTargets {

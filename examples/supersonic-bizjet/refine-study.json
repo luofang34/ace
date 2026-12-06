@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "max_evaluations": 64,
+  "method": {
+    "kind": "refine",
+    "levels": 5,
+    "variables": [
+      "wing.sweep",
+      "wing.aspect_ratio"
+    ]
+  }
+}
