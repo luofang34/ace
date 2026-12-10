@@ -4,15 +4,15 @@ use ace_cfd::ugks::{
     Boundary1D, KineticGas, Primitive1D, Ugks1DConfig, Ugks1DSolver, write_ugks_profile_vtp,
 };
 use ace_cfd::ugkwp3d::{
-    FaceBoundary3D, OctreeAmrConfig, PlanetaryGasPreset, Primitive3D, SphereBody3D,
-    TimeIntegrationMode, Ugkwp3DConfig, Ugkwp3DSolver, Vtk3DMetadata, build_octree_mesh,
-    write_ugkwp3d_vtu,
+    FaceBoundary3D, OctreeAmrConfig, PlanetaryGasPreset, Primitive3D, SolutionAmrConfig,
+    SphereBody3D, TimeIntegrationMode, TurbulenceModel3D, Ugkwp3DConfig, Ugkwp3DSolver,
+    Vtk3DMetadata, build_octree_mesh, write_ugkwp3d_vtu,
 };
 
 use super::write_text_file;
 use crate::{
-    FluidProblemSpec, GasCompositionKind, GeometrySpec, OrchestratorError, RegimeClassification,
-    UnifiedFlowSummary, WallThermalBoundary,
+    FidelityTarget, FluidProblemSpec, GasCompositionKind, GeometrySpec, OrchestratorError,
+    RegimeClassification, UnifiedFlowSummary, WallThermalBoundary,
 };
 
 pub(super) fn run_live(
@@ -217,9 +217,23 @@ fn run_live_octree_3d(
         mesh,
         &init,
     )?;
+    let high_re_unsteady = spec.physics.unsteady
+        && regime.metrics.reynolds >= 1.0e5
+        && regime.metrics.knudsen < 1.0e-2;
+    if high_re_unsteady {
+        let model = if spec.fidelity == FidelityTarget::Verification {
+            TurbulenceModel3D::default_wmles()
+        } else {
+            TurbulenceModel3D::default_ddes()
+        };
+        solver.set_turbulence_model(model);
+    }
     let mut diag = solver.diagnostics();
-    for _ in 0..6 {
+    for step_idx in 0..6 {
         diag = solver.step(Some(&body))?;
+        if high_re_unsteady && step_idx == 2 {
+            let _ = solver.adapt_octree(&SolutionAmrConfig::default(), Some(&body))?;
+        }
     }
     let vtu_name = format!("{}_ugkwp3d.vtu", spec.name);
     let vtu_path = output_dir.join(&vtu_name);

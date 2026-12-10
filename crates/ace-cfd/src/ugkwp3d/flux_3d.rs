@@ -35,6 +35,7 @@ pub(crate) fn compute_face_wave_fluxes(
     rec: &Reconstruction3D,
     freestream: Primitive3D,
     body: Option<(&dyn BodySdf3D, f64)>,
+    wall_model: Option<super::turbulence::WallModelConfig>,
 ) -> Result<FaceFluxOutcome, CfdError> {
     let n_faces = mesh.num_faces();
     let per_face: Vec<FaceFluxItem> = (0..n_faces)
@@ -89,6 +90,7 @@ pub(crate) fn compute_face_wave_fluxes(
                                 normal_dist: dn,
                                 mu_eff: mu_eff[fluid],
                                 pr_eff: pr_f,
+                                wall_model,
                                 bc: wall_bc,
                             },
                             macros[fluid],
@@ -205,6 +207,7 @@ pub(crate) fn compute_face_wave_fluxes(
                             normal_dist: dn,
                             mu_eff: mu_eff[owner],
                             pr_eff: pr_o,
+                            wall_model,
                             bc,
                         },
                         macros[owner],

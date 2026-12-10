@@ -11,8 +11,9 @@ use super::thermo::{Conserved3D, PlanetaryGas, Primitive3D};
 use super::turbulence::SaTurbulence3D;
 use crate::CfdError;
 
+mod controls;
 mod diagnostics;
-use diagnostics::{compute_fluid_mass, recover_prims};
+use diagnostics::recover_prims;
 
 /// Time-integration strategy for the unified 3D UGKWP solver.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
@@ -102,70 +103,6 @@ pub struct Ugkwp3DSolver {
 }
 
 impl Ugkwp3DSolver {
-    /// Initializes the unified 3D solver on `mesh` with per-cell initial primitive states.
-    pub fn new(
-        config: Ugkwp3DConfig,
-        gas: PlanetaryGas,
-        freestream: Primitive3D,
-        mesh: UnstructuredMesh3D,
-        initial: &[Primitive3D],
-    ) -> Result<Self, CfdError> {
-        gas.validate()?;
-        if !config.cfl.is_finite() || config.cfl <= 0.0 || config.cfl > 0.85 {
-            return Err(CfdError::Configuration(
-                "Ugkwp3DConfig cfl must lie in (0, 0.85]".into(),
-            ));
-        }
-        if initial.len() != mesh.num_cells() {
-            return Err(CfdError::Configuration(
-                "initial primitive slice length must match mesh.num_cells()".into(),
-            ));
-        }
-        let macros: Vec<Conserved3D> = initial
-            .iter()
-            .enumerate()
-            .map(|(i, &p)| {
-                let w = gas.conservative(p);
-                let _ = gas.primitive(w, i)?;
-                Ok(w)
-            })
-            .collect::<Result<Vec<_>, CfdError>>()?;
-        let wave = macros.clone();
-        let macros_prev = macros.clone();
-        let turbulence = SaTurbulence3D::new(&mesh, gas, freestream, config.turbulence_enabled);
-        let prims = recover_prims(&macros, gas)?;
-        let (mu_eff, eddy_ratio) = turbulence.effective_viscosities(&mesh, gas, &prims);
-        let total_mass = compute_fluid_mass(&mesh, &macros);
-        let last_diag = Ugkwp3DDiagnostics {
-            time_s: 0.0,
-            steps: 0,
-            residual_l2: 1.0,
-            active_particles: 0,
-            mean_wave_fraction: 1.0,
-            total_mass,
-            force_n: [0.0; 3],
-            integrated_heating_w: 0.0,
-            peak_wall_heat_flux_w_m2: 0.0,
-            max_wall_pressure_pa: freestream.pressure,
-        };
-        Ok(Self {
-            config,
-            gas,
-            freestream,
-            mesh,
-            macros,
-            macros_prev,
-            wave,
-            particles: Vec::new(),
-            turbulence,
-            mu_eff,
-            eddy_ratio,
-            time_s: 0.0,
-            steps: 0,
-            last_diag,
-        })
-    }
-
     /// Borrows the underlying mesh topology.
     pub fn mesh(&self) -> &UnstructuredMesh3D {
         &self.mesh
@@ -196,9 +133,9 @@ impl Ugkwp3DSolver {
             self.freestream,
             first_order,
         );
-        let (mu_eff, eddy_ratio) = self
-            .turbulence
-            .effective_viscosities(&self.mesh, self.gas, &prims);
+        let (mu_eff, eddy_ratio) =
+            self.turbulence
+                .effective_viscosities(&self.mesh, self.gas, &prims, Some(&rec));
         self.mu_eff = mu_eff;
         self.eddy_ratio = eddy_ratio;
 
@@ -268,6 +205,7 @@ impl Ugkwp3DSolver {
                         self.freestream,
                         first_order,
                     );
+                    self.refresh_viscosities(&cur_prims, Some(&cur_rec));
                     let flux_dt = dt_exp;
                     let outcome = compute_face_wave_fluxes(
                         &self.mesh,
@@ -280,6 +218,7 @@ impl Ugkwp3DSolver {
                         &cur_rec,
                         self.freestream,
                         body.map(|b| (b, self.time_s)),
+                        self.turbulence.wall_model(),
                     )?;
                     wall_heat_pairs = outcome.wall_heat_fluxes;
                     last_fluxes = outcome.fluxes;
@@ -341,6 +280,7 @@ impl Ugkwp3DSolver {
                     &rec,
                     self.freestream,
                     body.map(|b| (b, self.time_s)),
+                    self.turbulence.wall_model(),
                 )?;
                 wall_heat_pairs = outcome.wall_heat_fluxes;
                 last_fluxes = outcome.fluxes;
@@ -411,6 +351,7 @@ impl Ugkwp3DSolver {
                     &rec,
                     self.freestream,
                     body.map(|b| (b, self.time_s)),
+                    self.turbulence.wall_model(),
                 )?;
                 wall_heat_pairs = outcome.wall_heat_fluxes;
                 last_fluxes = outcome.fluxes;

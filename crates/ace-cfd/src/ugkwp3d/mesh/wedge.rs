@@ -100,6 +100,7 @@ impl UnstructuredMesh3D {
             ibm_ghosts: Vec::new(),
             vertices,
             cell_hex_vertices,
+            octree: None,
         };
 
         for ir in 0..nr {

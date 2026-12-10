@@ -1,5 +1,7 @@
 use super::*;
 
+mod scale_resolving;
+
 fn sea_level_air(speed_m_s: f64) -> FreestreamState {
     FreestreamState {
         speed_m_s,

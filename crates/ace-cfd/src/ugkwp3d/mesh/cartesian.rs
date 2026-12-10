@@ -89,6 +89,7 @@ impl UnstructuredMesh3D {
             ibm_ghosts: Vec::new(),
             vertices,
             cell_hex_vertices,
+            octree: None,
         };
 
         for k in 0..nz {

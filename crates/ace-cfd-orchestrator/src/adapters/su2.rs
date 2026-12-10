@@ -50,6 +50,11 @@ pub(super) fn write_case_bundle(
             "MARKER_HEATFLUX= ( wall, 0.0 )\n".to_owned()
         }
     };
+    let scale_resolving = if spec.physics.unsteady && regime.metrics.reynolds >= 1.0e5 {
+        "TIME_DOMAIN= YES\nTIME_MARCHING= DUAL_TIME_STEPPING-2ND_ORDER\nHYBRID_RANSLES= SA_DDES\nDES_CONST= 0.65\n"
+    } else {
+        ""
+    };
     let f = &spec.freestream;
     let l_ref = spec.geometry.characteristic_length_m();
     let cfg = format!(
@@ -57,6 +62,7 @@ pub(super) fn write_case_bundle(
          % FREE_SOFTWARE_POLICY: SU2 (LGPL-2.1-or-later) built WITHOUT non-free ParMETIS (use METIS/PT-Scotch)\n\
          SOLVER= {solver}\n\
          KIND_TURB_MODEL= {turb}\n\
+         {scale_resolving}\
          {gas_model}\
          MACH_NUMBER= {mach:.6}\n\
          AOA= {aoa_deg:.4}\n\

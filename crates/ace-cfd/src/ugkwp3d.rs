@@ -14,15 +14,21 @@ mod vtk_3d;
 #[cfg(test)]
 mod calibration_tests;
 #[cfg(test)]
+mod hlpw_tests;
+#[cfg(test)]
 mod multienv_tests;
 #[cfg(test)]
 mod tests;
 
 pub use mesh::{FaceBoundary3D, IbmGhostCell, UnstructuredMesh3D};
 pub use octree::{
-    BodySdf3D, CylinderZBody3D, FlappingEllipsoid3D, NacaAirfoilSlab3D, OctreeAmrConfig,
-    SphereBody3D, build_octree_mesh,
+    AmrAdaptReport, BodySdf3D, CylinderZBody3D, FlappingEllipsoid3D, NacaAirfoilSlab3D,
+    OctreeAmrConfig, SolutionAmrConfig, SphereBody3D, build_octree_mesh,
+    build_octree_mesh_unbounded,
 };
 pub use solver::{TimeIntegrationMode, Ugkwp3DConfig, Ugkwp3DDiagnostics, Ugkwp3DSolver};
 pub use thermo::{Conserved3D, PlanetaryGas, PlanetaryGasPreset, Primitive3D};
+pub use turbulence::{
+    TurbulenceModel3D, WallModelConfig, WallModelState, evaluate_equilibrium_wall_model,
+};
 pub use vtk_3d::{Vtk3DMetadata, write_ugkwp3d_vtu};

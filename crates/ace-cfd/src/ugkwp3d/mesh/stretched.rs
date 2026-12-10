@@ -113,6 +113,7 @@ fn build_structured_hex_box(
         ibm_ghosts: Vec::new(),
         vertices,
         cell_hex_vertices,
+        octree: None,
     };
     for k in 0..nz {
         let dz = z_nodes[k + 1] - z_nodes[k];
