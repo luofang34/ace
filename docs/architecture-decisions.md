@@ -2,6 +2,31 @@
 
 Status: accepted for the Rust MVP.
 
+## Project requirements
+
+ACE's long-term goals are a fully free-software engineering workflow, advanced
+design, and leading performance on representative supported workloads. The
+complete workflow must be buildable, runnable, modifiable, and redistributable
+using free software, including geometry, meshing, solvers, optimization,
+visualization, and their toolchains and transitive dependencies. Required data
+must permit the same workflow. Source availability or zero price alone does
+not satisfy this requirement; essential capabilities must not depend on
+restricted software or proprietary services.
+
+Architecture must preserve replaceable solvers, explicit physical validity,
+typed interfaces, reproducible evidence, and hardware portability. Algorithm
+selection, incremental reuse, data layout, and parallel execution are evaluated
+against actual workloads. Mature free software is reused where suitable;
+custom numerical implementations require a demonstrated capability or
+performance need and independent validation.
+
+Performance claims require reproducible comparisons with relevant leading
+implementations at matched physical models, accuracy, convergence criteria,
+hardware, and workloads. Measurements include time to a validated solution,
+memory use, and parallel scaling, with cache conditions stated explicitly.
+Reduced accuracy or omitted physics must not be presented as an equivalent
+solver speedup.
+
 ## ADR-001 — Deterministic core with thin adapters
 
 All equations, root solves, mission integration, and chart data generation live
