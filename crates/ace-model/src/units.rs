@@ -104,44 +104,89 @@ pub enum Unit {
     /// Labor hours per kilogram of finished structure.
     #[serde(rename = "h/kg")]
     HourPerKilogram,
+    /// Kelvins of thermodynamic temperature.
+    #[serde(rename = "K")]
+    Kelvin,
+    /// Amperes of electric current.
+    #[serde(rename = "A")]
+    Ampere,
+    /// Volts of electric potential.
+    #[serde(rename = "V")]
+    Volt,
+    /// Watts per square metre of heat flux or irradiance.
+    #[serde(rename = "W/m^2")]
+    WattPerSquareMeter,
+    /// Pascal seconds of dynamic viscosity.
+    #[serde(rename = "Pa*s")]
+    PascalSecond,
+    /// Watts per metre kelvin of thermal conductivity.
+    #[serde(rename = "W/(m*K)")]
+    WattPerMeterKelvin,
+    /// Joules per kilogram kelvin of specific heat capacity or gas constant.
+    #[serde(rename = "J/(kg*K)")]
+    JoulePerKilogramKelvin,
+    /// Square metres per second of kinematic viscosity or diffusivity.
+    #[serde(rename = "m^2/s")]
+    SquareMeterPerSecond,
+    /// Hertz of frequency.
+    #[serde(rename = "Hz")]
+    Hertz,
+    /// Newton metres of torque or moment.
+    #[serde(rename = "N*m")]
+    NewtonMeter,
+    /// Metres per second squared of acceleration.
+    #[serde(rename = "m/s^2")]
+    MeterPerSecondSquared,
 }
 
 impl Unit {
-    fn definition(self) -> (f64, [i16; 5]) {
+    // Exponents: [kg, m, s, K, A, rad, USD].
+    fn definition(self) -> (f64, [i16; 7]) {
         match self {
-            Self::Ratio => (1.0, [0, 0, 0, 0, 0]),
-            Self::Kilogram => (1.0, [1, 0, 0, 0, 0]),
-            Self::Pound => (0.453_592_37, [1, 0, 0, 0, 0]),
-            Self::Meter => (1.0, [0, 1, 0, 0, 0]),
-            Self::Foot => (0.3048, [0, 1, 0, 0, 0]),
-            Self::NauticalMile => (1852.0, [0, 1, 0, 0, 0]),
-            Self::SquareMeter => (1.0, [0, 2, 0, 0, 0]),
-            Self::CubicMeter => (1.0, [0, 3, 0, 0, 0]),
-            Self::Second => (1.0, [0, 0, 1, 0, 0]),
-            Self::Hour => (3600.0, [0, 0, 1, 0, 0]),
-            Self::MeterPerSecond => (1.0, [0, 1, -1, 0, 0]),
-            Self::Knot => (1852.0 / 3600.0, [0, 1, -1, 0, 0]),
-            Self::Newton => (1.0, [1, 1, -2, 0, 0]),
-            Self::Watt => (1.0, [1, 2, -3, 0, 0]),
-            Self::Pascal => (1.0, [1, -1, -2, 0, 0]),
-            Self::Megapascal => (1e6, [1, -1, -2, 0, 0]),
-            Self::Joule => (1.0, [1, 2, -2, 0, 0]),
-            Self::KilowattHour => (3.6e6, [1, 2, -2, 0, 0]),
-            Self::Radian => (1.0, [0, 0, 0, 1, 0]),
-            Self::Degree => (std::f64::consts::PI / 180.0, [0, 0, 0, 1, 0]),
-            Self::KilogramPerSecond => (1.0, [1, 0, -1, 0, 0]),
-            Self::KilogramPerCubicMeter => (1.0, [1, -3, 0, 0, 0]),
-            Self::Inertia => (1.0, [1, 2, 0, 0, 0]),
-            Self::Dollar => (1.0, [0, 0, 0, 0, 1]),
-            Self::DollarPerMeter => (1.0, [0, -1, 0, 0, 1]),
-            Self::DollarPerNauticalMile => (1.0 / 1852.0, [0, -1, 0, 0, 1]),
-            Self::DollarPerSecond => (1.0, [0, 0, -1, 0, 1]),
-            Self::DollarPerHour => (1.0 / 3600.0, [0, 0, -1, 0, 1]),
-            Self::DollarPerKilogram => (1.0, [-1, 0, 0, 0, 1]),
-            Self::KilogramPerNewtonSecond => (1.0, [0, -1, 1, 0, 0]),
-            Self::KilogramPerJoule => (1.0, [0, -2, 2, 0, 0]),
-            Self::KilogramPerKilowattHour => (1.0 / 3.6e6, [0, -2, 2, 0, 0]),
-            Self::HourPerKilogram => (3600.0, [-1, 0, 1, 0, 0]),
+            Self::Ratio => (1.0, [0, 0, 0, 0, 0, 0, 0]),
+            Self::Kilogram => (1.0, [1, 0, 0, 0, 0, 0, 0]),
+            Self::Pound => (0.453_592_37, [1, 0, 0, 0, 0, 0, 0]),
+            Self::Meter => (1.0, [0, 1, 0, 0, 0, 0, 0]),
+            Self::Foot => (0.3048, [0, 1, 0, 0, 0, 0, 0]),
+            Self::NauticalMile => (1852.0, [0, 1, 0, 0, 0, 0, 0]),
+            Self::SquareMeter => (1.0, [0, 2, 0, 0, 0, 0, 0]),
+            Self::CubicMeter => (1.0, [0, 3, 0, 0, 0, 0, 0]),
+            Self::Second => (1.0, [0, 0, 1, 0, 0, 0, 0]),
+            Self::Hour => (3600.0, [0, 0, 1, 0, 0, 0, 0]),
+            Self::MeterPerSecond => (1.0, [0, 1, -1, 0, 0, 0, 0]),
+            Self::Knot => (1852.0 / 3600.0, [0, 1, -1, 0, 0, 0, 0]),
+            Self::Newton => (1.0, [1, 1, -2, 0, 0, 0, 0]),
+            Self::Watt => (1.0, [1, 2, -3, 0, 0, 0, 0]),
+            Self::Pascal => (1.0, [1, -1, -2, 0, 0, 0, 0]),
+            Self::Megapascal => (1e6, [1, -1, -2, 0, 0, 0, 0]),
+            Self::Joule => (1.0, [1, 2, -2, 0, 0, 0, 0]),
+            Self::KilowattHour => (3.6e6, [1, 2, -2, 0, 0, 0, 0]),
+            Self::Radian => (1.0, [0, 0, 0, 0, 0, 1, 0]),
+            Self::Degree => (std::f64::consts::PI / 180.0, [0, 0, 0, 0, 0, 1, 0]),
+            Self::KilogramPerSecond => (1.0, [1, 0, -1, 0, 0, 0, 0]),
+            Self::KilogramPerCubicMeter => (1.0, [1, -3, 0, 0, 0, 0, 0]),
+            Self::Inertia => (1.0, [1, 2, 0, 0, 0, 0, 0]),
+            Self::Dollar => (1.0, [0, 0, 0, 0, 0, 0, 1]),
+            Self::DollarPerMeter => (1.0, [0, -1, 0, 0, 0, 0, 1]),
+            Self::DollarPerNauticalMile => (1.0 / 1852.0, [0, -1, 0, 0, 0, 0, 1]),
+            Self::DollarPerSecond => (1.0, [0, 0, -1, 0, 0, 0, 1]),
+            Self::DollarPerHour => (1.0 / 3600.0, [0, 0, -1, 0, 0, 0, 1]),
+            Self::DollarPerKilogram => (1.0, [-1, 0, 0, 0, 0, 0, 1]),
+            Self::KilogramPerNewtonSecond => (1.0, [0, -1, 1, 0, 0, 0, 0]),
+            Self::KilogramPerJoule => (1.0, [0, -2, 2, 0, 0, 0, 0]),
+            Self::KilogramPerKilowattHour => (1.0 / 3.6e6, [0, -2, 2, 0, 0, 0, 0]),
+            Self::HourPerKilogram => (3600.0, [-1, 0, 1, 0, 0, 0, 0]),
+            Self::Kelvin => (1.0, [0, 0, 0, 1, 0, 0, 0]),
+            Self::Ampere => (1.0, [0, 0, 0, 0, 1, 0, 0]),
+            Self::Volt => (1.0, [1, 2, -3, 0, -1, 0, 0]),
+            Self::WattPerSquareMeter => (1.0, [1, 0, -3, 0, 0, 0, 0]),
+            Self::PascalSecond => (1.0, [1, -1, -1, 0, 0, 0, 0]),
+            Self::WattPerMeterKelvin => (1.0, [1, 1, -3, -1, 0, 0, 0]),
+            Self::JoulePerKilogramKelvin => (1.0, [0, 2, -2, -1, 0, 0, 0]),
+            Self::SquareMeterPerSecond => (1.0, [0, 2, -1, 0, 0, 0, 0]),
+            Self::Hertz => (1.0, [0, 0, -1, 0, 0, 0, 0]),
+            Self::NewtonMeter => (1.0, [1, 2, -2, 0, 0, 0, 0]),
+            Self::MeterPerSecondSquared => (1.0, [0, 1, -2, 0, 0, 0, 0]),
         }
     }
 
@@ -186,11 +231,11 @@ impl Quantity {
 #[derive(Debug, Clone, Copy)]
 pub struct DimensionalValue {
     value: f64,
-    dimensions: [i16; 5],
+    dimensions: [i16; 7],
 }
 
 impl DimensionalValue {
-    fn new(value: f64, dimensions: [i16; 5]) -> ModelResult<Self> {
+    fn new(value: f64, dimensions: [i16; 7]) -> ModelResult<Self> {
         if !value.is_finite() {
             return Err(ModelError::invalid(
                 "expression",

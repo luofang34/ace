@@ -36,6 +36,17 @@ pub(super) enum Command {
     Plot(PlotArgs),
     Report(ReportArgs),
     Synthesize(ScenarioArgs),
+    Export {
+        scenario: PathBuf,
+        output_dir: PathBuf,
+        common: CommonArgs,
+    },
+    CfdRoute {
+        problem: PathBuf,
+        bundle_dir: Option<PathBuf>,
+        run_native: bool,
+        output: OutputArgs,
+    },
     Drawing(DrawingArgs),
     Study {
         scenario: PathBuf,
@@ -47,6 +58,7 @@ pub(super) enum Command {
     Edit {
         scenario: PathBuf,
         edits: Option<PathBuf>,
+        from_feedback: Option<PathBuf>,
         expected_revision: Option<u64>,
         save_as: Option<PathBuf>,
         common: CommonArgs,

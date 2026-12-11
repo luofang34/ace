@@ -8,7 +8,7 @@ mod ausmdv;
 pub(crate) use ausmdv::ausmdv;
 
 /// Convective flux selected independently of thermodynamics and mesh topology.
-#[derive(Debug, Default, Clone, Copy, Serialize, Deserialize)]
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Convection {
     /// Contact resolution with pressure-sensor shock dissipation.

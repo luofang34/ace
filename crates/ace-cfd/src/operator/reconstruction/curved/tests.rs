@@ -250,3 +250,65 @@ fn shock_flattening_preserves_curved_primitive_bounds() {
         assert!(active > 10, "pressure variation must exercise flattening");
     }
 }
+
+#[test]
+fn shock_flattening_does_not_rotate_wall_normal_shear_into_tangential_slope() {
+    let (op, grid) = curved_operator();
+    let k = 10000.0;
+    let state: Vec<_> = op
+        .mesh
+        .cells
+        .iter()
+        .map(|cell| {
+            let [x, y, _] = cell.center;
+            let r = x.hypot(y);
+            let ux = k * (r - grid.radius);
+            // Oblique pressure variation steep enough to activate 0 < shock_sensor < 1
+            // beside the curved wall without creating a physical tangential velocity gradient.
+            let theta = y.atan2(-x);
+            let p = 1000.0 * (-3.0 * theta).exp() + 2e5 * (r - grid.radius);
+            op.gas.conservative(Primitive {
+                density: op.inflow.density,
+                velocity: [ux, 0.0, 0.0],
+                pressure: p,
+            })
+        })
+        .collect();
+    let mut workspace = op.workspace();
+    op.prepare(&state, &mut workspace).unwrap();
+    let mut checked = 0_usize;
+    for j in 2..grid.angular_cells - 2 {
+        let i = j * grid.radial_cells;
+        let sensor = workspace.shock_sensor[i];
+        if sensor <= 0.0 || sensor >= 1.0 {
+            continue;
+        }
+        let [x, y, _] = op.mesh.cells[i].center;
+        let r = x.hypot(y);
+        let n = [x / r, y / r, 0.0];
+        let t = [y / r, -x / r, 0.0];
+        let reg = workspace.gradient[i].regular[1];
+        let lim = workspace.gradient[i].limited[1];
+        let reg_n = dot(reg, n).abs();
+        let reg_t = dot(reg, t).abs();
+        let lim_t = dot(lim, t).abs();
+        assert!(
+            lim_t <= reg_t + 1e-6 * reg_n && lim_t <= 5e-3 * reg_n,
+            "wall cell j={j} sensor={sensor}: reg_t={reg_t}, lim_t={lim_t}, reg_n={reg_n}"
+        );
+        checked = checked.wrapping_add(1);
+    }
+    assert!(
+        checked > 0,
+        "test state must activate partial shock sensor on wall"
+    );
+    for face in &op.mesh.faces {
+        for point in face.integration_points() {
+            for cell in [Some(face.owner), face.neighbor].into_iter().flatten() {
+                let q = op.face_state(&face.at_point(point), cell, true, &workspace);
+                assert!(q.density.is_finite() && q.density > 0.0);
+                assert!(q.pressure.is_finite() && q.pressure > 0.0);
+            }
+        }
+    }
+}

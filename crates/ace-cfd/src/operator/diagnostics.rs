@@ -2,10 +2,10 @@ use super::FlowOperator;
 use crate::mesh::Boundary;
 use crate::vector::Vector;
 use crate::{CfdError, Conserved, Primitive};
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 
 /// Read-only state and spatial-operator evidence for one finite-volume cell.
-#[derive(Debug, Serialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct CellDiagnostic {
     /// Cell index in mesh order.
     pub cell: usize,
@@ -45,7 +45,7 @@ pub struct CellDiagnostic {
 }
 
 /// States and flux at an actual face integration point, oriented out of its owner.
-#[derive(Debug, Serialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct FaceDiagnostic {
     /// Mesh face index, shared by its quadrature points.
     pub face: usize,

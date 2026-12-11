@@ -130,3 +130,43 @@ fn observer_failure_stops_at_the_failed_check_and_preserves_its_source() {
         other => panic!("unexpected result: {other:?}"),
     }
 }
+
+#[test]
+fn public_accessors_and_json_roundtrip_preserve_cfd_records() {
+    let (op, config) = case(1000.0);
+    assert_eq!(op.mesh().radial_cells(), 8);
+    assert_eq!(op.mesh().angular_cells(), 8);
+    assert_eq!(op.mesh().radius(), 0.01);
+    assert!(!op.mesh().is_curved());
+    assert_eq!(op.wall_temperature(), 300.0);
+    assert_eq!(op.convection_scheme(), crate::Convection::HybridHllc);
+    assert_eq!(op.outflow(), crate::Outflow::ZeroGradient);
+    assert_eq!(op.gas().gamma, 1.4);
+    assert_eq!(op.inflow().velocity, [1000.0, 0.0, 0.0]);
+
+    let solution = solve(&op, config, None).unwrap();
+    let balance = op.energy_balance(&solution.state).unwrap();
+    let cells = op.cell_diagnostics(&solution.state).unwrap();
+    let faces = op.face_diagnostics(&solution.state).unwrap();
+
+    let decoded_solution: Solution =
+        serde_json::from_str(&serde_json::to_string(&solution).unwrap()).unwrap();
+    assert_eq!(decoded_solution.steps, solution.steps);
+    assert_eq!(decoded_solution.state, solution.state);
+    assert_eq!(decoded_solution.wall.len(), solution.wall.len());
+    assert_eq!(decoded_solution.history.len(), solution.history.len());
+
+    let decoded_balance: crate::EnergyBalance =
+        serde_json::from_str(&serde_json::to_string(&balance).unwrap()).unwrap();
+    assert_eq!(decoded_balance.closure_error, balance.closure_error);
+
+    let decoded_cells: Vec<crate::CellDiagnostic> =
+        serde_json::from_str(&serde_json::to_string(&cells).unwrap()).unwrap();
+    assert_eq!(decoded_cells.len(), cells.len());
+    assert_eq!(decoded_cells[0].cell, cells[0].cell);
+
+    let decoded_faces: Vec<crate::FaceDiagnostic> =
+        serde_json::from_str(&serde_json::to_string(&faces).unwrap()).unwrap();
+    assert_eq!(decoded_faces.len(), faces.len());
+    assert_eq!(decoded_faces[0].face, faces[0].face);
+}
