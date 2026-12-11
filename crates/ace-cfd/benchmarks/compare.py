@@ -69,6 +69,30 @@ def wall_difference(candidate, reference):
             "wall_profile_linf": max(abs(a["heat_flux"] - b["heat_flux"]) for a, b in pairs) / peak}
 
 
+def load_boundary_verification(path, eilmer_outlet):
+    """Load and validate an independent fixed-state boundary-verification report."""
+    if path is None:
+        return {
+            "qualified": False,
+            "reason": (
+                ("Native Eilmer SimpleFlux copies interior cell viscous gradients; "
+                 "Rust outlet modes do not impose the same viscous boundary condition. "
+                 "A controlled common boundary condition must be verified before timing.")
+                if eilmer_outlet == "native" else
+                ("Zero-normal outlet selection alone does not verify the executing operators. "
+                 "Both executables require independent fixed-state boundary verification before timing.")
+            ),
+        }
+    data = json.loads(Path(path).read_text())
+    if not isinstance(data, dict) or not isinstance(data.get("qualified"), bool):
+        raise ValueError("boundary verification report must be a JSON object with bool 'qualified'")
+    if data["qualified"]:
+        diff = data.get("max_relative_difference")
+        if isinstance(diff, bool) or not isinstance(diff, (int, float)) or not math.isfinite(diff) or diff < 0.0:
+            raise ValueError("qualified boundary verification must include finite non-negative 'max_relative_difference'")
+    return data
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--rust", required=True, type=Path)
@@ -76,6 +100,8 @@ def main():
     parser.add_argument("--eilmer-nk", type=Path, help="Use this Newton–Krylov executable")
     parser.add_argument("--eilmer-outlet", choices=("native", "zero-normal-gradient"),
                         default="native", help="Select the reference viscous outlet condition")
+    parser.add_argument("--boundary-verification", type=Path,
+                        help="Optional verified JSON report from verify_eilmer_outlet.py / verify_rust_outlet.py")
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--resolutions", nargs="+", type=int, default=[48, 96, 192])
     parser.add_argument("--steps", type=int, default=200000)
@@ -146,14 +172,9 @@ def main():
         (args.output / "results.json").write_text(json.dumps(report, indent=2))
         print(json.dumps(report["runs"][-2:]), flush=True)
     report["refinement"] = compare_refinement(report["runs"])
-    report["refinement"]["boundary_verification"] = {
-        "qualified": False,
-        "reason": (("Native Eilmer SimpleFlux copies interior cell viscous gradients; "
-                   "Rust outlet modes do not impose the same viscous boundary condition. "
-                   "A controlled common boundary condition must be verified before timing.")
-                   if args.eilmer_outlet == "native" else
-                   ("Zero-normal outlet selection alone does not verify the executing operators. "
-                    "Both executables require independent fixed-state boundary verification before timing."))}
+    report["refinement"]["boundary_verification"] = load_boundary_verification(
+        args.boundary_verification, args.eilmer_outlet
+    )
     if args.eilmer_nk:
         repeat, repeat_wall = repeat_eilmer_blocking(
             args.output / "eilmer-repeat", case, result.get("mesh_vertices"),

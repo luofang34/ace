@@ -117,6 +117,46 @@ A synthesis mission stage's `kind` is free text (for example `loiter` or `patrol
 - `aircraft.deck_energy_path_phase`
 - `aircraft.vspaero_deck_energy_path_phase`
 
+## Synthesis plugins
+
+- `aerothermal.sphere_forebody`
+- `aircraft.constraint_diagram`
+- `aircraft.deck_energy_path_phase`
+- `aircraft.deck_level_flight_phase`
+- `aircraft.deck_route_cruise_phase`
+- `aircraft.energy_path_phase`
+- `aircraft.ground_estimate_phase`
+- `aircraft.level_flight_phase`
+- `aircraft.operating_point`
+- `aircraft.performance_envelope`
+- `aircraft.propeller_energy_path_phase`
+- `aircraft.propeller_level_flight_phase`
+- `aircraft.propeller_route_cruise_phase`
+- `aircraft.route_cruise_phase`
+- `aircraft.trimmed_operating_point`
+- `aircraft.vspaero_deck_energy_path_phase`
+- `aircraft.vspaero_deck_level_flight_phase`
+- `aircraft.vspaero_deck_route_cruise_phase`
+- `aircraft.vspaero_energy_path_phase`
+- `aircraft.vspaero_level_flight_phase`
+- `aircraft.vspaero_propeller_energy_path_phase`
+- `aircraft.vspaero_propeller_level_flight_phase`
+- `aircraft.vspaero_propeller_route_cruise_phase`
+- `aircraft.vspaero_route_cruise_phase`
+- `aircraft.weight_closure`
+- `vehicle.concept_geometry`
+- `vehicle.constant_rate_phase`
+- `vehicle.geometry_envelopes`
+- `vehicle.mass_properties`
+- `vehicle.mission_cg_envelope`
+- `vehicle.mission_fuel_requirement`
+- `vehicle.mission_sequence`
+- `vehicle.operations`
+- `vehicle.production_cost`
+- `vehicle.trip_cost`
+- `vehicle.usable_volume`
+- `vehicle.wetted_area`
+
 ## Backends
 
 - `native`

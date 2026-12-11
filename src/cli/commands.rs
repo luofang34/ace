@@ -28,20 +28,21 @@ struct AnalysisEnvelope<T: Serialize> {
 }
 
 pub(super) async fn execute(command: Command) -> AexResult<()> {
-    let service = service_blocking()?;
     match command {
         Command::Drawing(args) => super::vehicle::drawing_blocking(args),
-        Command::Capabilities { output } => emit_blocking(&service.capabilities()?, &output),
+        Command::Capabilities { output } => {
+            emit_blocking(&service_blocking()?.capabilities()?, &output)
+        }
         Command::Validate { path, output } => {
-            let result = service.validate_path_blocking(&path)?;
+            let result = service_blocking()?.validate_path_blocking(&path)?;
             emit_blocking(&result, &output)
         }
         Command::Resolve { scenario, common } => {
-            let result = service.resolve_blocking(&scenario, &common.override_map())?;
+            let result = service_blocking()?.resolve_blocking(&scenario, &common.override_map())?;
             enforce_strict(common.strict, &result.warnings)?;
             emit_scenario_blocking(&result, &common.output, &scenario)
         }
-        Command::Analyze { analysis } => execute_analysis(&service, analysis),
+        Command::Analyze { analysis } => execute_analysis(&service_blocking()?, analysis),
         Command::Compare(arguments) => {
             let result = crate::services::vehicle_comparison::compare_blocking(
                 &arguments.vehicles,
@@ -93,9 +94,9 @@ pub(super) async fn execute(command: Command) -> AexResult<()> {
             )?;
             emit_canonical_blocking(&result, &common.output)
         }
-        Command::Profile { profile } => execute_profile(&service, profile),
-        Command::Plot(arguments) => execute_plot(&service, arguments),
-        Command::Report(arguments) => execute_report(&service, arguments),
+        Command::Profile { profile } => execute_profile(&service_blocking()?, profile),
+        Command::Plot(arguments) => execute_plot(&service_blocking()?, arguments),
+        Command::Report(arguments) => execute_report(arguments),
         Command::Synthesize(arguments) => {
             let result = crate::services::synthesis::run_blocking(
                 &arguments.scenario,
@@ -103,6 +104,17 @@ pub(super) async fn execute(command: Command) -> AexResult<()> {
             )?;
             emit_canonical_blocking(&result, &arguments.common.output)
         }
+        Command::Export {
+            scenario,
+            output_dir,
+            common,
+        } => super::vehicle::export_blocking(scenario, output_dir, common),
+        Command::CfdRoute {
+            problem,
+            bundle_dir,
+            run_native,
+            output,
+        } => super::vehicle::cfd_route_blocking(problem, bundle_dir, run_native, output),
         Command::Study {
             scenario,
             plan,
@@ -152,7 +164,7 @@ pub(super) async fn execute(command: Command) -> AexResult<()> {
         } => super::vehicle::sheet(scenario, port, common).await,
         Command::Mcp {
             mcp: McpCommand::Serve,
-        } => serve_stdio(service).await,
+        } => serve_stdio(service_blocking()?).await,
     }
 }
 
@@ -277,7 +289,7 @@ fn execute_profile(service: &ApplicationService, command: ProfileCommand) -> Aex
     }
 }
 
-fn execute_report(service: &ApplicationService, arguments: ReportArgs) -> AexResult<()> {
+fn execute_report(arguments: ReportArgs) -> AexResult<()> {
     if arguments.format != "markdown" && arguments.format != "json" {
         return Err(AexError::validation(
             "UNSUPPORTED_REPORT_FORMAT",
@@ -297,6 +309,7 @@ fn execute_report(service: &ApplicationService, arguments: ReportArgs) -> AexRes
             )
         };
     }
+    let service = service_blocking()?;
     let run_id = arguments.run_id.as_deref().unwrap_or_default();
     let (manifest, result) = service.load_run_blocking(run_id)?;
     if arguments.format == "json" {
