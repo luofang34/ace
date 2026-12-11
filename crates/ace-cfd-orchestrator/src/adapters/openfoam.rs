@@ -72,6 +72,22 @@ pub(super) fn write_case_bundle(
         "0/U".into(),
         "0/T".into(),
     ];
+    if spec.physics.unsteady && regime.metrics.reynolds >= 1.0e5 {
+        let turb_props = "FoamFile { version 2.0; format ascii; class dictionary; object turbulenceProperties; }\n\
+             simulationType LES;\n\
+             LES\n\
+             {\n\
+                 LESModel kOmegaSSTIDDES;\n\
+                 turbulence on;\n\
+                 printCoeffs on;\n\
+                 delta cubeRootVol;\n\
+             }\n";
+        write_text_file(
+            &output_dir.join("constant/turbulenceProperties"),
+            turb_props,
+        )?;
+        files.push("constant/turbulenceProperties".into());
+    }
     if spec.physics.fsi_coupled || matches!(regime.class, FlowRegimeClass::CreepingFlappingLowRe) {
         let precice = "<precice-configuration>\n\
   <solver-interface dimensions=\"3\">\n\

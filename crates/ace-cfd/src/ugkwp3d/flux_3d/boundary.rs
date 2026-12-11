@@ -1,5 +1,6 @@
 use super::super::mesh::FaceBoundary3D;
 use super::super::thermo::{Conserved3D, PlanetaryGas, Primitive3D};
+use super::super::turbulence::{WallModelConfig, evaluate_equilibrium_wall_model};
 use crate::CfdError;
 use crate::ugks::shakhov::{MultiscaleWeights, moments_full, moments_half_neg, moments_half_pos};
 
@@ -13,6 +14,7 @@ pub(crate) struct BoundaryFaceGeom {
     pub normal_dist: f64,
     pub mu_eff: f64,
     pub pr_eff: f64,
+    pub wall_model: Option<WallModelConfig>,
     pub bc: FaceBoundary3D,
 }
 
@@ -78,6 +80,7 @@ pub(crate) fn boundary_wave_flux(
         normal_dist,
         mu_eff,
         pr_eff,
+        wall_model,
         bc,
     } = face;
     let (n, t1, t2) = local_basis(normal);
@@ -144,6 +147,7 @@ pub(crate) fn boundary_wave_flux(
                 normal_dist,
                 mu_eff,
                 pr_eff,
+                wall_model,
                 adiabatic: false,
             },
         ),
@@ -165,6 +169,7 @@ pub(crate) fn boundary_wave_flux(
                 normal_dist,
                 mu_eff,
                 pr_eff,
+                wall_model,
                 adiabatic: true,
             },
         ),
@@ -189,6 +194,7 @@ pub(crate) fn boundary_wave_flux(
                     normal_dist,
                     mu_eff,
                     pr_eff,
+                    wall_model,
                     adiabatic: false,
                 };
                 let f0 = isothermal_wall_flux(gas, args);
@@ -243,6 +249,7 @@ struct WallFluxArgs {
     normal_dist: f64,
     mu_eff: f64,
     pr_eff: f64,
+    wall_model: Option<WallModelConfig>,
     adiabatic: bool,
 }
 
@@ -269,14 +276,23 @@ fn isothermal_wall_flux(gas: PlanetaryGas, a: WallFluxArgs) -> Conserved3D {
     } else {
         ((kn_w - 0.25) / (kn_w + 0.75)).powi(2).clamp(0.0, 1.0)
     };
-    let shear_t1 = -sig * a.mu_eff * (w_vel_loc[1] - p_c_loc.velocity[1]) / (d_n + lam_slip);
-    let shear_t2 = -sig * a.mu_eff * (w_vel_loc[2] - p_c_loc.velocity[2]) / (d_n + lam_slip);
+    let u_rel_t1 = w_vel_loc[1] - p_c_loc.velocity[1];
+    let u_rel_t2 = w_vel_loc[2] - p_c_loc.velocity[2];
     let cp = g * gas.gas_constant() / (g - 1.0);
-    let kappa = cp * a.mu_eff / a.pr_eff.max(0.1);
+    let (mu_wall, kappa_wall) = match a.wall_model {
+        Some(wm_cfg) => {
+            let u_tan = (u_rel_t1 * u_rel_t1 + u_rel_t2 * u_rel_t2).sqrt();
+            let wm = evaluate_equilibrium_wall_model(gas, a.prim_c, u_tan, d_n, wm_cfg);
+            (wm.mu_wall_eff, wm.kappa_wall_eff)
+        }
+        None => (a.mu_eff, cp * a.mu_eff / a.pr_eff.max(0.1)),
+    };
+    let shear_t1 = -sig * mu_wall * u_rel_t1 / (d_n + lam_slip);
+    let shear_t2 = -sig * mu_wall * u_rel_t2 / (d_n + lam_slip);
     let q_cond = if a.adiabatic {
         0.0
     } else {
-        -kappa * (a.wall_temp_k - a.prim_c.temperature_tr) / (d_n + lam_jump)
+        -kappa_wall * (a.wall_temp_k - a.prim_c.temperature_tr) / (d_n + lam_jump)
     };
     let work = shear_t1 * w_vel_loc[1] + shear_t2 * w_vel_loc[2];
     let f_cont: Conserved3D = [

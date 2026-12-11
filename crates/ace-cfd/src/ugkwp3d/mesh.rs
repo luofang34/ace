@@ -119,6 +119,8 @@ pub struct UnstructuredMesh3D {
     pub vertices: Vec<[f64; 3]>,
     /// VTK hexahedron (`type="12"`) corner indices per cell.
     pub cell_hex_vertices: Vec<[usize; 8]>,
+    /// Optional octree metadata populated for adaptive octree meshes.
+    pub(crate) octree: Option<super::octree::OctreeMeta>,
 }
 
 impl UnstructuredMesh3D {
@@ -151,6 +153,23 @@ impl UnstructuredMesh3D {
             .unwrap_or(1.0)
             .cbrt()
             .max(1.0e-12)
+    }
+
+    /// Cell bounding extents `[\Delta x, \Delta y, \Delta z]` in metres.
+    pub fn cell_extents(&self, cell: usize) -> [f64; 3] {
+        let min = self.cell_min_bounds.get(cell).copied().unwrap_or([0.0; 3]);
+        let max = self.cell_max_bounds.get(cell).copied().unwrap_or([1.0; 3]);
+        [
+            (max[0] - min[0]).max(1.0e-12),
+            (max[1] - min[1]).max(1.0e-12),
+            (max[2] - min[2]).max(1.0e-12),
+        ]
+    }
+
+    /// Maximum edge length $\max(\Delta x, \Delta y, \Delta z)$ used for DES filter width.
+    pub fn cell_max_edge(&self, cell: usize) -> f64 {
+        let [dx, dy, dz] = self.cell_extents(cell);
+        dx.max(dy).max(dz)
     }
 
     pub(crate) fn push_face(

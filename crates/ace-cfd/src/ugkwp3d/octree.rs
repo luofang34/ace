@@ -4,10 +4,15 @@ use crate::CfdError;
 
 use super::mesh::{FaceBoundary3D, IbmGhostCell, UnstructuredMesh3D};
 
+pub(crate) mod adapt;
 mod bodies;
+mod key;
+
+pub use adapt::{AmrAdaptReport, SolutionAmrConfig};
 pub use bodies::{
     BodySdf3D, CylinderZBody3D, FlappingEllipsoid3D, NacaAirfoilSlab3D, SphereBody3D,
 };
+pub(crate) use key::{CellKey, OctreeMeta};
 
 /// Configuration for 2:1 balanced octree AMR + sharp-interface immersed boundary mesh generation.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -26,83 +31,6 @@ pub struct OctreeAmrConfig {
     pub z_slab_2d: bool,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
-struct CellKey {
-    level: u8,
-    ix: usize,
-    iy: usize,
-    iz: usize,
-}
-
-impl CellKey {
-    fn dims(config: OctreeAmrConfig, level: u8) -> [usize; 3] {
-        let s = 1usize << level;
-        let nz = if config.z_slab_2d {
-            config.root_dims[2]
-        } else {
-            config.root_dims[2] * s
-        };
-        [config.root_dims[0] * s, config.root_dims[1] * s, nz]
-    }
-
-    fn bounds(self, config: OctreeAmrConfig) -> ([f64; 3], [f64; 3]) {
-        let dims = Self::dims(config, self.level);
-        let dx = (config.bounds_max[0] - config.bounds_min[0]) / dims[0] as f64;
-        let dy = (config.bounds_max[1] - config.bounds_min[1]) / dims[1] as f64;
-        let dz = (config.bounds_max[2] - config.bounds_min[2]) / dims[2] as f64;
-        let min = [
-            config.bounds_min[0] + self.ix as f64 * dx,
-            config.bounds_min[1] + self.iy as f64 * dy,
-            config.bounds_min[2] + self.iz as f64 * dz,
-        ];
-        (min, [min[0] + dx, min[1] + dy, min[2] + dz])
-    }
-
-    fn center(self, config: OctreeAmrConfig) -> [f64; 3] {
-        let (min, max) = self.bounds(config);
-        [
-            0.5 * (min[0] + max[0]),
-            0.5 * (min[1] + max[1]),
-            0.5 * (min[2] + max[2]),
-        ]
-    }
-
-    fn parent(self, z_slab_2d: bool) -> Option<Self> {
-        if self.level == 0 {
-            return None;
-        }
-        Some(Self {
-            level: self.level - 1,
-            ix: self.ix >> 1,
-            iy: self.iy >> 1,
-            iz: if z_slab_2d { self.iz } else { self.iz >> 1 },
-        })
-    }
-
-    fn children(self, z_slab_2d: bool) -> Vec<Self> {
-        let nl = self.level + 1;
-        let mut out = Vec::with_capacity(if z_slab_2d { 4 } else { 8 });
-        let z_range = if z_slab_2d {
-            self.iz..=self.iz
-        } else {
-            (2 * self.iz)..=(2 * self.iz + 1)
-        };
-        for kz in z_range {
-            for jy in (2 * self.iy)..=(2 * self.iy + 1) {
-                for ix in (2 * self.ix)..=(2 * self.ix + 1) {
-                    out.push(Self {
-                        level: nl,
-                        ix,
-                        iy: jy,
-                        iz: kz,
-                    });
-                }
-            }
-        }
-        out
-    }
-}
-
 /// Builds a 2:1 balanced octree (or Z-slab quadtree) mesh with exact split interior faces and IBM ghost cells.
 pub fn build_octree_mesh(
     config: OctreeAmrConfig,
@@ -110,9 +38,28 @@ pub fn build_octree_mesh(
     time_s: f64,
     outer_bcs: [FaceBoundary3D; 6],
 ) -> Result<UnstructuredMesh3D, CfdError> {
-    if config.max_level > 6 || config.root_dims.contains(&0) {
+    build_octree_mesh_internal(config, Some((body, time_s)), outer_bcs)
+}
+
+/// Builds a 2:1 balanced octree mesh without an immersed solid body (suitable for periodic/shear/vortex flows).
+pub fn build_octree_mesh_unbounded(
+    config: OctreeAmrConfig,
+    outer_bcs: [FaceBoundary3D; 6],
+) -> Result<UnstructuredMesh3D, CfdError> {
+    build_octree_mesh_internal(config, None, outer_bcs)
+}
+
+fn build_octree_mesh_internal(
+    config: OctreeAmrConfig,
+    body_opt: Option<(&dyn BodySdf3D, f64)>,
+    outer_bcs: [FaceBoundary3D; 6],
+) -> Result<UnstructuredMesh3D, CfdError> {
+    if config.max_level > 6
+        || config.root_dims.contains(&0)
+        || (0..3).any(|d| config.bounds_max[d] <= config.bounds_min[d])
+    {
         return Err(CfdError::Configuration(
-            "invalid OctreeAmrConfig root_dims or max_level > 6".into(),
+            "invalid OctreeAmrConfig bounds, root_dims, or max_level > 6".into(),
         ));
     }
     let mut leaves: BTreeMap<CellKey, ()> = BTreeMap::new();
@@ -132,29 +79,40 @@ pub fn build_octree_mesh(
         }
     }
 
-    for level in 0..config.max_level {
-        let candidates: Vec<CellKey> = leaves
-            .keys()
-            .copied()
-            .filter(|k| k.level == level)
-            .collect();
-        for key in candidates {
-            let (min, max) = key.bounds(config);
-            let c = key.center(config);
-            let diag =
-                ((max[0] - min[0]).powi(2) + (max[1] - min[1]).powi(2) + (max[2] - min[2]).powi(2))
-                    .sqrt();
-            if body.signed_distance(c, time_s).abs() <= config.refine_band_factor * diag {
-                leaves.remove(&key);
-                for ch in key.children(config.z_slab_2d) {
-                    leaves.insert(ch, ());
+    if let Some((body, time_s)) = body_opt {
+        for level in 0..config.max_level {
+            let candidates: Vec<CellKey> = leaves
+                .keys()
+                .copied()
+                .filter(|k| k.level == level)
+                .collect();
+            for key in candidates {
+                let (min, max) = key.bounds(config);
+                let c = key.center(config);
+                let diag = ((max[0] - min[0]).powi(2)
+                    + (max[1] - min[1]).powi(2)
+                    + (max[2] - min[2]).powi(2))
+                .sqrt();
+                if body.signed_distance(c, time_s).abs() <= config.refine_band_factor * diag {
+                    leaves.remove(&key);
+                    for ch in key.children(config.z_slab_2d) {
+                        leaves.insert(ch, ());
+                    }
                 }
             }
         }
+        enforce_two_to_one_balance(config, &mut leaves);
     }
 
-    enforce_two_to_one_balance(config, &mut leaves);
+    Ok(assemble_octree_mesh(config, outer_bcs, &leaves, body_opt))
+}
 
+pub(crate) fn assemble_octree_mesh(
+    config: OctreeAmrConfig,
+    outer_bcs: [FaceBoundary3D; 6],
+    leaves: &BTreeMap<CellKey, ()>,
+    body_opt: Option<(&dyn BodySdf3D, f64)>,
+) -> UnstructuredMesh3D {
     let ordered_keys: Vec<CellKey> = leaves.keys().copied().collect();
     let key_to_id: BTreeMap<CellKey, usize> = ordered_keys
         .iter()
@@ -178,7 +136,8 @@ pub fn build_octree_mesh(
         cell_volumes.push((max[0] - min[0]) * (max[1] - min[1]) * (max[2] - min[2]));
         cell_min_bounds.push(min);
         cell_max_bounds.push(max);
-        cell_is_solid.push(body.signed_distance(c, time_s) <= 0.0);
+        let solid = body_opt.is_some_and(|(body, time_s)| body.signed_distance(c, time_s) <= 0.0);
+        cell_is_solid.push(solid);
         let corners = [
             [min[0], min[1], min[2]],
             [max[0], min[1], min[2]],
@@ -225,17 +184,24 @@ pub fn build_octree_mesh(
         ibm_ghosts: Vec::new(),
         vertices,
         cell_hex_vertices,
+        octree: Some(OctreeMeta {
+            config,
+            outer_bcs,
+            cell_keys: ordered_keys.clone(),
+        }),
     };
 
     extract_balanced_faces(config, &ordered_keys, &key_to_id, outer_bcs, &mut mesh);
     mesh.rebuild_cell_faces_csr();
-    build_ibm_ghosts(&mut mesh, body, time_s);
+    if let Some((body, time_s)) = body_opt {
+        build_ibm_ghosts(&mut mesh, body, time_s);
+    }
     mesh.compute_graph_coloring();
     mesh.compute_wall_distances();
-    Ok(mesh)
+    mesh
 }
 
-fn find_containing_leaf(
+pub(crate) fn find_containing_leaf(
     key: CellKey,
     leaves: &BTreeMap<CellKey, ()>,
     z_slab: bool,
@@ -250,7 +216,10 @@ fn find_containing_leaf(
     None
 }
 
-fn enforce_two_to_one_balance(config: OctreeAmrConfig, leaves: &mut BTreeMap<CellKey, ()>) {
+pub(crate) fn enforce_two_to_one_balance(
+    config: OctreeAmrConfig,
+    leaves: &mut BTreeMap<CellKey, ()>,
+) {
     loop {
         let mut to_split = Vec::new();
         for &k in leaves.keys() {
