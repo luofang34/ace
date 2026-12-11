@@ -9,6 +9,7 @@ use serde::Serialize;
 
 use crate::domain::diagnostic::{AexError, AexResult};
 
+mod aerothermal;
 pub(crate) mod catalog;
 mod flight;
 mod geometry;
@@ -57,20 +58,26 @@ pub(crate) fn open_blocking(
     create_session_blocking(model, overrides)
 }
 
-pub(crate) fn create_session_blocking(
-    model: VehicleModel,
-    overrides: &BTreeMap<String, String>,
-) -> AexResult<Session> {
-    let mut registry = Registry::default();
-    ace_physics::register(&mut registry)?;
+fn register_builtin_plugins(registry: &mut Registry) -> AexResult<()> {
+    ace_physics::register(registry)?;
     registry.register(Arc::new(weight::WeightPlugin::new()))?;
     registry.register(Arc::new(performance::PerformanceEnvelope::new()))?;
     registry.register(Arc::new(performance::ConstraintDiagram::new()))?;
     registry.register(Arc::new(performance::OperatingPoint::new()))?;
     registry.register(Arc::new(performance::OperatingPoint::trimmed()))?;
+    registry.register(Arc::new(aerothermal::SphereForebody::new()))?;
     for phase in flight_phases() {
         registry.register(Arc::new(phase))?;
     }
+    Ok(())
+}
+
+pub(crate) fn create_session_blocking(
+    model: VehicleModel,
+    overrides: &BTreeMap<String, String>,
+) -> AexResult<Session> {
+    let mut registry = Registry::default();
+    register_builtin_plugins(&mut registry)?;
     geometry::register_blocking(&model, &mut registry)?;
     vspaero::register_blocking(&model, &mut registry)?;
     kernel::register_blocking(&model, &mut registry)?;
@@ -85,6 +92,20 @@ pub(crate) fn create_session_blocking(
         },
     )?;
     Ok(session)
+}
+
+/// Sorted identifiers of every built-in synthesis plugin registered without a
+/// vehicle-specific backend.
+pub(crate) fn registered_plugin_ids() -> AexResult<Vec<String>> {
+    let mut registry = Registry::default();
+    register_builtin_plugins(&mut registry)?;
+    let mut ids: Vec<String> = registry
+        .iter()
+        .map(|plugin| plugin.spec().identity.id.clone())
+        .collect();
+    ids.sort();
+    ids.dedup();
+    Ok(ids)
 }
 
 /// Every state-driven flight-phase adapter a synthesis session registers.

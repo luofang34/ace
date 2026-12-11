@@ -5,6 +5,27 @@ use serde::{Deserialize, Serialize};
 /// Conservative density, three momentum densities, and total energy density (SI).
 pub type Conserved = [f64; 5];
 
+/// Thermophysical gas model contract decoupling finite-volume operators from
+/// concrete equations of state (calorically perfect, thermally perfect, or multi-species).
+pub trait GasModel: Copy {
+    /// Validates thermophysical parameters before solving.
+    fn validate(self) -> Result<(), CfdError>;
+    /// Static temperature in K.
+    fn temperature(self, state: Primitive) -> f64;
+    /// Specific heat at constant pressure in J/(kg K).
+    fn cp(self) -> f64;
+    /// Acoustic wave speed in m/s.
+    fn sound_speed(self, state: Primitive) -> f64;
+    /// Dynamic viscosity in Pa s.
+    fn viscosity(self, state: Primitive) -> f64;
+    /// Thermal conductivity in W/(m K).
+    fn conductivity(self, state: Primitive) -> f64;
+    /// Converts primitive variables to conservative densities.
+    fn conservative(self, state: Primitive) -> Conserved;
+    /// Recovers primitive variables, rejecting nonphysical states.
+    fn primitive(self, state: Conserved, cell: usize) -> Result<Primitive, CfdError>;
+}
+
 /// Calorically perfect gas with constant molecular transport coefficients.
 #[derive(Debug, Clone, Copy, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -93,6 +114,40 @@ impl IdealGas {
             velocity,
             pressure,
         })
+    }
+}
+
+impl GasModel for IdealGas {
+    fn validate(self) -> Result<(), CfdError> {
+        IdealGas::validate(self)
+    }
+
+    fn temperature(self, state: Primitive) -> f64 {
+        IdealGas::temperature(self, state)
+    }
+
+    fn cp(self) -> f64 {
+        IdealGas::cp(self)
+    }
+
+    fn sound_speed(self, state: Primitive) -> f64 {
+        IdealGas::sound_speed(self, state)
+    }
+
+    fn viscosity(self, _state: Primitive) -> f64 {
+        self.viscosity
+    }
+
+    fn conductivity(self, _state: Primitive) -> f64 {
+        self.conductivity
+    }
+
+    fn conservative(self, state: Primitive) -> Conserved {
+        IdealGas::conservative(self, state)
+    }
+
+    fn primitive(self, state: Conserved, cell: usize) -> Result<Primitive, CfdError> {
+        IdealGas::primitive(self, state, cell)
     }
 }
 

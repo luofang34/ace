@@ -17,13 +17,15 @@ pub(super) fn flatten(mut gradient: Gradient, sensor: f64) -> Gradient {
     let pressure = gradient.raw[4];
     let square = dot(pressure, pressure);
     // Face fluxes and the cylindrical pressure source must use the same polynomial.
-    // Retain the physical face radius when suppressing the shock-normal slopes.
+    // Suppress shock-aligned slopes without rotating a steep boundary-layer
+    // normal gradient into an orthogonal tangential direction.
     if square > 0.0 {
         for slope in &mut gradient.limited {
-            *slope = sub(
-                *slope,
-                scale(pressure, sensor * dot(*slope, pressure) / square),
-            );
+            let slope_square = dot(*slope, *slope);
+            if slope_square > 0.0 {
+                let alignment = dot(*slope, pressure).powi(2) / (slope_square * square);
+                *slope = scale(*slope, 1.0 - sensor * alignment);
+            }
         }
     }
     gradient

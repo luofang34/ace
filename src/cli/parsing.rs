@@ -22,6 +22,17 @@ pub(super) fn command(matches: ArgMatches) -> Result<Command, Error> {
             scenario: required(args, "scenario")?,
             common: common(args)?,
         })),
+        "export" => Ok(Command::Export {
+            scenario: required(args, "scenario")?,
+            output_dir: required(args, "output-dir")?,
+            common: common(args)?,
+        }),
+        "cfd-route" => Ok(Command::CfdRoute {
+            problem: required(args, "problem")?,
+            bundle_dir: optional(args, "bundle-dir"),
+            run_native: args.get_flag("run-native"),
+            output: output(args)?,
+        }),
         "sheet" => Ok(Command::Sheet {
             scenario: required(args, "scenario")?,
             port: required(args, "port")?,
@@ -37,6 +48,7 @@ pub(super) fn command(matches: ArgMatches) -> Result<Command, Error> {
         "edit" => Ok(Command::Edit {
             scenario: required(args, "scenario")?,
             edits: optional(args, "edits"),
+            from_feedback: optional(args, "from-feedback"),
             expected_revision: optional(args, "expected-revision"),
             save_as: optional(args, "save-as"),
             common: common(args)?,

@@ -1,9 +1,9 @@
 use super::{Boundary, FlowOperator};
 use crate::{CfdError, Conserved};
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 
 /// Discrete energy budget over the full revolved domain, in watts.
-#[derive(Debug, Serialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct EnergyBalance {
     /// Outward energy flux through the solid wall, positive when heating it.
     pub wall_power: f64,
