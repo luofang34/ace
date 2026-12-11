@@ -1,0 +1,2034 @@
+{
+  "schema_version": 1,
+  "id": "n642sp",
+  "name": "Cessna 172S Skyhawk SP N642SP (s/n 172S8050)",
+  "domain": "fixed_wing",
+  "parameters": {
+    "wing.area": {
+      "unit": "m^2",
+      "source": {
+        "kind": "reference",
+        "reference": "Cessna 172S Information Manual 172SPHUS05 (original issue 8 July 1998, revision 5 2004), serials 172S8001 and on; N642SP is 172S8050; Section 1: wing area 174.0 sq ft",
+        "revision": "rev 5"
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 16.1651,
+        "unit": "m^2"
+      }
+    },
+    "wing.span": {
+      "unit": "m",
+      "source": {
+        "kind": "reference",
+        "reference": "Cessna 172S Information Manual 172SPHUS05 (original issue 8 July 1998, revision 5 2004), serials 172S8001 and on; N642SP is 172S8050; Section 1: wing span 36 ft 1 in",
+        "revision": "rev 5"
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 10.9982,
+        "unit": "m"
+      }
+    },
+    "wing.sweep": {
+      "unit": "deg",
+      "source": {
+        "kind": "estimated",
+        "reference": "Cessna 172S Information Manual 172SPHUS05 (original issue 8 July 1998, revision 5 2004), serials 172S8001 and on; N642SP is 172S8050; conceptual wing has no sweep; the C172 wing is unswept at the quarter chord",
+        "revision": "rev 5"
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 0.0,
+        "unit": "deg"
+      }
+    },
+    "weight.mtow": {
+      "unit": "kg",
+      "source": {
+        "kind": "reference",
+        "reference": "Cessna 172S Information Manual 172SPHUS05 (original issue 8 July 1998, revision 5 2004), serials 172S8001 and on; N642SP is 172S8050; Section 1: maximum takeoff weight 2,550 lb (normal category)",
+        "revision": "rev 5"
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 1156.66,
+        "unit": "kg"
+      }
+    },
+    "weight.oew": {
+      "unit": "kg",
+      "source": {
+        "kind": "reference",
+        "reference": "N642SP weight and balance record of 6 Feb 2026 (Blue Sky Aviation Association): basic empty 1697.42 lb at FS 40.26 with unusable fuel and full oil",
+        "revision": "2026-02-06"
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 769.94,
+        "unit": "kg"
+      }
+    },
+    "weight.maximum_payload": {
+      "unit": "kg",
+      "source": {
+        "kind": "derived",
+        "reference": "Cessna 172S Information Manual 172SPHUS05 (original issue 8 July 1998, revision 5 2004), serials 172S8001 and on; N642SP is 172S8050; maximum takeoff weight less N642SP basic empty weight; the C172S has no zero-fuel limit",
+        "revision": "rev 5"
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 386.72,
+        "unit": "kg"
+      }
+    },
+    "weight.maximum_fuel": {
+      "unit": "kg",
+      "source": {
+        "kind": "reference",
+        "reference": "Cessna 172S Information Manual 172SPHUS05 (original issue 8 July 1998, revision 5 2004), serials 172S8001 and on; N642SP is 172S8050; Section 1: 53 US gal usable at 6.0 lb/gal",
+        "revision": "rev 5"
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 144.24,
+        "unit": "kg"
+      }
+    },
+    "payload.mass": {
+      "unit": "kg",
+      "source": {
+        "kind": "derived",
+        "reference": "Cessna 172S Information Manual 172SPHUS05 (original issue 8 July 1998, revision 5 2004), serials 172S8001 and on; N642SP is 172S8050; loads the aircraft to the 2,550 lb of the POH performance charts with full usable fuel",
+        "revision": "rev 5"
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 242.48,
+        "unit": "kg"
+      }
+    },
+    "fuel.loaded": {
+      "unit": "kg",
+      "source": {
+        "kind": "reference",
+        "reference": "Cessna 172S Information Manual 172SPHUS05 (original issue 8 July 1998, revision 5 2004), serials 172S8001 and on; N642SP is 172S8050; full usable fuel",
+        "revision": "rev 5"
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 144.24,
+        "unit": "kg"
+      }
+    },
+    "aero.cd0": {
+      "unit": "1",
+      "source": {
+        "kind": "estimated",
+        "reference": "Simulate vehicles/c172/fdm/c172_class_reference.xml (luofang34/Simulate), drag polar fitted to POH Figures 5-6 and 5-8; 0.0295 with speed fairings plus 0.0018 for their removal; N642SP flies without them",
+        "revision": "42f1934"
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 0.0313,
+        "unit": "1"
+      }
+    },
+    "aero.oswald": {
+      "unit": "1",
+      "source": {
+        "kind": "estimated",
+        "reference": "Simulate vehicles/c172/fdm/c172_class_reference.xml (luofang34/Simulate), drag polar fitted to POH Figures 5-6 and 5-8; induced factor 0.0631 on aspect ratio 7.48",
+        "revision": "42f1934"
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 0.674,
+        "unit": "1"
+      }
+    },
+    "aero.cl_max": {
+      "unit": "1",
+      "source": {
+        "kind": "derived",
+        "reference": "Cessna 172S Information Manual 172SPHUS05 (original issue 8 July 1998, revision 5 2004), serials 172S8001 and on; N642SP is 172S8050; Figure 5-3: flaps-up stall 48 KIAS / 53 KCAS at 2,550 lb, sea-level density",
+        "revision": "rev 5"
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 1.541,
+        "unit": "1"
+      }
+    },
+    "engine.count": {
+      "unit": "1",
+      "source": {
+        "kind": "reference",
+        "reference": "Cessna 172S Information Manual 172SPHUS05 (original issue 8 July 1998, revision 5 2004), serials 172S8001 and on; N642SP is 172S8050; Section 1",
+        "revision": "rev 5"
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 1,
+        "unit": "1"
+      }
+    },
+    "engine.sizing_factor": {
+      "unit": "1",
+      "source": {
+        "kind": "user",
+        "reference": "examples/c172 mission definition",
+        "revision": null
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 1.0,
+        "unit": "1"
+      }
+    },
+    "engine.rated_power": {
+      "unit": "W",
+      "source": {
+        "kind": "reference",
+        "reference": "Cessna 172S Information Manual 172SPHUS05 (original issue 8 July 1998, revision 5 2004), serials 172S8001 and on; N642SP is 172S8050; Section 1: Lycoming IO-360-L2A, 180 BHP at 2,700 rpm",
+        "revision": "rev 5"
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 134226,
+        "unit": "W"
+      }
+    },
+    "engine.shaft_power": {
+      "unit": "W",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp",
+      "expression": {
+        "op": "multiply",
+        "left": {
+          "op": "multiply",
+          "left": {
+            "op": "reference",
+            "parameter": "engine.rated_power"
+          },
+          "right": {
+            "op": "reference",
+            "parameter": "engine.count"
+          }
+        },
+        "right": {
+          "op": "reference",
+          "parameter": "engine.sizing_factor"
+        }
+      }
+    },
+    "engine.bsfc": {
+      "unit": "kg/kWh",
+      "source": {
+        "kind": "derived",
+        "reference": "Cessna 172S Information Manual 172SPHUS05 (original issue 8 July 1998, revision 5 2004), serials 172S8001 and on; N642SP is 172S8050; Figure 5-8: mean of the standard-temperature cruise rows, fuel flow at 6.0 lb/gal over percent of 180 BHP (0.274 to 0.296)",
+        "revision": "rev 5"
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 0.2815,
+        "unit": "kg/kWh"
+      }
+    },
+    "engine.power_lapse_exponent": {
+      "unit": "1",
+      "source": {
+        "kind": "estimated",
+        "reference": "Cessna 172S Information Manual 172SPHUS05 (original issue 8 July 1998, revision 5 2004), serials 172S8001 and on; N642SP is 172S8050; naturally aspirated power taken proportional to density",
+        "revision": "rev 5"
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 1.0,
+        "unit": "1"
+      }
+    },
+    "propeller.efficiency": {
+      "unit": "1",
+      "source": {
+        "kind": "estimated",
+        "reference": "Cessna 172S Information Manual 172SPHUS05 (original issue 8 July 1998, revision 5 2004), serials 172S8001 and on; N642SP is 172S8050; representative cruise efficiency of a fixed-pitch two-blade propeller; no McCauley 1A170E data",
+        "revision": "rev 5"
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 0.8,
+        "unit": "1"
+      }
+    },
+    "economics.fuel_price": {
+      "unit": "USD/kg",
+      "source": {
+        "kind": "user",
+        "reference": "examples/c172 mission definition",
+        "revision": null
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 2.0,
+        "unit": "USD/kg"
+      }
+    },
+    "mission.maximum_step": {
+      "unit": "s",
+      "source": {
+        "kind": "user",
+        "reference": "examples/c172 mission definition",
+        "revision": null
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 60,
+        "unit": "s"
+      }
+    },
+    "phase.path.maximum_step": {
+      "unit": "s",
+      "source": {
+        "kind": "user",
+        "reference": "examples/c172 mission definition",
+        "revision": null
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 20,
+        "unit": "s"
+      }
+    },
+    "field.elevation": {
+      "unit": "m",
+      "source": {
+        "kind": "user",
+        "reference": "examples/c172 mission definition",
+        "revision": null
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 0.0,
+        "unit": "m"
+      }
+    },
+    "field.obstacle_height": {
+      "unit": "m",
+      "source": {
+        "kind": "user",
+        "reference": "examples/c172 mission definition",
+        "revision": null
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 15.24,
+        "unit": "m"
+      }
+    },
+    "field.braking_coefficient": {
+      "unit": "1",
+      "source": {
+        "kind": "user",
+        "reference": "examples/c172 mission definition",
+        "revision": null
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 0.3,
+        "unit": "1"
+      }
+    },
+    "field.runway_slope": {
+      "unit": "1",
+      "source": {
+        "kind": "user",
+        "reference": "examples/c172 mission definition",
+        "revision": null
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 0.0,
+        "unit": "1"
+      }
+    },
+    "field.headwind": {
+      "unit": "m/s",
+      "source": {
+        "kind": "user",
+        "reference": "examples/c172 mission definition",
+        "revision": null
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 0.0,
+        "unit": "m/s"
+      }
+    },
+    "phase.taxi.duration_input": {
+      "unit": "s",
+      "source": {
+        "kind": "user",
+        "reference": "examples/c172 mission definition",
+        "revision": null
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 600,
+        "unit": "s"
+      }
+    },
+    "phase.taxi.speed": {
+      "unit": "m/s",
+      "source": {
+        "kind": "user",
+        "reference": "examples/c172 mission definition",
+        "revision": null
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 0,
+        "unit": "m/s"
+      }
+    },
+    "phase.taxi.fuel_flow": {
+      "unit": "kg/s",
+      "source": {
+        "kind": "user",
+        "reference": "examples/c172 mission definition",
+        "revision": null
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 0.001295,
+        "unit": "kg/s"
+      }
+    },
+    "phase.taxi.cost_rate": {
+      "unit": "USD/s",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp",
+      "expression": {
+        "op": "multiply",
+        "left": {
+          "op": "reference",
+          "parameter": "phase.taxi.fuel_flow"
+        },
+        "right": {
+          "op": "reference",
+          "parameter": "economics.fuel_price"
+        }
+      }
+    },
+    "phase.takeoff.duration_input": {
+      "unit": "s",
+      "source": {
+        "kind": "user",
+        "reference": "examples/c172 mission definition",
+        "revision": null
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 120,
+        "unit": "s"
+      }
+    },
+    "phase.takeoff.speed": {
+      "unit": "m/s",
+      "source": {
+        "kind": "user",
+        "reference": "examples/c172 mission definition",
+        "revision": null
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 30,
+        "unit": "m/s"
+      }
+    },
+    "phase.takeoff.fuel_flow": {
+      "unit": "kg/s",
+      "source": {
+        "kind": "user",
+        "reference": "examples/c172 mission definition",
+        "revision": null
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 0.010794,
+        "unit": "kg/s"
+      }
+    },
+    "phase.takeoff.end_altitude": {
+      "unit": "m",
+      "source": {
+        "kind": "user",
+        "reference": "examples/c172 mission definition",
+        "revision": null
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 15.24,
+        "unit": "m"
+      }
+    },
+    "phase.takeoff.end_speed": {
+      "unit": "m/s",
+      "source": {
+        "kind": "user",
+        "reference": "examples/c172 mission definition",
+        "revision": null
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 33.4389,
+        "unit": "m/s"
+      }
+    },
+    "phase.cruise.altitude": {
+      "unit": "m",
+      "source": {
+        "kind": "reference",
+        "reference": "Cessna 172S Information Manual 172SPHUS05 (original issue 8 July 1998, revision 5 2004), serials 172S8001 and on; N642SP is 172S8050; Figure 5-8: 8,000 ft row",
+        "revision": "rev 5"
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 2438.4,
+        "unit": "m"
+      }
+    },
+    "phase.cruise.speed": {
+      "unit": "m/s",
+      "source": {
+        "kind": "reference",
+        "reference": "Cessna 172S Information Manual 172SPHUS05 (original issue 8 July 1998, revision 5 2004), serials 172S8001 and on; N642SP is 172S8050; Figure 5-8: 8,000 ft, 2,500 rpm, 61 % BHP, 112 KTAS",
+        "revision": "rev 5"
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 57.6178,
+        "unit": "m/s"
+      }
+    },
+    "phase.climb.path_distance": {
+      "unit": "m",
+      "source": {
+        "kind": "user",
+        "reference": "examples/c172 mission definition",
+        "revision": null
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 30000,
+        "unit": "m"
+      }
+    },
+    "phase.climb.speed": {
+      "unit": "m/s",
+      "source": {
+        "kind": "user",
+        "reference": "examples/c172 mission definition",
+        "revision": null
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 43.7277,
+        "unit": "m/s"
+      }
+    },
+    "phase.acceleration.path_distance": {
+      "unit": "m",
+      "source": {
+        "kind": "user",
+        "reference": "examples/c172 mission definition",
+        "revision": null
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 10000,
+        "unit": "m"
+      }
+    },
+    "phase.descent.target_altitude": {
+      "unit": "m",
+      "source": {
+        "kind": "user",
+        "reference": "examples/c172 mission definition",
+        "revision": null
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 457.2,
+        "unit": "m"
+      }
+    },
+    "phase.descent.speed": {
+      "unit": "m/s",
+      "source": {
+        "kind": "user",
+        "reference": "examples/c172 mission definition",
+        "revision": null
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 56.5888,
+        "unit": "m/s"
+      }
+    },
+    "phase.descent.path_distance": {
+      "unit": "m",
+      "source": {
+        "kind": "user",
+        "reference": "examples/c172 mission definition",
+        "revision": null
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 30000,
+        "unit": "m"
+      }
+    },
+    "phase.reserve.altitude": {
+      "unit": "m",
+      "source": {
+        "kind": "user",
+        "reference": "examples/c172 mission definition",
+        "revision": null
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 914.4,
+        "unit": "m"
+      }
+    },
+    "phase.reserve.speed": {
+      "unit": "m/s",
+      "source": {
+        "kind": "user",
+        "reference": "examples/c172 mission definition",
+        "revision": null
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 48.8722,
+        "unit": "m/s"
+      }
+    },
+    "phase.reserve.duration_input": {
+      "unit": "s",
+      "source": {
+        "kind": "user",
+        "reference": "examples/c172 mission definition",
+        "revision": null
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 2700,
+        "unit": "s"
+      }
+    },
+    "phase.taxi_in.duration_input": {
+      "unit": "s",
+      "source": {
+        "kind": "user",
+        "reference": "examples/c172 mission definition",
+        "revision": null
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 300,
+        "unit": "s"
+      }
+    },
+    "phase.taxi_in.fuel_flow": {
+      "unit": "kg/s",
+      "source": {
+        "kind": "user",
+        "reference": "examples/c172 mission definition",
+        "revision": null
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 0.001079,
+        "unit": "kg/s"
+      }
+    },
+    "phase.taxi_in.cost_rate": {
+      "unit": "USD/s",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp",
+      "expression": {
+        "op": "multiply",
+        "left": {
+          "op": "reference",
+          "parameter": "phase.taxi_in.fuel_flow"
+        },
+        "right": {
+          "op": "reference",
+          "parameter": "economics.fuel_price"
+        }
+      }
+    },
+    "mission.distance": {
+      "unit": "nmi",
+      "source": {
+        "kind": "user",
+        "reference": "examples/c172 mission definition",
+        "revision": null
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 350,
+        "unit": "nmi"
+      }
+    },
+    "phase.arrival.distance": {
+      "unit": "m",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp",
+      "expression": {
+        "op": "reference",
+        "parameter": "phase.descent.path_distance"
+      }
+    },
+    "phase.taxi.duration": {
+      "unit": "s",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    },
+    "phase.taxi_in.duration": {
+      "unit": "s",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    },
+    "phase.taxi.distance": {
+      "unit": "m",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    },
+    "phase.taxi_in.distance": {
+      "unit": "m",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    },
+    "phase.taxi.fuel_burn": {
+      "unit": "kg",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    },
+    "phase.taxi_in.fuel_burn": {
+      "unit": "kg",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    },
+    "phase.taxi.cost": {
+      "unit": "USD",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    },
+    "phase.taxi_in.cost": {
+      "unit": "USD",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    },
+    "mission.duration": {
+      "unit": "s",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    },
+    "mission.flown_distance": {
+      "unit": "m",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    },
+    "mission.block_fuel": {
+      "unit": "kg",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    },
+    "mission.reserve_fuel": {
+      "unit": "kg",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    },
+    "mission.remaining_fuel": {
+      "unit": "kg",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    },
+    "mission.final_mass": {
+      "unit": "kg",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    },
+    "mission.fuel_cost": {
+      "unit": "USD",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    },
+    "performance.stall_speed_clean": {
+      "unit": "m/s",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    },
+    "performance.stall_speed_landing": {
+      "unit": "m/s",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    },
+    "performance.best_glide_speed": {
+      "unit": "m/s",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    },
+    "performance.minimum_power_speed": {
+      "unit": "m/s",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    },
+    "performance.maximum_level_speed": {
+      "unit": "m/s",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    },
+    "performance.maximum_lift_to_drag": {
+      "unit": "1",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    },
+    "performance.service_ceiling": {
+      "unit": "m",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    },
+    "performance.absolute_ceiling": {
+      "unit": "m",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    },
+    "performance.takeoff_field_length": {
+      "unit": "m",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    },
+    "performance.landing_field_length": {
+      "unit": "m",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    },
+    "constraints.design_speed": {
+      "unit": "m/s",
+      "source": {
+        "kind": "reference",
+        "reference": "Cessna 172S Information Manual 172SPHUS05 (original issue 8 July 1998, revision 5 2004), serials 172S8001 and on; N642SP is 172S8050; Figure 5-8: 8,000 ft, 2,500 rpm cruise",
+        "revision": "rev 5"
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 57.6178,
+        "unit": "m/s"
+      }
+    },
+    "constraints.landing_stall_speed_limit": {
+      "unit": "kt",
+      "source": {
+        "kind": "user",
+        "reference": "examples/c172 mission definition",
+        "revision": null
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 50,
+        "unit": "kt"
+      }
+    },
+    "constraints.takeoff_distance_limit": {
+      "unit": "m",
+      "source": {
+        "kind": "user",
+        "reference": "examples/c172 mission definition",
+        "revision": null
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 600.0,
+        "unit": "m"
+      }
+    },
+    "constraints.wing_loading_minimum": {
+      "unit": "Pa",
+      "source": {
+        "kind": "user",
+        "reference": "examples/c172 mission definition",
+        "revision": null
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 300.0,
+        "unit": "Pa"
+      }
+    },
+    "constraints.wing_loading_maximum": {
+      "unit": "Pa",
+      "source": {
+        "kind": "user",
+        "reference": "examples/c172 mission definition",
+        "revision": null
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 9000.0,
+        "unit": "Pa"
+      }
+    },
+    "constraints.selected_wing_loading": {
+      "unit": "Pa",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    },
+    "constraints.stall_wing_loading_limit": {
+      "unit": "Pa",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    },
+    "constraints.installed_to_required_loading": {
+      "unit": "1",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    },
+    "constraints.stall_limit_to_selected_wing_loading": {
+      "unit": "1",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    },
+    "geometry.wing_aerodynamic_center": {
+      "unit": "m",
+      "source": {
+        "kind": "derived",
+        "reference": "Cessna 172S Information Manual 172SPHUS05 (original issue 8 July 1998, revision 5 2004), serials 172S8001 and on; N642SP is 172S8050; Figure 6-1: quarter of the 58.80 in MAC aft of LEMAC FS 25.90; stations from the POH datum",
+        "revision": "rev 5"
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 1.0312,
+        "unit": "m"
+      }
+    },
+    "geometry.tail_aerodynamic_center": {
+      "unit": "m",
+      "source": {
+        "kind": "estimated",
+        "reference": "Simulate vehicles/c172/fdm/c172_class_reference.xml (luofang34/Simulate), drag polar fitted to POH Figures 5-6 and 5-8; horizontal tail arm 15.7 ft of the JSBSim c172p model",
+        "revision": "42f1934"
+      },
+      "owner": "n642sp",
+      "value": {
+        "value": 5.8166,
+        "unit": "m"
+      }
+    },
+    "loading.mass": {
+      "unit": "kg",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    },
+    "loading.cg_x": {
+      "unit": "m",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    },
+    "loading.cg_y": {
+      "unit": "m",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    },
+    "loading.cg_z": {
+      "unit": "m",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    },
+    "loading.minimum_cg_x": {
+      "unit": "m",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    },
+    "loading.maximum_cg_x": {
+      "unit": "m",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    },
+    "cruise_point.mach": {
+      "unit": "1",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    },
+    "cruise_point.stall_speed": {
+      "unit": "m/s",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    },
+    "cruise_point.lift_coefficient": {
+      "unit": "1",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    },
+    "cruise_point.drag_coefficient": {
+      "unit": "1",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    },
+    "cruise_point.lift_to_drag": {
+      "unit": "1",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    },
+    "cruise_point.thrust_required": {
+      "unit": "N",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    },
+    "cruise_point.power_required": {
+      "unit": "W",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    },
+    "cruise_point.excess_thrust": {
+      "unit": "N",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    },
+    "cruise_point.excess_power": {
+      "unit": "W",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    },
+    "cruise_point.rate_of_climb": {
+      "unit": "m/s",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    },
+    "cruise_point.climb_gradient": {
+      "unit": "1",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    },
+    "cruise_point.fuel_flow_required": {
+      "unit": "kg/s",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    },
+    "cruise_point.fuel_flow_maximum_power": {
+      "unit": "kg/s",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    },
+    "cruise_point.trim_wing_lift_fraction": {
+      "unit": "1",
+      "source": {
+        "kind": "derived",
+        "reference": "computed by the vehicle's analyses",
+        "revision": null
+      },
+      "owner": "n642sp"
+    }
+  },
+  "analyses": {
+    "taxi_out": {
+      "plugin": "vehicle.constant_rate_phase",
+      "version": "1",
+      "inputs": {
+        "duration": "phase.taxi.duration_input",
+        "speed": "phase.taxi.speed",
+        "fuel_flow": "phase.taxi.fuel_flow",
+        "cost_rate": "phase.taxi.cost_rate"
+      },
+      "outputs": {
+        "duration": "phase.taxi.duration",
+        "distance": "phase.taxi.distance",
+        "fuel_burn": "phase.taxi.fuel_burn",
+        "cost": "phase.taxi.cost"
+      }
+    },
+    "taxi_in": {
+      "plugin": "vehicle.constant_rate_phase",
+      "version": "1",
+      "inputs": {
+        "duration": "phase.taxi_in.duration_input",
+        "speed": "phase.taxi.speed",
+        "fuel_flow": "phase.taxi_in.fuel_flow",
+        "cost_rate": "phase.taxi_in.cost_rate"
+      },
+      "outputs": {
+        "duration": "phase.taxi_in.duration",
+        "distance": "phase.taxi_in.distance",
+        "fuel_burn": "phase.taxi_in.fuel_burn",
+        "cost": "phase.taxi_in.cost"
+      }
+    },
+    "takeoff": {
+      "plugin": "aircraft.ground_estimate_phase",
+      "version": "1",
+      "mode": "phase",
+      "inputs": {
+        "fuel_flow": "phase.takeoff.fuel_flow",
+        "fuel_price": "economics.fuel_price"
+      },
+      "outputs": {}
+    },
+    "climb": {
+      "plugin": "aircraft.propeller_energy_path_phase",
+      "version": "1",
+      "mode": "phase",
+      "inputs": {
+        "area": "wing.area",
+        "span": "wing.span",
+        "cd0": "aero.cd0",
+        "oswald": "aero.oswald",
+        "cl_max": "aero.cl_max",
+        "shaft_power": "engine.shaft_power",
+        "propeller_efficiency": "propeller.efficiency",
+        "bsfc": "engine.bsfc",
+        "power_lapse_exponent": "engine.power_lapse_exponent",
+        "fuel_price": "economics.fuel_price",
+        "maximum_step": "phase.path.maximum_step"
+      },
+      "outputs": {}
+    },
+    "cruise": {
+      "plugin": "aircraft.propeller_route_cruise_phase",
+      "version": "1",
+      "mode": "phase",
+      "inputs": {
+        "area": "wing.area",
+        "span": "wing.span",
+        "cd0": "aero.cd0",
+        "oswald": "aero.oswald",
+        "cl_max": "aero.cl_max",
+        "shaft_power": "engine.shaft_power",
+        "propeller_efficiency": "propeller.efficiency",
+        "bsfc": "engine.bsfc",
+        "power_lapse_exponent": "engine.power_lapse_exponent",
+        "fuel_price": "economics.fuel_price",
+        "maximum_step": "mission.maximum_step"
+      },
+      "outputs": {}
+    },
+    "descent": {
+      "plugin": "aircraft.propeller_energy_path_phase",
+      "version": "1",
+      "mode": "phase",
+      "inputs": {
+        "area": "wing.area",
+        "span": "wing.span",
+        "cd0": "aero.cd0",
+        "oswald": "aero.oswald",
+        "cl_max": "aero.cl_max",
+        "shaft_power": "engine.shaft_power",
+        "propeller_efficiency": "propeller.efficiency",
+        "bsfc": "engine.bsfc",
+        "power_lapse_exponent": "engine.power_lapse_exponent",
+        "fuel_price": "economics.fuel_price",
+        "maximum_step": "phase.path.maximum_step"
+      },
+      "outputs": {}
+    },
+    "reserve": {
+      "plugin": "aircraft.propeller_level_flight_phase",
+      "version": "1",
+      "mode": "phase",
+      "inputs": {
+        "area": "wing.area",
+        "span": "wing.span",
+        "cd0": "aero.cd0",
+        "oswald": "aero.oswald",
+        "cl_max": "aero.cl_max",
+        "shaft_power": "engine.shaft_power",
+        "propeller_efficiency": "propeller.efficiency",
+        "bsfc": "engine.bsfc",
+        "power_lapse_exponent": "engine.power_lapse_exponent",
+        "fuel_price": "economics.fuel_price",
+        "maximum_step": "mission.maximum_step"
+      },
+      "outputs": {}
+    },
+    "mission": {
+      "plugin": "vehicle.mission_sequence",
+      "version": "1",
+      "inputs": {},
+      "outputs": {
+        "duration": "mission.duration",
+        "distance": "mission.flown_distance",
+        "block_fuel": "mission.block_fuel",
+        "reserve_fuel": "mission.reserve_fuel",
+        "remaining_fuel": "mission.remaining_fuel",
+        "final_mass": "mission.final_mass",
+        "cost": "mission.fuel_cost"
+      },
+      "resources": {
+        "missions": [
+          "normal_cruise"
+        ]
+      }
+    },
+    "performance": {
+      "plugin": "aircraft.performance_envelope",
+      "version": "1",
+      "inputs": {
+        "area": "wing.area",
+        "span": "wing.span",
+        "sweep": "wing.sweep",
+        "maximum_takeoff_mass": "weight.mtow",
+        "operating_empty_mass": "weight.oew",
+        "maximum_payload_mass": "weight.maximum_payload",
+        "maximum_fuel_mass": "weight.maximum_fuel",
+        "takeoff_mass": "weight.mtow",
+        "landing_mass": "weight.mtow",
+        "engine_count": "engine.count",
+        "sizing_factor": "engine.sizing_factor",
+        "field_elevation": "field.elevation",
+        "obstacle_height": "field.obstacle_height",
+        "braking_coefficient": "field.braking_coefficient",
+        "runway_slope": "field.runway_slope",
+        "headwind": "field.headwind"
+      },
+      "outputs": {
+        "stall_speed_clean": "performance.stall_speed_clean",
+        "stall_speed_landing": "performance.stall_speed_landing",
+        "best_glide_speed": "performance.best_glide_speed",
+        "minimum_power_speed": "performance.minimum_power_speed",
+        "maximum_level_speed": "performance.maximum_level_speed",
+        "maximum_lift_to_drag": "performance.maximum_lift_to_drag",
+        "service_ceiling": "performance.service_ceiling",
+        "absolute_ceiling": "performance.absolute_ceiling",
+        "takeoff_field_length": "performance.takeoff_field_length",
+        "landing_field_length": "performance.landing_field_length"
+      },
+      "resources": {
+        "catalog": [
+          "polars",
+          "limits",
+          "engine",
+          "propeller"
+        ]
+      }
+    },
+    "constraints": {
+      "plugin": "aircraft.constraint_diagram",
+      "version": "2",
+      "inputs": {
+        "area": "wing.area",
+        "span": "wing.span",
+        "sweep": "wing.sweep",
+        "maximum_takeoff_mass": "weight.mtow",
+        "operating_empty_mass": "weight.oew",
+        "maximum_payload_mass": "weight.maximum_payload",
+        "maximum_fuel_mass": "weight.maximum_fuel",
+        "takeoff_mass": "weight.mtow",
+        "landing_mass": "weight.mtow",
+        "engine_count": "engine.count",
+        "sizing_factor": "engine.sizing_factor",
+        "field_elevation": "field.elevation",
+        "obstacle_height": "field.obstacle_height",
+        "braking_coefficient": "field.braking_coefficient",
+        "runway_slope": "field.runway_slope",
+        "headwind": "field.headwind",
+        "design_speed": "constraints.design_speed",
+        "design_altitude": "phase.cruise.altitude",
+        "landing_stall_speed_limit": "constraints.landing_stall_speed_limit",
+        "takeoff_distance_limit": "constraints.takeoff_distance_limit",
+        "wing_loading_minimum": "constraints.wing_loading_minimum",
+        "wing_loading_maximum": "constraints.wing_loading_maximum"
+      },
+      "outputs": {
+        "selected_wing_loading": "constraints.selected_wing_loading",
+        "stall_wing_loading_limit": "constraints.stall_wing_loading_limit",
+        "installed_to_required_loading": "constraints.installed_to_required_loading",
+        "stall_limit_to_selected_wing_loading": "constraints.stall_limit_to_selected_wing_loading"
+      },
+      "resources": {
+        "catalog": [
+          "polars",
+          "limits",
+          "engine",
+          "propeller"
+        ]
+      }
+    },
+    "loading": {
+      "plugin": "vehicle.mass_properties",
+      "version": "1",
+      "inputs": {},
+      "outputs": {
+        "mass": "loading.mass",
+        "cg_x": "loading.cg_x",
+        "cg_y": "loading.cg_y",
+        "cg_z": "loading.cg_z",
+        "minimum_cg_x": "loading.minimum_cg_x",
+        "maximum_cg_x": "loading.maximum_cg_x"
+      },
+      "resources": {
+        "mass_items": [
+          "empty",
+          "payload",
+          "fuel"
+        ]
+      }
+    },
+    "cruise_point": {
+      "plugin": "aircraft.trimmed_operating_point",
+      "version": "1",
+      "inputs": {
+        "area": "wing.area",
+        "span": "wing.span",
+        "sweep": "wing.sweep",
+        "maximum_takeoff_mass": "weight.mtow",
+        "operating_empty_mass": "weight.oew",
+        "maximum_payload_mass": "weight.maximum_payload",
+        "maximum_fuel_mass": "weight.maximum_fuel",
+        "takeoff_mass": "weight.mtow",
+        "landing_mass": "weight.mtow",
+        "engine_count": "engine.count",
+        "sizing_factor": "engine.sizing_factor",
+        "field_elevation": "field.elevation",
+        "obstacle_height": "field.obstacle_height",
+        "braking_coefficient": "field.braking_coefficient",
+        "runway_slope": "field.runway_slope",
+        "headwind": "field.headwind",
+        "altitude": "phase.cruise.altitude",
+        "true_airspeed": "phase.cruise.speed",
+        "mass": "loading.mass",
+        "center_of_gravity": "loading.cg_x",
+        "wing_aerodynamic_center": "geometry.wing_aerodynamic_center",
+        "tail_aerodynamic_center": "geometry.tail_aerodynamic_center"
+      },
+      "outputs": {
+        "mach": "cruise_point.mach",
+        "stall_speed": "cruise_point.stall_speed",
+        "lift_coefficient": "cruise_point.lift_coefficient",
+        "drag_coefficient": "cruise_point.drag_coefficient",
+        "lift_to_drag": "cruise_point.lift_to_drag",
+        "thrust_required": "cruise_point.thrust_required",
+        "power_required": "cruise_point.power_required",
+        "excess_thrust": "cruise_point.excess_thrust",
+        "excess_power": "cruise_point.excess_power",
+        "rate_of_climb": "cruise_point.rate_of_climb",
+        "climb_gradient": "cruise_point.climb_gradient",
+        "fuel_flow_required": "cruise_point.fuel_flow_required",
+        "fuel_flow_maximum_power": "cruise_point.fuel_flow_maximum_power",
+        "trim_wing_lift_fraction": "cruise_point.trim_wing_lift_fraction"
+      },
+      "resources": {
+        "catalog": [
+          "polars",
+          "limits",
+          "engine",
+          "propeller"
+        ]
+      }
+    }
+  },
+  "requirements": {
+    "stall_speed_landing": {
+      "name": "Landing stall speed",
+      "metric": "performance.stall_speed_landing",
+      "relation": "le",
+      "target": {
+        "value": 50,
+        "unit": "kt"
+      },
+      "priority": "hard",
+      "source": {
+        "kind": "user",
+        "reference": "examples/c172/requirements.yaml"
+      }
+    },
+    "payload": {
+      "name": "Payload",
+      "metric": "payload.mass",
+      "relation": "ge",
+      "target": {
+        "value": 200,
+        "unit": "kg"
+      },
+      "priority": "hard",
+      "source": {
+        "kind": "user",
+        "reference": "examples/c172/requirements.yaml"
+      }
+    },
+    "range": {
+      "name": "Range",
+      "metric": "mission.flown_distance",
+      "relation": "ge",
+      "target": {
+        "value": 350,
+        "unit": "nmi"
+      },
+      "priority": "hard",
+      "source": {
+        "kind": "user",
+        "reference": "examples/c172/requirements.yaml"
+      }
+    },
+    "service_ceiling": {
+      "name": "Service ceiling",
+      "metric": "performance.service_ceiling",
+      "relation": "ge",
+      "target": {
+        "value": 13000,
+        "unit": "ft"
+      },
+      "priority": "soft",
+      "source": {
+        "kind": "user",
+        "reference": "examples/c172/requirements.yaml"
+      }
+    },
+    "remaining_fuel": {
+      "name": "Fuel remaining after reserve",
+      "metric": "mission.remaining_fuel",
+      "relation": "ge",
+      "target": {
+        "value": 0,
+        "unit": "kg"
+      },
+      "priority": "hard",
+      "source": {
+        "kind": "user",
+        "reference": "examples/c172/requirements.yaml"
+      }
+    },
+    "installed_loading": {
+      "name": "Installed loading covers cruise, climb and takeoff curves",
+      "metric": "constraints.installed_to_required_loading",
+      "relation": "ge",
+      "target": {
+        "value": 1,
+        "unit": "1"
+      },
+      "priority": "hard",
+      "source": {
+        "kind": "user",
+        "reference": "examples/c172/requirements.yaml"
+      }
+    },
+    "landing_wing_loading": {
+      "name": "Wing loading within the landing stall limit at MTOM",
+      "metric": "constraints.stall_limit_to_selected_wing_loading",
+      "relation": "ge",
+      "target": {
+        "value": 1,
+        "unit": "1"
+      },
+      "priority": "hard",
+      "source": {
+        "kind": "user",
+        "reference": "examples/c172/requirements.yaml"
+      }
+    },
+    "cruise_excess_power": {
+      "name": "Trimmed cruise held at takeoff mass",
+      "metric": "cruise_point.excess_power",
+      "relation": "ge",
+      "target": {
+        "value": 0,
+        "unit": "W"
+      },
+      "priority": "hard",
+      "source": {
+        "kind": "user",
+        "reference": "examples/c172/requirements.yaml"
+      }
+    }
+  },
+  "mass_items": {
+    "empty": {
+      "kind": "empty",
+      "mass": "weight.oew",
+      "cg": [
+        {
+          "value": 1.0226,
+          "unit": "m"
+        },
+        {
+          "value": 0,
+          "unit": "m"
+        },
+        {
+          "value": 0,
+          "unit": "m"
+        }
+      ],
+      "source": {
+        "kind": "reference",
+        "reference": "N642SP weight and balance record of 6 Feb 2026 (Blue Sky Aviation Association): basic empty 1697.42 lb at FS 40.26 with unusable fuel and full oil; stations from the POH datum",
+        "revision": "2026-02-06"
+      }
+    },
+    "payload": {
+      "kind": "payload",
+      "mass": "payload.mass",
+      "cg": [
+        {
+          "value": 1.2324,
+          "unit": "m"
+        },
+        {
+          "value": 0,
+          "unit": "m"
+        },
+        {
+          "value": 0,
+          "unit": "m"
+        }
+      ],
+      "source": {
+        "kind": "estimated",
+        "reference": "Cessna 172S Information Manual 172SPHUS05 (original issue 8 July 1998, revision 5 2004), serials 172S8001 and on; N642SP is 172S8050; Figure 6-3 front and rear seat arms, 340 lb front and 160 lb rear",
+        "revision": "rev 5"
+      }
+    },
+    "fuel": {
+      "kind": "fuel",
+      "mass": "fuel.loaded",
+      "cg": [
+        {
+          "value": 1.2192,
+          "unit": "m"
+        },
+        {
+          "value": 0,
+          "unit": "m"
+        },
+        {
+          "value": 0,
+          "unit": "m"
+        }
+      ],
+      "source": {
+        "kind": "reference",
+        "reference": "Cessna 172S Information Manual 172SPHUS05 (original issue 8 July 1998, revision 5 2004), serials 172S8001 and on; N642SP is 172S8050; Figure 6-3: usable fuel arm FS 48.0",
+        "revision": "rev 5"
+      },
+      "capacity": "weight.maximum_fuel"
+    }
+  },
+  "missions": {
+    "normal_cruise": {
+      "name": "C172-class normal cruise mission",
+      "stages": [
+        {
+          "id": "taxi_out",
+          "kind": "taxi",
+          "analysis": "taxi_out",
+          "fuel_sequence": [
+            "fuel"
+          ],
+          "reserve": false
+        },
+        {
+          "id": "takeoff",
+          "kind": "takeoff",
+          "analysis": "takeoff",
+          "fuel_sequence": [
+            "fuel"
+          ],
+          "reserve": false,
+          "inputs": {
+            "duration": "phase.takeoff.duration_input",
+            "mean_speed": "phase.takeoff.speed",
+            "target_altitude": "phase.takeoff.end_altitude",
+            "target_speed": "phase.takeoff.end_speed"
+          }
+        },
+        {
+          "id": "climb",
+          "kind": "climb",
+          "analysis": "climb",
+          "fuel_sequence": [
+            "fuel"
+          ],
+          "reserve": false,
+          "inputs": {
+            "target_altitude": "phase.cruise.altitude",
+            "target_speed": "phase.climb.speed",
+            "path_distance": "phase.climb.path_distance"
+          }
+        },
+        {
+          "id": "accelerate",
+          "kind": "climb",
+          "analysis": "climb",
+          "fuel_sequence": [
+            "fuel"
+          ],
+          "reserve": false,
+          "inputs": {
+            "target_altitude": "phase.cruise.altitude",
+            "target_speed": "phase.cruise.speed",
+            "path_distance": "phase.acceleration.path_distance"
+          }
+        },
+        {
+          "id": "cruise",
+          "kind": "cruise",
+          "analysis": "cruise",
+          "fuel_sequence": [
+            "fuel"
+          ],
+          "reserve": false,
+          "inputs": {
+            "route_distance": "mission.distance",
+            "arrival_distance": "phase.arrival.distance"
+          }
+        },
+        {
+          "id": "descent",
+          "kind": "descent",
+          "analysis": "descent",
+          "fuel_sequence": [
+            "fuel"
+          ],
+          "reserve": false,
+          "inputs": {
+            "target_altitude": "phase.descent.target_altitude",
+            "target_speed": "phase.descent.speed",
+            "path_distance": "phase.descent.path_distance"
+          }
+        },
+        {
+          "id": "taxi_in",
+          "kind": "taxi",
+          "analysis": "taxi_in",
+          "fuel_sequence": [
+            "fuel"
+          ],
+          "reserve": false
+        }
+      ],
+      "branches": {
+        "reserve": {
+          "from_stage": "descent",
+          "stages": [
+            {
+              "id": "reserve_climb",
+              "kind": "climb",
+              "analysis": "climb",
+              "fuel_sequence": [
+                "fuel"
+              ],
+              "reserve": true,
+              "inputs": {
+                "target_altitude": "phase.reserve.altitude",
+                "target_speed": "phase.reserve.speed",
+                "path_distance": "phase.climb.path_distance"
+              }
+            },
+            {
+              "id": "reserve",
+              "kind": "reserve",
+              "analysis": "reserve",
+              "fuel_sequence": [
+                "fuel"
+              ],
+              "reserve": true,
+              "inputs": {
+                "duration": "phase.reserve.duration_input"
+              }
+            }
+          ]
+        }
+      },
+      "conditions": {
+        "altitude": {
+          "value": 0,
+          "unit": "m"
+        },
+        "speed": {
+          "value": 0,
+          "unit": "m/s"
+        }
+      }
+    }
+  },
+  "catalog": {
+    "polars": {
+      "kind": "aerodynamic_polars",
+      "version": 1,
+      "source": {
+        "kind": "estimated",
+        "reference": "Simulate vehicles/c172/fdm/c172_class_reference.xml (luofang34/Simulate), drag polar fitted to POH Figures 5-6 and 5-8; flap drag from the same model; CLmax from POH Figure 5-3 stalls at 2,550 lb",
+        "revision": "42f1934"
+      },
+      "document": {
+        "model": "aero.parabolic_polar",
+        "clean": {
+          "cd0": 0.0313,
+          "additional_cd": 0.0,
+          "oswald_efficiency": 0.674,
+          "cl_max": 1.541
+        },
+        "takeoff": {
+          "cd0": 0.0403,
+          "oswald_efficiency": 0.674,
+          "cl_max": 1.732
+        },
+        "landing": {
+          "cd0": 0.0873,
+          "oswald_efficiency": 0.674,
+          "cl_max": 1.879
+        }
+      }
+    },
+    "limits": {
+      "kind": "operating_limits",
+      "version": 1,
+      "source": {
+        "kind": "reference",
+        "reference": "Cessna 172S Information Manual 172SPHUS05 (original issue 8 July 1998, revision 5 2004), serials 172S8001 and on; N642SP is 172S8050; Section 2: VNE 163 KIAS, +3.8/-1.52 g normal category",
+        "revision": "rev 5"
+      },
+      "document": {
+        "maximum_operating_speed": "163 kt",
+        "maximum_load_factor": 3.8,
+        "minimum_load_factor": -1.52
+      }
+    },
+    "engine": {
+      "kind": "piston_engine",
+      "version": 1,
+      "source": {
+        "kind": "reference",
+        "reference": "Cessna 172S Information Manual 172SPHUS05 (original issue 8 July 1998, revision 5 2004), serials 172S8001 and on; N642SP is 172S8050; Section 1 rating; BSFC from Figure 5-8; dry mass and lapse estimated",
+        "revision": "rev 5"
+      },
+      "document": {
+        "id": "engine.lycoming_io360_l2a",
+        "version": 1,
+        "type": "piston_engine",
+        "model": "propulsion.piston_prop_simple",
+        "metadata": {
+          "display_name": "Lycoming IO-360-L2A",
+          "source": "POH 172SPHUS05 Section 1 and Figure 5-8",
+          "confidence": "medium"
+        },
+        "parameters": {
+          "rated_power": "134.2 kW",
+          "rated_altitude": "0 ft",
+          "rated_speed": "2700 rpm",
+          "dry_mass": "135 kg",
+          "power_lapse": {
+            "model": "density_power",
+            "exponent": 1.0,
+            "minimum_power_fraction": 0.35
+          },
+          "bsfc": {
+            "takeoff": "0.290 kg/kWh",
+            "cruise": "0.2815 kg/kWh",
+            "economy": "0.296 kg/kWh"
+          },
+          "limits": {
+            "maximum_continuous_power_fraction": 0.85,
+            "takeoff_power_time_limit": "5 min",
+            "maximum_altitude": "18000 ft"
+          }
+        }
+      }
+    },
+    "propeller": {
+      "kind": "propeller",
+      "version": 1,
+      "source": {
+        "kind": "reference",
+        "reference": "Cessna 172S Information Manual 172SPHUS05 (original issue 8 July 1998, revision 5 2004), serials 172S8001 and on; N642SP is 172S8050; Section 1: McCauley 1A170E/JHA7660, two blades, 76 in; efficiencies estimated",
+        "revision": "rev 5"
+      },
+      "document": {
+        "id": "propeller.mccauley_1a170e_jha7660",
+        "version": 1,
+        "type": "propeller",
+        "model": "propulsion.propeller_efficiency_simple",
+        "metadata": {
+          "display_name": "McCauley 1A170E/JHA7660 fixed pitch",
+          "source": "POH 172SPHUS05 Section 1",
+          "confidence": "medium"
+        },
+        "parameters": {
+          "diameter": "1.9304 m",
+          "blade_count": 2,
+          "static_efficiency": 0.45,
+          "cruise_efficiency": 0.8,
+          "maximum_efficiency": 0.83,
+          "climb_installation_factor": 0.62,
+          "tip_mach_limit": 0.88
+        }
+      }
+    }
+  },
+  "operations": null,
+  "objectives": {
+    "minimize_fuel": {
+      "metric": "mission.block_fuel",
+      "direction": "min"
+    },
+    "minimize_takeoff_distance": {
+      "metric": "performance.takeoff_field_length",
+      "direction": "min"
+    }
+  },
+  "design_variables": [
+    {
+      "parameter": "wing.area",
+      "lower": {
+        "value": 14.5,
+        "unit": "m^2"
+      },
+      "upper": {
+        "value": 18.0,
+        "unit": "m^2"
+      }
+    },
+    {
+      "parameter": "wing.span",
+      "lower": {
+        "value": 10.0,
+        "unit": "m"
+      },
+      "upper": {
+        "value": 12.0,
+        "unit": "m"
+      }
+    },
+    {
+      "parameter": "engine.sizing_factor",
+      "lower": {
+        "value": 1.0,
+        "unit": "1"
+      },
+      "upper": {
+        "value": 1.4,
+        "unit": "1"
+      }
+    },
+    {
+      "parameter": "weight.maximum_fuel",
+      "lower": {
+        "value": 130,
+        "unit": "kg"
+      },
+      "upper": {
+        "value": 158,
+        "unit": "kg"
+      }
+    }
+  ]
+}
