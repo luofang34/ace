@@ -10,6 +10,19 @@ pub(super) fn command() -> Command {
         .subcommand(output(Command::new("validate").arg(path("path"))))
         .subcommand(common(Command::new("resolve").arg(path("scenario"))))
         .subcommand(common(Command::new("synthesize").arg(path("scenario"))))
+        .subcommand(common(
+            Command::new("export")
+                .about("Export a synthesized vehicle to a verified syspack directory")
+                .arg(path("scenario"))
+                .arg(optional_path("output-dir").required(true)),
+        ))
+        .subcommand(output(
+            Command::new("cfd-route")
+                .about("Classify flow regime and route or bundle free-software CFD solvers")
+                .arg(path("problem"))
+                .arg(optional_path("bundle-dir"))
+                .arg(flag("run-native")),
+        ))
         .subcommand(drawing())
         .subcommand(common(
             Command::new("study")
@@ -24,6 +37,7 @@ pub(super) fn command() -> Command {
                 .about("Apply typed edits and parameter assignments as one validated revision")
                 .arg(path("scenario"))
                 .arg(optional_path("edits"))
+                .arg(optional_path("from-feedback"))
                 .arg(
                     Arg::new("expected-revision")
                         .long("expected-revision")

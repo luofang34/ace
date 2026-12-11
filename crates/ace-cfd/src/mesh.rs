@@ -110,12 +110,35 @@ pub struct Mesh {
     pub(crate) cells: Vec<Cell>,
     pub(crate) faces: Vec<Face>,
     pub(crate) radius: f64,
+    pub(crate) radial_cells: usize,
+    pub(crate) angular_cells: usize,
+    pub(crate) curved: bool,
 }
 
 impl Mesh {
     /// Number of finite-volume cells.
     pub fn cell_count(&self) -> usize {
         self.cells.len()
+    }
+
+    /// Number of radial cell layers normal to the spherical wall.
+    pub fn radial_cells(&self) -> usize {
+        self.radial_cells
+    }
+
+    /// Number of angular cell sectors from stagnation axis to equator.
+    pub fn angular_cells(&self) -> usize {
+        self.angular_cells
+    }
+
+    /// Spherical body radius in m.
+    pub fn radius(&self) -> f64 {
+        self.radius
+    }
+
+    /// Whether the mesh uses exact curved polar quadrature and radial moments.
+    pub fn is_curved(&self) -> bool {
+        self.curved
     }
 
     /// Build a spherical forebody mesh. Cell order is angle-major, radius-minor.
@@ -169,6 +192,9 @@ impl Mesh {
             cells,
             faces: Vec::new(),
             radius: grid.radius,
+            radial_cells: nr,
+            angular_cells: nt,
+            curved: false,
         };
         mesh.radial_faces(grid, vertices);
         mesh.angular_faces(grid, vertices);
