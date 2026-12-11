@@ -1,7 +1,7 @@
-use ace_model::Quantity;
+use ace_model::{Direction, Quantity};
 use ace_study::{Candidate, Feasibility, StudyArchive};
 
-use crate::charts::spec::{AxisSpec, ChartSpec, SeriesSpec, SurfaceSpec};
+use crate::charts::spec::{Annotation, AxisSpec, ChartSpec, SeriesSpec, SurfaceSpec};
 use crate::domain::diagnostic::{AexError, AexResult};
 
 /// One evaluated candidate projected onto its studied inputs and one output.
@@ -31,7 +31,7 @@ pub(crate) fn study(archive: &StudyArchive, metric: &str) -> AexResult<ChartSpec
     if names.len() == 1 {
         line_chart(&rows, &names[0], metric, unit)
     } else {
-        surface_chart(&rows, &names, metric, unit)
+        surface_chart(archive, &rows, &names, metric, unit)
     }
 }
 
@@ -115,6 +115,7 @@ fn line_chart(rows: &[Row], name: &str, metric: &str, unit: String) -> AexResult
 }
 
 fn surface_chart(
+    archive: &StudyArchive,
     rows: &[Row],
     names: &[String],
     metric: &str,
@@ -142,7 +143,11 @@ fn surface_chart(
         feasible[index] = row.feasible;
         populated[index] = true;
     }
-    let contours = contour_levels(&values);
+    let contours = contour_levels(&values, &feasible);
+    let direction = metric_direction(archive, metric);
+    let annotations = optimal_annotation(rows, direction, &unit)
+        .into_iter()
+        .collect();
     Ok(ChartSpec {
         chart_type: "carpet".to_owned(),
         title: format!("Vehicle study: {metric}"),
@@ -164,7 +169,7 @@ fn surface_chart(
             contour_levels: contours,
         }),
         series: Vec::new(),
-        annotations: Vec::new(),
+        annotations,
         warnings: Vec::new(),
     })
 }
@@ -203,13 +208,49 @@ fn value_index(values: &[f64], target: f64) -> Option<usize> {
         .position(|value| value.to_bits() == target.to_bits())
 }
 
-fn contour_levels(values: &[f64]) -> Vec<f64> {
-    let minimum = values.iter().copied().fold(f64::INFINITY, f64::min);
-    let maximum = values.iter().copied().fold(f64::NEG_INFINITY, f64::max);
-    if (maximum - minimum).abs() <= f64::EPSILON {
+fn metric_direction(archive: &StudyArchive, metric: &str) -> Direction {
+    archive
+        .baseline
+        .objectives
+        .values()
+        .find(|objective| objective.metric == metric)
+        .map_or(Direction::Min, |objective| objective.direction)
+}
+
+fn optimal_annotation(rows: &[Row], direction: Direction, unit: &str) -> Option<Annotation> {
+    let best = rows
+        .iter()
+        .filter(|row| row.feasible && row.value.is_finite())
+        .min_by(|left, right| match direction {
+            Direction::Min => left.value.total_cmp(&right.value),
+            Direction::Max => right.value.total_cmp(&left.value),
+        })?;
+    let x = best.inputs.first()?.0;
+    let y = best.inputs.get(1)?.0;
+    Some(Annotation {
+        x,
+        y,
+        label: format!("feasible optimum ({:.1} {unit})", best.value),
+    })
+}
+
+fn contour_levels(values: &[f64], feasible: &[bool]) -> Vec<f64> {
+    let feasible_values: Vec<f64> = values
+        .iter()
+        .zip(feasible)
+        .filter_map(|(&value, &is_feasible)| (is_feasible && value.is_finite()).then_some(value))
+        .collect();
+    let pool = if feasible_values.len() >= 2 {
+        feasible_values.as_slice()
+    } else {
+        values
+    };
+    let minimum = pool.iter().copied().fold(f64::INFINITY, f64::min);
+    let maximum = pool.iter().copied().fold(f64::NEG_INFINITY, f64::max);
+    if !minimum.is_finite() || !maximum.is_finite() || (maximum - minimum).abs() <= f64::EPSILON {
         Vec::new()
     } else {
-        [0.25, 0.5, 0.75]
+        [0.15, 0.32, 0.50, 0.68, 0.85]
             .map(|fraction| minimum + fraction * (maximum - minimum))
             .to_vec()
     }

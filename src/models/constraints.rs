@@ -9,6 +9,8 @@ use crate::models::aerodynamics::coefficient_evaluation_at_mach;
 use crate::models::atmosphere::scenario_atmosphere;
 use crate::models::propulsion::{self, OperatingMode, PropulsionQuery};
 
+pub(crate) mod corner;
+
 /// Design point and requirement values the diagram is drawn against.
 #[derive(Debug, Clone, Copy)]
 pub(crate) struct ConstraintTargets {
