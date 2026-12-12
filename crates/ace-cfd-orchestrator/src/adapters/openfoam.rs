@@ -11,15 +11,36 @@ pub(super) fn write_case_bundle(
     output_dir: &Path,
 ) -> Result<(Vec<String>, String), OrchestratorError> {
     let f = &spec.freestream;
-    let application = if spec.physics.unsteady || spec.physics.fsi_coupled {
+    let is_detonation = spec.physics.reactive_detonation
+        || matches!(
+            spec.geometry,
+            crate::GeometrySpec::AnnularRde2DUnwrapped { .. }
+                | crate::GeometrySpec::AnnularRde3D { .. }
+                | crate::GeometrySpec::InletIsolatorRdeCoupled { .. }
+        );
+    let application = if is_detonation {
+        "detonationFoam"
+    } else if spec.physics.unsteady || spec.physics.fsi_coupled {
         "pimpleFoam"
     } else if regime.compressible {
         "rhoCentralFoam"
     } else {
         "simpleFoam"
     };
-    let end_time = if spec.physics.unsteady { "1.0" } else { "1000" };
-    let delta_t = if spec.physics.unsteady { "1e-4" } else { "1" };
+    let end_time = if is_detonation {
+        "2.0e-3"
+    } else if spec.physics.unsteady {
+        "1.0"
+    } else {
+        "1000"
+    };
+    let delta_t = if is_detonation {
+        "1e-7"
+    } else if spec.physics.unsteady {
+        "1e-4"
+    } else {
+        "1"
+    };
     let control_dict = format!(
         "FoamFile {{ version 2.0; format ascii; class dictionary; object controlDict; }}\n\
          application {application};\n\
@@ -99,6 +120,28 @@ pub(super) fn write_case_bundle(
 </precice-configuration>\n";
         write_text_file(&output_dir.join("precice-config.xml"), precice)?;
         files.push("precice-config.xml".into());
+    }
+    if is_detonation {
+        let chem = "FoamFile { version 2.0; format ascii; class dictionary; object chemistryProperties; }\n\
+             chemistryType { solver ode; method seulex; }\n\
+             chemistry on;\n\
+             loadBalancing on;\n";
+        let amr = "FoamFile { version 2.0; format ascii; class dictionary; object dynamicMeshDict; }\n\
+             dynamicFvMesh dynamicRefineFvMesh;\n\
+             refineInterval 2;\n\
+             field p;\n\
+             maxRefinement 3;\n";
+        let thermo = "FoamFile { version 2.0; format ascii; class dictionary; object thermophysicalProperties; }\n\
+             thermoType { type hePsiThermo; mixture reactingMixture; transport sutherland; thermo janaf; equationOfState perfectGas; specie specie; energy sensibleEnthalpy; }\n";
+        write_text_file(&output_dir.join("constant/chemistryProperties"), chem)?;
+        write_text_file(&output_dir.join("constant/dynamicMeshDict"), amr)?;
+        write_text_file(
+            &output_dir.join("constant/thermophysicalProperties"),
+            thermo,
+        )?;
+        files.push("constant/chemistryProperties".into());
+        files.push("constant/dynamicMeshDict".into());
+        files.push("constant/thermophysicalProperties".into());
     }
     Ok((files, format!("{application} -case . && foamToVTK")))
 }

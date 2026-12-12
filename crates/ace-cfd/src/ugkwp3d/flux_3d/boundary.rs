@@ -223,6 +223,67 @@ pub(crate) fn boundary_wave_flux(
             }
             flux
         }
+        FaceBoundary3D::SupersonicInlet {
+            density,
+            velocity,
+            pressure,
+        } => {
+            let mut p_in = freestream;
+            p_in.density = density.max(1.0e-12);
+            p_in.velocity = velocity;
+            p_in.pressure = pressure.max(1.0);
+            p_in.temperature_tr = (p_in.pressure / (p_in.density * gas.gas_constant())).max(50.0);
+            p_in.temperature_v = p_in.temperature_tr;
+            let pr = to_local_prim(p_in, n, t1, t2);
+            let lam_r = 0.5 * pr.density / pr.pressure;
+            let k_rot = gas.rotational_dof();
+            let mr = moments_full(pr.velocity[0], lam_r);
+            let fr = half_flux_3d(pr, lam_r, k_rot, mr, gas);
+            std::array::from_fn(|c| dt * fr[c])
+        }
+        FaceBoundary3D::SubsonicPressureOutlet { back_pressure_pa } => {
+            let mut p_out = prim_c;
+            p_out.pressure = back_pressure_pa.max(1.0);
+            p_out.density = (p_out.pressure
+                / (gas.gas_constant() * p_out.temperature_tr.max(50.0)))
+            .max(1.0e-12);
+            let pr = to_local_prim(p_out, n, t1, t2);
+            let fg = euler_flux_local(gas, pr);
+            std::array::from_fn(|c| dt * fg[c])
+        }
+        FaceBoundary3D::ChokedMicroInjector {
+            plenum_pressure_pa,
+            plenum_temperature_k,
+            area_ratio,
+            ..
+        } => {
+            if prim_c.pressure >= plenum_pressure_pa {
+                let p_eq = to_local_prim(prim_c, n, t1, t2);
+                let fg = euler_flux_local(
+                    gas,
+                    Primitive3D {
+                        velocity: [0.0, p_eq.velocity[1], p_eq.velocity[2]],
+                        ..p_eq
+                    },
+                );
+                [0.0, dt * fg[1], 0.0, 0.0, 0.0, 0.0]
+            } else {
+                let g = gas.gamma_tr(plenum_temperature_k);
+                let t_in = plenum_temperature_k * (2.0 / (g + 1.0));
+                let p_in = (plenum_pressure_pa * (2.0 / (g + 1.0)).powf(g / (g - 1.0)))
+                    .max(prim_c.pressure);
+                let u_n = (g * gas.gas_constant() * t_in).sqrt() * area_ratio.clamp(0.05, 1.0);
+                let inj = Primitive3D {
+                    density: p_in / (gas.gas_constant() * t_in),
+                    velocity: [-u_n, 0.0, 0.0],
+                    pressure: p_in,
+                    temperature_tr: t_in,
+                    temperature_v: t_in,
+                };
+                let fg = euler_flux_local(gas, inj);
+                std::array::from_fn(|c| dt * fg[c])
+            }
+        }
         FaceBoundary3D::Interior | FaceBoundary3D::Periodic { .. } => [0.0; 6],
     };
 

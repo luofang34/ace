@@ -96,6 +96,7 @@ pub(super) fn run_live(
         stagnation_heat_flux_w_m2: latest.map(|h| h.nose_heat_flux),
         integrated_heating_w: latest.map(|h| h.integrated_heating),
         max_wall_pressure_pa: Some(max_wall_pressure_pa),
+        ..UnifiedFlowSummary::default()
     };
     Ok((summary, vec![field_name, wall_name]))
 }

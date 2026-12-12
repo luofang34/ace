@@ -16,8 +16,8 @@ pub use adapters::execute_or_bundle;
 pub use error::OrchestratorError;
 pub use manifest::{CfdRunManifest, UnifiedFlowSummary, VtkFieldDataContract};
 pub use problem::{
-    FidelityTarget, FluidProblemSpec, FreestreamState, GasCompositionKind, GeometrySpec,
-    PhysicsFlags, WallThermalBoundary,
+    DetonationFuel, DetonationSpec, FidelityTarget, FluidProblemSpec, FreestreamState,
+    GasCompositionKind, GeometrySpec, PhysicsFlags, WallThermalBoundary,
 };
 pub use regime::{FlowRegimeClass, RegimeClassification, RegimeMetrics, classify};
 pub use router::{

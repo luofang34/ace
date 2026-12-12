@@ -39,6 +39,10 @@ pub struct SolutionAmrConfig {
     pub pressure_grad_weight: f64,
     /// Weight on continuous Mach-pressure shock sensor.
     pub shock_weight: f64,
+    /// Weight on normalized chemical heat-release rate (reactive detonation fronts).
+    pub heat_release_weight: f64,
+    /// Weight on species mass-fraction gradients (flame/detonation/contact fronts).
+    pub species_grad_weight: f64,
     /// Protect the geometry refinement band around immersed bodies from coarsening.
     pub protect_body_band: bool,
 }
@@ -56,6 +60,8 @@ impl Default for SolutionAmrConfig {
             density_grad_weight: 1.0,
             pressure_grad_weight: 0.5,
             shock_weight: 1.0,
+            heat_release_weight: 0.0,
+            species_grad_weight: 0.0,
             protect_body_band: true,
         }
     }

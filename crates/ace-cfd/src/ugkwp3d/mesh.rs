@@ -3,9 +3,12 @@ use std::collections::{BTreeSet, VecDeque};
 use rayon::prelude::*;
 use serde::{Deserialize, Serialize};
 
+mod annular;
 mod cartesian;
 mod stretched;
 mod wedge;
+
+pub use annular::{AnnularRdeMeshConfig, InletIsolatorRdeMeshConfig, UnwrappedRdeMeshConfig};
 
 /// Boundary condition attached to a 3D mesh face or outer box side.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
@@ -50,6 +53,31 @@ pub enum FaceBoundary3D {
         partner_face: usize,
         /// Periodic coordinate shift vector `x_partner - x_self` in metres.
         shift: [f64; 3],
+    },
+    /// Fixed supersonic inflow Dirichlet boundary.
+    SupersonicInlet {
+        /// Inflow static density in $\text{kg/m}^3$.
+        density: f64,
+        /// Inflow Cartesian velocity `[u, v, w]` in m/s.
+        velocity: [f64; 3],
+        /// Inflow static pressure in Pa.
+        pressure: f64,
+    },
+    /// Characteristic subsonic static backpressure outflow.
+    SubsonicPressureOutlet {
+        /// Prescribed static backpressure in Pa.
+        back_pressure_pa: f64,
+    },
+    /// Dynamic plenum micro-injector boundary (choked/subsonic inflow or shock-blocked cutoff).
+    ChokedMicroInjector {
+        /// Feed plenum total pressure in Pa.
+        plenum_pressure_pa: f64,
+        /// Feed plenum total temperature in K.
+        plenum_temperature_k: f64,
+        /// Effective orifice open area fraction `(0, 1]`.
+        area_ratio: f64,
+        /// Primary injected species index in `ReactiveMixture` (e.g. fuel/premix).
+        injection_species_index: usize,
     },
 }
 

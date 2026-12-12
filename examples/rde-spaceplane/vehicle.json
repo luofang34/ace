@@ -1,0 +1,408 @@
+{
+  "schema_version": 1,
+  "id": "rde_waverider_x1",
+  "name": "Mach 0-8 LH2/LOX RDE-RBCC Aerospace Plane",
+  "domain": "spaceplane",
+  "revision": 0,
+  "parameters": {
+    "flight.altitude": {
+      "unit": "m",
+      "value": { "value": 24000.0, "unit": "m" },
+      "expression": null,
+      "source": { "kind": "user", "reference": "SRD-CRUISE-CLIMB-24KM", "revision": null },
+      "owner": "mission",
+      "revision": 0
+    },
+    "flight.mach": {
+      "unit": "1",
+      "value": { "value": 4.8, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "user", "reference": "SRD-AIRBREATHING-POINT", "revision": null },
+      "owner": "mission",
+      "revision": 0
+    },
+    "flight.aoa": {
+      "unit": "deg",
+      "value": { "value": 2.0, "unit": "deg" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Nominal waverider ascent AoA", "revision": null },
+      "owner": "aerodynamics",
+      "revision": 0
+    },
+    "rde.mode_select": {
+      "unit": "1",
+      "value": { "value": 0.0, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "user", "reference": "Auto-scheduled RBCC mode", "revision": null },
+      "owner": "propulsion",
+      "revision": 0
+    },
+    "rde.equivalence_ratio": {
+      "unit": "1",
+      "value": { "value": 0.58, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Fuel-lean LH2 detonation operating schedule", "revision": null },
+      "owner": "propulsion",
+      "revision": 0
+    },
+    "rde.capture_area": {
+      "unit": "m^2",
+      "value": { "value": 2.8, "unit": "m^2" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Forebody mixed-compression cowl area per pod", "revision": null },
+      "owner": "propulsion",
+      "revision": 0
+    },
+    "rde.design_mach": {
+      "unit": "1",
+      "value": { "value": 5.5, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "On-shock forebody inlet design Mach", "revision": null },
+      "owner": "propulsion",
+      "revision": 0
+    },
+    "rde.min_start_mach": {
+      "unit": "1",
+      "value": { "value": 1.7, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Kantrowitz supersonic inlet self-start threshold", "revision": null },
+      "owner": "propulsion",
+      "revision": 0
+    },
+    "rde.isolator_l_over_h": {
+      "unit": "1",
+      "value": { "value": 12.5, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Waltrup-Billig isolator aspect ratio", "revision": null },
+      "owner": "propulsion",
+      "revision": 0
+    },
+    "rde.aoa_limit": {
+      "unit": "deg",
+      "value": { "value": 14.0, "unit": "deg" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Inlet distortion unstart AoA limit", "revision": null },
+      "owner": "propulsion",
+      "revision": 0
+    },
+    "rde.spillage_drag_coeff": {
+      "unit": "1",
+      "value": { "value": 0.42, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Subcritical cowl spillage loss coefficient", "revision": null },
+      "owner": "propulsion",
+      "revision": 0
+    },
+    "rde.annulus_area": {
+      "unit": "m^2",
+      "value": { "value": 0.55, "unit": "m^2" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Annular detonation channel cross-sectional area", "revision": null },
+      "owner": "propulsion",
+      "revision": 0
+    },
+    "rde.nozzle_area_ratio": {
+      "unit": "1",
+      "value": { "value": 6.5, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "SERN afterbody expansion area ratio", "revision": null },
+      "owner": "propulsion",
+      "revision": 0
+    },
+    "rde.eap_gain_coeff": {
+      "unit": "1",
+      "value": { "value": 0.45, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Kaemming-Paxson EAP gain baseline", "revision": null },
+      "owner": "propulsion",
+      "revision": 0
+    },
+    "rde.combustion_efficiency": {
+      "unit": "1",
+      "value": { "value": 0.94, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "H2-air annular detonation completeness", "revision": null },
+      "owner": "propulsion",
+      "revision": 0
+    },
+    "rde.isolator_unstart_factor": {
+      "unit": "1",
+      "value": { "value": 1.0, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "CFD-calibratable Waltrup-Billig margin factor", "revision": null },
+      "owner": "propulsion",
+      "revision": 0
+    },
+    "rde.wall_area": {
+      "unit": "m^2",
+      "value": { "value": 9.2, "unit": "m^2" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Regeneratively cooled chamber + SERN surface area", "revision": null },
+      "owner": "propulsion",
+      "revision": 0
+    },
+    "rde.wall_stanton": {
+      "unit": "1",
+      "value": { "value": 0.0026, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Bartz/Eckert detonation liner Stanton number", "revision": null },
+      "owner": "propulsion",
+      "revision": 0
+    },
+    "rde.ejector_rocket_thrust": {
+      "unit": "N",
+      "value": { "value": 520000.0, "unit": "N" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Embedded LH2/LOX ejector core sea-level thrust", "revision": null },
+      "owner": "propulsion",
+      "revision": 0
+    },
+    "rde.rocket_isp_vac": {
+      "unit": "s",
+      "value": { "value": 445.0, "unit": "s" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Closed-cycle LH2/LOX RDE rocket Isp (vacuum)", "revision": null },
+      "owner": "propulsion",
+      "revision": 0
+    },
+    "rde.rocket_isp_sl": {
+      "unit": "s",
+      "value": { "value": 380.0, "unit": "s" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Closed-cycle LH2/LOX RDE rocket Isp (sea level)", "revision": null },
+      "owner": "propulsion",
+      "revision": 0
+    },
+    "rde.rocket_o_f_ratio": {
+      "unit": "1",
+      "value": { "value": 6.0, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "LH2/LOX rocket-mode oxidizer-to-fuel ratio", "revision": null },
+      "owner": "propulsion",
+      "revision": 0
+    },
+    "rde.engine_count": {
+      "unit": "1",
+      "value": { "value": 2.0, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "user", "reference": "Twin underbody RBCC RDE modules", "revision": null },
+      "owner": "propulsion",
+      "revision": 0
+    },
+    "mass.structure_dry": {
+      "unit": "kg",
+      "value": { "value": 18500.0, "unit": "kg" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Hot-structure Ti-CMC + cryo tank dry mass", "revision": null },
+      "owner": "weights",
+      "revision": 0
+    },
+    "mass.payload": {
+      "unit": "kg",
+      "value": { "value": 1500.0, "unit": "kg" },
+      "expression": null,
+      "source": { "kind": "user", "reference": "SRD-PAYLOAD-1500KG", "revision": null },
+      "owner": "mission",
+      "revision": 0
+    },
+    "airframe.planform_area": {
+      "unit": "m^2",
+      "value": { "value": 110.0, "unit": "m^2" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Delta-waverider lifting-body reference area", "revision": null },
+      "owner": "aerodynamics",
+      "revision": 0
+    },
+    "aero.ascent_l_over_d": {
+      "unit": "1",
+      "value": { "value": 4.5, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Viscous-interaction hypersonic waverider L/D", "revision": null },
+      "owner": "aerodynamics",
+      "revision": 0
+    },
+    "ascent.ejector_cutoff_mach": {
+      "unit": "1",
+      "value": { "value": 3.6, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Transition from ejector-RDE to pure airbreathing RDE", "revision": null },
+      "owner": "mission",
+      "revision": 0
+    },
+    "ascent.rocket_transition_mach": {
+      "unit": "1",
+      "value": { "value": 6.5, "unit": "1" },
+      "expression": null,
+      "source": { "kind": "estimated", "reference": "Pull-up transition to closed-cycle rocket RDE", "revision": null },
+      "owner": "mission",
+      "revision": 0
+    },
+    "ascent.target_delta_v": {
+      "unit": "m/s",
+      "value": { "value": 6800.0, "unit": "m/s" },
+      "expression": null,
+      "source": { "kind": "user", "reference": "Suborbital/upper-stage-release ascent dV budget", "revision": null },
+      "owner": "mission",
+      "revision": 0
+    },
+    "rde.net_thrust": { "unit": "N", "value": null, "expression": null, "source": { "kind": "estimated", "reference": "propulsion.rde_rbcc output", "revision": null }, "owner": "propulsion", "revision": 0 },
+    "rde.specific_impulse": { "unit": "s", "value": null, "expression": null, "source": { "kind": "estimated", "reference": "propulsion.rde_rbcc output", "revision": null }, "owner": "propulsion", "revision": 0 },
+    "rde.fuel_flow": { "unit": "kg/s", "value": null, "expression": null, "source": { "kind": "estimated", "reference": "propulsion.rde_rbcc output", "revision": null }, "owner": "propulsion", "revision": 0 },
+    "rde.oxidizer_flow": { "unit": "kg/s", "value": null, "expression": null, "source": { "kind": "estimated", "reference": "propulsion.rde_rbcc output", "revision": null }, "owner": "propulsion", "revision": 0 },
+    "rde.eap_gain_ratio": { "unit": "1", "value": null, "expression": null, "source": { "kind": "estimated", "reference": "propulsion.rde_rbcc output", "revision": null }, "owner": "propulsion", "revision": 0 },
+    "rde.isolator_unstart_margin": { "unit": "1", "value": null, "expression": null, "source": { "kind": "estimated", "reference": "propulsion.rde_rbcc output", "revision": null }, "owner": "propulsion", "revision": 0 },
+    "rde.wall_heat_flux": { "unit": "W/m^2", "value": null, "expression": null, "source": { "kind": "estimated", "reference": "propulsion.rde_rbcc output", "revision": null }, "owner": "propulsion", "revision": 0 },
+    "rde.regen_cooling_ratio": { "unit": "1", "value": null, "expression": null, "source": { "kind": "estimated", "reference": "propulsion.rde_rbcc output", "revision": null }, "owner": "propulsion", "revision": 0 },
+    "rde.mode_code": { "unit": "1", "value": null, "expression": null, "source": { "kind": "estimated", "reference": "propulsion.rde_rbcc output", "revision": null }, "owner": "propulsion", "revision": 0 },
+    "ascent.gtow": { "unit": "kg", "value": null, "expression": null, "source": { "kind": "estimated", "reference": "mission.rde_spaceplane_ascent output", "revision": null }, "owner": "mission", "revision": 0 },
+    "ascent.lh2_mass": { "unit": "kg", "value": null, "expression": null, "source": { "kind": "estimated", "reference": "mission.rde_spaceplane_ascent output", "revision": null }, "owner": "mission", "revision": 0 },
+    "ascent.lox_mass": { "unit": "kg", "value": null, "expression": null, "source": { "kind": "estimated", "reference": "mission.rde_spaceplane_ascent output", "revision": null }, "owner": "mission", "revision": 0 },
+    "ascent.propellant_fraction": { "unit": "1", "value": null, "expression": null, "source": { "kind": "estimated", "reference": "mission.rde_spaceplane_ascent output", "revision": null }, "owner": "mission", "revision": 0 },
+    "ascent.min_isolator_unstart_margin": { "unit": "1", "value": null, "expression": null, "source": { "kind": "estimated", "reference": "mission.rde_spaceplane_ascent output", "revision": null }, "owner": "mission", "revision": 0 },
+    "ascent.max_regen_cooling_ratio": { "unit": "1", "value": null, "expression": null, "source": { "kind": "estimated", "reference": "mission.rde_spaceplane_ascent output", "revision": null }, "owner": "mission", "revision": 0 },
+    "ascent.effective_isp": { "unit": "s", "value": null, "expression": null, "source": { "kind": "estimated", "reference": "mission.rde_spaceplane_ascent output", "revision": null }, "owner": "mission", "revision": 0 },
+    "ascent.payload_margin": { "unit": "kg", "value": null, "expression": null, "source": { "kind": "estimated", "reference": "mission.rde_spaceplane_ascent output", "revision": null }, "owner": "mission", "revision": 0 },
+    "ascent.closure_feasible": { "unit": "1", "value": null, "expression": null, "source": { "kind": "estimated", "reference": "mission.rde_spaceplane_ascent output", "revision": null }, "owner": "mission", "revision": 0 }
+  },
+  "analyses": {
+    "rde_point": {
+      "plugin": "propulsion.rde_rbcc",
+      "version": "1",
+      "mode": "scalar",
+      "inputs": {
+        "altitude": "flight.altitude",
+        "mach": "flight.mach",
+        "angle_of_attack": "flight.aoa",
+        "mode_select": "rde.mode_select",
+        "equivalence_ratio": "rde.equivalence_ratio",
+        "capture_area": "rde.capture_area",
+        "design_mach": "rde.design_mach",
+        "min_start_mach": "rde.min_start_mach",
+        "isolator_l_over_h": "rde.isolator_l_over_h",
+        "aoa_limit": "rde.aoa_limit",
+        "spillage_drag_coeff": "rde.spillage_drag_coeff",
+        "annulus_area": "rde.annulus_area",
+        "nozzle_area_ratio": "rde.nozzle_area_ratio",
+        "eap_gain_coeff": "rde.eap_gain_coeff",
+        "combustion_efficiency": "rde.combustion_efficiency",
+        "isolator_unstart_factor": "rde.isolator_unstart_factor",
+        "wall_area": "rde.wall_area",
+        "wall_stanton": "rde.wall_stanton",
+        "ejector_rocket_thrust": "rde.ejector_rocket_thrust",
+        "rocket_isp_vac": "rde.rocket_isp_vac",
+        "rocket_isp_sl": "rde.rocket_isp_sl",
+        "rocket_o_f_ratio": "rde.rocket_o_f_ratio"
+      },
+      "outputs": {
+        "net_thrust": "rde.net_thrust",
+        "specific_impulse": "rde.specific_impulse",
+        "fuel_flow": "rde.fuel_flow",
+        "oxidizer_flow": "rde.oxidizer_flow",
+        "eap_gain_ratio": "rde.eap_gain_ratio",
+        "isolator_unstart_margin": "rde.isolator_unstart_margin",
+        "wall_heat_flux": "rde.wall_heat_flux",
+        "regen_cooling_ratio": "rde.regen_cooling_ratio",
+        "mode_code": "rde.mode_code"
+      }
+    },
+    "rde_ascent": {
+      "plugin": "mission.rde_spaceplane_ascent",
+      "version": "1",
+      "mode": "scalar",
+      "inputs": {
+        "capture_area": "rde.capture_area",
+        "design_mach": "rde.design_mach",
+        "min_start_mach": "rde.min_start_mach",
+        "isolator_l_over_h": "rde.isolator_l_over_h",
+        "aoa_limit": "rde.aoa_limit",
+        "spillage_drag_coeff": "rde.spillage_drag_coeff",
+        "annulus_area": "rde.annulus_area",
+        "nozzle_area_ratio": "rde.nozzle_area_ratio",
+        "eap_gain_coeff": "rde.eap_gain_coeff",
+        "combustion_efficiency": "rde.combustion_efficiency",
+        "isolator_unstart_factor": "rde.isolator_unstart_factor",
+        "wall_area": "rde.wall_area",
+        "wall_stanton": "rde.wall_stanton",
+        "ejector_rocket_thrust": "rde.ejector_rocket_thrust",
+        "rocket_isp_vac": "rde.rocket_isp_vac",
+        "rocket_isp_sl": "rde.rocket_isp_sl",
+        "rocket_o_f_ratio": "rde.rocket_o_f_ratio",
+        "equivalence_ratio": "rde.equivalence_ratio",
+        "structure_dry_mass": "mass.structure_dry",
+        "payload_mass": "mass.payload",
+        "planform_area": "airframe.planform_area",
+        "ascent_l_over_d": "aero.ascent_l_over_d",
+        "ejector_cutoff_mach": "ascent.ejector_cutoff_mach",
+        "rocket_transition_mach": "ascent.rocket_transition_mach",
+        "target_delta_v": "ascent.target_delta_v",
+        "engine_count": "rde.engine_count"
+      },
+      "outputs": {
+        "gtow": "ascent.gtow",
+        "lh2_mass": "ascent.lh2_mass",
+        "lox_mass": "ascent.lox_mass",
+        "propellant_fraction": "ascent.propellant_fraction",
+        "min_isolator_unstart_margin": "ascent.min_isolator_unstart_margin",
+        "max_regen_cooling_ratio": "ascent.max_regen_cooling_ratio",
+        "effective_ascent_isp": "ascent.effective_isp",
+        "payload_margin": "ascent.payload_margin",
+        "closure_feasible": "ascent.closure_feasible"
+      }
+    }
+  },
+  "closures": {},
+  "requirements": {
+    "ascent_closure_feasible": {
+      "name": "Closed RBCC ascent propellant and thermal feasibility",
+      "metric": "ascent.closure_feasible",
+      "relation": "ge",
+      "target": { "value": 0.5, "unit": "1" },
+      "priority": "hard",
+      "source": { "kind": "user", "reference": "SRD-RBCC-CLOSURE" }
+    },
+    "isolator_unstart_margin": {
+      "name": "Positive Waltrup-Billig isolator unstart margin at operating point",
+      "metric": "rde.isolator_unstart_margin",
+      "relation": "ge",
+      "target": { "value": 0.10, "unit": "1" },
+      "priority": "hard",
+      "source": { "kind": "user", "reference": "SRD-ISOLATOR-UNSTART" }
+    },
+    "regen_cooling_limit": {
+      "name": "LH2 regenerative cooling heat load within jacket capacity",
+      "metric": "rde.regen_cooling_ratio",
+      "relation": "le",
+      "target": { "value": 0.95, "unit": "1" },
+      "priority": "hard",
+      "source": { "kind": "user", "reference": "SRD-REGEN-COOLING" }
+    },
+    "payload_margin_positive": {
+      "name": "Positive orbital payload margin after propulsion sizing",
+      "metric": "ascent.payload_margin",
+      "relation": "ge",
+      "target": { "value": 0.0, "unit": "kg" },
+      "priority": "hard",
+      "source": { "kind": "user", "reference": "SRD-PAYLOAD-MARGIN" }
+    }
+  },
+  "objectives": {
+    "gtow": {
+      "metric": "ascent.gtow",
+      "direction": "min"
+    }
+  },
+  "design_variables": [
+    {
+      "parameter": "rde.isolator_l_over_h",
+      "lower": { "value": 8.5, "unit": "1" },
+      "upper": { "value": 13.5, "unit": "1" }
+    },
+    {
+      "parameter": "ascent.rocket_transition_mach",
+      "lower": { "value": 4.8, "unit": "1" },
+      "upper": { "value": 7.5, "unit": "1" }
+    }
+  ],
+  "geometry": {},
+  "operations": null
+}

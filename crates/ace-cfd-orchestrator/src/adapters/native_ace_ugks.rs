@@ -36,9 +36,14 @@ pub(super) fn run_live(
             max_level,
             two_temperature,
         ),
+        GeometrySpec::AnnularRde2DUnwrapped { .. }
+        | GeometrySpec::AnnularRde3D { .. }
+        | GeometrySpec::InletIsolatorRdeCoupled { .. } => {
+            super::native_rde::run_live_rde(spec, output_dir)
+        }
         _ => Err(OrchestratorError::InvalidProblem {
             field: "geometry",
-            detail: "native ace-ugks live execution supports Channel1D and OctreeBody3D".into(),
+            detail: "native ace-ugks live execution supports Channel1D, OctreeBody3D, and RDE/isolator geometries".into(),
         }),
     }
 }
@@ -128,6 +133,7 @@ fn run_live_channel_1d(
             stagnation_heat_flux_w_m2,
             integrated_heating_w: None,
             max_wall_pressure_pa: Some(max_wall_pressure_pa),
+            ..UnifiedFlowSummary::default()
         },
         vec![vtp_name],
     ))
@@ -269,6 +275,7 @@ fn run_live_octree_3d(
             stagnation_heat_flux_w_m2: Some(diag.peak_wall_heat_flux_w_m2),
             integrated_heating_w: Some(diag.integrated_heating_w),
             max_wall_pressure_pa: Some(diag.max_wall_pressure_pa),
+            ..UnifiedFlowSummary::default()
         },
         vec![vtu_name],
     ))

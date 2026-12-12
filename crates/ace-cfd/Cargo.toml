@@ -7,7 +7,7 @@ repository.workspace = true
 description = "Conservative compressible-flow and aerothermal research kernels"
 
 [dependencies]
-mbd-core = { git = "https://github.com/luofang34/mbd.git", rev = "fc0c7e7af6329b2f374816911f5aa7290c190bf0" }
+mbd-core = { git = "https://github.com/SokolySystems/mbd.git", rev = "1b90e113cbec0e6aa4ba8e436dcd860add59c4eb" }
 rayon = "1.11"
 thiserror.workspace = true
 serde.workspace = true

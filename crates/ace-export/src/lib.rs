@@ -16,6 +16,7 @@ mod design;
 mod error;
 mod jsbsim_xml;
 mod package;
+mod rde_spaceplane;
 
 pub use aerothermal::{
     CapsuleFreestream, CapsuleGeometry, capsule_dynamics_from_solution, capsule_params_from_wall,
@@ -26,3 +27,4 @@ pub use design::{
 pub use error::AceExportError;
 pub use jsbsim_xml::jsbsim_aircraft_xml;
 pub use package::{AceCompileOptions, compile_ace_vehicle_to_syspack, write_syspack_to_dir};
+pub use rde_spaceplane::{RdeSpaceplaneExportSpec, compile_rde_spaceplane_to_syspack};
