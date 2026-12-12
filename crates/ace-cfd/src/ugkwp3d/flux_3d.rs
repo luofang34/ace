@@ -9,9 +9,8 @@ use crate::ugks::shakhov::{MultiscaleWeights, moments_full, moments_half_neg, mo
 
 mod boundary;
 mod tangential;
-use boundary::{
-    BoundaryFaceGeom, boundary_wave_flux, half_flux_3d, local_basis, to_global, to_local,
-};
+pub(crate) use boundary::local_basis;
+use boundary::{BoundaryFaceGeom, boundary_wave_flux, half_flux_3d, to_global, to_local};
 use tangential::{contract_a_transverse, project_tangential_gradients};
 
 type FaceFluxItem = Result<(Conserved3D, Option<(usize, f64)>), CfdError>;

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "max_evaluations": 25,
+  "method": {
+    "kind": "grid",
+    "axes": {
+      "rde.isolator_l_over_h": {
+        "start": { "value": 8.5, "unit": "1" },
+        "stop": { "value": 13.5, "unit": "1" },
+        "count": 5
+      },
+      "ascent.rocket_transition_mach": {
+        "start": { "value": 4.8, "unit": "1" },
+        "stop": { "value": 7.2, "unit": "1" },
+        "count": 5
+      }
+    }
+  }
+}

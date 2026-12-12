@@ -36,6 +36,7 @@ fn routes_fruit_fly_flapping_fsi_to_openfoam_with_precice() {
             ..PhysicsFlags::default()
         },
         fidelity: FidelityTarget::Standard,
+        detonation: None,
     };
     let manifest = execute_or_bundle(&spec, tmp.path(), false).unwrap();
     assert_eq!(
@@ -63,6 +64,7 @@ fn routes_c172_cruise_and_transonic_wing_with_overlap() {
         wall: WallThermalBoundary::Adiabatic,
         physics: PhysicsFlags::default(),
         fidelity: FidelityTarget::Verification,
+        detonation: None,
     };
     let c172_manifest = execute_or_bundle(&c172, &tmp.path().join("c172"), false).unwrap();
     assert_eq!(
@@ -102,6 +104,7 @@ fn routes_c172_cruise_and_transonic_wing_with_overlap() {
         wall: WallThermalBoundary::Adiabatic,
         physics: PhysicsFlags::default(),
         fidelity: FidelityTarget::Standard,
+        detonation: None,
     };
     let trans_manifest = execute_or_bundle(&transonic, &tmp.path().join("trans"), false).unwrap();
     assert_eq!(
@@ -146,6 +149,7 @@ fn routes_hypersonic_reentry_and_executes_native_sphere_live() {
             ..PhysicsFlags::default()
         },
         fidelity: FidelityTarget::Verification,
+        detonation: None,
     };
     let shuttle_m = execute_or_bundle(&shuttle, &tmp.path().join("shuttle"), false).unwrap();
     assert_eq!(
@@ -184,6 +188,7 @@ fn routes_hypersonic_reentry_and_executes_native_sphere_live() {
         },
         physics: PhysicsFlags::default(),
         fidelity: FidelityTarget::Standard,
+        detonation: None,
     };
     let live_m = execute_or_bundle(&native_sphere, &tmp.path().join("sphere"), true).unwrap();
     assert_eq!(live_m.routing.primary, SolverBackendId::AceCfdNative);
@@ -224,6 +229,7 @@ fn routes_vleo_satellite_to_sparta_dsmc() {
             ..PhysicsFlags::default()
         },
         fidelity: FidelityTarget::Standard,
+        detonation: None,
     };
     let m = execute_or_bundle(&vleo, tmp.path(), false).unwrap();
     assert_eq!(m.regime.class, FlowRegimeClass::FreeMolecularVleo);
@@ -284,6 +290,7 @@ fn every_registered_backend_passes_strict_fsf_free_software_audit() {
         wall: WallThermalBoundary::Adiabatic,
         physics: PhysicsFlags::default(),
         fidelity: FidelityTarget::Standard,
+        detonation: None,
     };
     let manifest = execute_or_bundle(&wing, tmp.path(), false).unwrap();
     assert_eq!(manifest.routing.primary, SolverBackendId::Su2);
@@ -310,6 +317,7 @@ fn routes_and_executes_native_ugks_ugkwp_across_all_knudsen_regimes() {
         },
         physics: PhysicsFlags::default(),
         fidelity: FidelityTarget::Standard,
+        detonation: None,
     };
     let cont_manifest = execute_or_bundle(&cont_spec, cont_dir.path(), true).unwrap();
     assert_eq!(
@@ -363,6 +371,7 @@ fn routes_and_executes_native_ugks_ugkwp_across_all_knudsen_regimes() {
             },
             physics: PhysicsFlags::default(),
             fidelity: FidelityTarget::Standard,
+            detonation: None,
         };
         let rare_manifest = execute_or_bundle(&rare_spec, rare_dir.path(), true).unwrap();
         assert_eq!(
@@ -408,6 +417,7 @@ fn routes_and_executes_3d_octree_planetary_ugkwp_with_oracle_crosscheck() {
             ..PhysicsFlags::default()
         },
         fidelity: FidelityTarget::Verification,
+        detonation: None,
     };
     let mars_manifest = execute_or_bundle(&mars_spec, mars_dir.path(), true).unwrap();
     assert_eq!(
@@ -449,6 +459,7 @@ fn routes_and_executes_3d_octree_planetary_ugkwp_with_oracle_crosscheck() {
             ..PhysicsFlags::default()
         },
         fidelity: FidelityTarget::Verification,
+        detonation: None,
     };
     let vleo_manifest = execute_or_bundle(&vleo_spec, vleo_dir.path(), true).unwrap();
     assert_eq!(

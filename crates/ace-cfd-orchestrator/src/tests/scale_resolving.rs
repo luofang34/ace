@@ -17,6 +17,7 @@ fn unsteady_high_re_emits_scale_resolving_ddes_wmles_and_runs_native_amr() {
             ..PhysicsFlags::default()
         },
         fidelity: FidelityTarget::Verification,
+        detonation: None,
     };
     let manifest = execute_or_bundle(&octree_spec, &dir.path().join("native"), true).unwrap();
     assert!(manifest.summary.executed_live);

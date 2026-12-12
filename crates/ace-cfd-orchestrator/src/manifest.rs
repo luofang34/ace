@@ -51,6 +51,18 @@ pub struct UnifiedFlowSummary {
     pub integrated_heating_w: Option<f64>,
     /// Peak wall pressure in Pa.
     pub max_wall_pressure_pa: Option<f64>,
+    /// Exit-available stagnation pressure gain ratio ($p_{t,\text{out}} / p_{t,\text{in}}$).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub eap_gain_ratio: Option<f64>,
+    /// Estimated detonation wave propagation speed in m/s.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub detonation_wave_speed_m_s: Option<f64>,
+    /// Fraction of choked micro-injectors instantaneously blocked ($p_{\text{comb}} \ge p_{0,\text{inj}}$).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub blocked_injector_fraction: Option<f64>,
+    /// True if coupled isolator shock train reached the supersonic inlet lip (unstart).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub inlet_unstarted: Option<bool>,
 }
 
 /// Serializable manifest describing one classified/routed/executed CFD run.

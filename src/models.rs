@@ -9,6 +9,8 @@ pub(crate) mod mission;
 pub(crate) mod payload_range;
 pub(crate) mod performance;
 pub(crate) mod propulsion;
+pub mod rde_calibration;
+pub mod rde_spaceplane;
 pub(crate) mod supersonic_aero;
 pub(crate) mod supersonic_mission;
 pub(crate) mod validity;

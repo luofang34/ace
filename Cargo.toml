@@ -24,6 +24,9 @@ ace-drawing = { path = "crates/ace-drawing" }
 ace-cfd = { path = "crates/ace-cfd" }
 ace-cfd-orchestrator = { path = "crates/ace-cfd-orchestrator" }
 ace-export = { path = "crates/ace-export" }
+glam = { version = "0.33", default-features = false, features = ["f64", "libm"] }
+mbd-core = { git = "https://github.com/SokolySystems/mbd.git", rev = "1b90e113cbec0e6aa4ba8e436dcd860add59c4eb" }
+mbd-systems = { git = "https://github.com/SokolySystems/mbd.git", rev = "1b90e113cbec0e6aa4ba8e436dcd860add59c4eb" }
 resvg = { version = "0.45.1", default-features = false, features = ["text", "system-fonts"] }
 axum = { version = "0.8.9", default-features = false, features = ["http1", "json", "tokio"] }
 tokio-stream = { version = "0.1", features = ["sync"] }

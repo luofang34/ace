@@ -18,6 +18,8 @@ mod geometry;
 mod kernel;
 mod mission_fuel;
 mod performance;
+mod rde_ascent;
+mod rde_propulsion;
 mod vspaero;
 mod weight;
 
@@ -73,6 +75,8 @@ fn register_builtin_plugins(registry: &mut Registry) -> AexResult<()> {
     registry.register(Arc::new(component_weight::ComponentWeight::new()))?;
     registry.register(Arc::new(mission_fuel::BreguetMissionFuel::new()))?;
     registry.register(Arc::new(aerothermal::SphereForebody::new()))?;
+    registry.register(Arc::new(rde_propulsion::RdeRbccPropulsion::new()))?;
+    registry.register(Arc::new(rde_ascent::RdeSpaceplaneAscent::new()))?;
     for phase in flight_phases() {
         registry.register(Arc::new(phase))?;
     }

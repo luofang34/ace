@@ -148,6 +148,8 @@ A synthesis mission stage's `kind` is free text (for example `loiter` or `patrol
 - `aircraft.vspaero_propeller_route_cruise_phase`
 - `aircraft.vspaero_route_cruise_phase`
 - `aircraft.weight_closure`
+- `mission.rde_spaceplane_ascent`
+- `propulsion.rde_rbcc`
 - `vehicle.concept_geometry`
 - `vehicle.constant_rate_phase`
 - `vehicle.geometry_envelopes`

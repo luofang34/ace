@@ -1,9 +1,11 @@
 //! Overlapping free-software backend registry and smooth multi-regime routing.
 
 use serde::{Deserialize, Serialize};
-use std::process::Command;
 
 use crate::{FluidProblemSpec, GeometrySpec, OrchestratorError, RegimeClassification, classify};
+
+mod registry;
+pub use registry::detect_available_solvers;
 
 /// Supported free-software aerodynamic / aerothermal solver backends.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -93,6 +95,8 @@ pub struct ValidityBand {
     pub supports_channel_1d: bool,
     /// Supports general 3D/wing/capsule geometries.
     pub supports_general_geometry: bool,
+    /// Supports finite-rate reactive detonation and coupled inlet–isolator–RDE simulation.
+    pub supports_detonation: bool,
 }
 
 /// Metadata and availability for one registered free-software CFD solver.
@@ -133,210 +137,6 @@ pub struct RoutingDecision {
     pub compliance_notes: Vec<String>,
 }
 
-fn binary_on_path(names: &[&str]) -> bool {
-    names.iter().any(|name| {
-        Command::new("sh")
-            .args(["-c", &format!("command -v {name} >/dev/null 2>&1")])
-            .status()
-            .is_ok_and(|s| s.success())
-    })
-}
-
-fn free_oci_runtimes() -> Vec<String> {
-    vec!["podman".into(), "apptainer".into(), "lima".into()]
-}
-
-/// Probes host availability and returns descriptors for all 6 free-software CFD backends.
-pub fn detect_available_solvers() -> Vec<SolverDescriptor> {
-    vec![
-        SolverDescriptor {
-            id: SolverBackendId::AceCfdNative,
-            license: SolverLicense::Agpl3Only,
-            executable_names: vec!["aex".into()],
-            container_image: "local/ace-rs:latest".into(),
-            binary_available: true,
-            in_process: true,
-            validity: ValidityBand {
-                re_min: 1.0e2,
-                re_max: 2.0e6,
-                mach_min: 1.2,
-                mach_max: 25.0,
-                kn_min: 0.0,
-                kn_max: 1.0e-2,
-                supports_fsi: false,
-                supports_non_equilibrium: false,
-                supports_native_sphere: true,
-                supports_channel_1d: false,
-                supports_general_geometry: false,
-            },
-            compliance: FreeSoftwareCompliance {
-                fsf_free: true,
-                agpl3_compatible_via_gplv3: true,
-                forbidden_nonfree_components: Vec::new(),
-                free_build_requirements: vec![
-                    "Verified by crates/ace-cfd/benchmarks/dependency_guard.py".into(),
-                ],
-                preferred_oci_runtimes: free_oci_runtimes(),
-            },
-        },
-        SolverDescriptor {
-            id: SolverBackendId::AceUgksNative,
-            license: SolverLicense::Agpl3Only,
-            executable_names: vec!["aex".into()],
-            container_image: "local/ace-rs:latest".into(),
-            binary_available: true,
-            in_process: true,
-            validity: ValidityBand {
-                re_min: 0.0,
-                re_max: 1.0e9,
-                mach_min: 0.0,
-                mach_max: 30.0,
-                kn_min: 0.0,
-                kn_max: f64::INFINITY,
-                supports_fsi: false,
-                supports_non_equilibrium: true,
-                supports_native_sphere: false,
-                supports_channel_1d: true,
-                supports_general_geometry: false,
-            },
-            compliance: FreeSoftwareCompliance {
-                fsf_free: true,
-                agpl3_compatible_via_gplv3: true,
-                forbidden_nonfree_components: Vec::new(),
-                free_build_requirements: vec![
-                    "Pure-Rust AGPL-3.0 1D/3D Octree UGKWP multiscale kernel with mbd-core planetary chemistry".into(),
-                ],
-                preferred_oci_runtimes: free_oci_runtimes(),
-            },
-        },
-        SolverDescriptor {
-            id: SolverBackendId::OpenFoam,
-            license: SolverLicense::Gpl3OrLater,
-            executable_names: vec![
-                "simpleFoam".into(),
-                "pimpleFoam".into(),
-                "rhoCentralFoam".into(),
-            ],
-            container_image: "opencfd/openfoam-default:2406".into(),
-            binary_available: binary_on_path(&["simpleFoam", "pimpleFoam", "rhoCentralFoam"]),
-            in_process: false,
-            validity: ValidityBand {
-                re_min: 1.0,
-                re_max: 1.0e9,
-                mach_min: 0.0,
-                mach_max: 6.0,
-                kn_min: 0.0,
-                kn_max: 1.0e-2,
-                supports_fsi: true,
-                supports_non_equilibrium: false,
-                supports_native_sphere: false,
-                supports_channel_1d: false,
-                supports_general_geometry: true,
-            },
-            compliance: FreeSoftwareCompliance {
-                fsf_free: true,
-                agpl3_compatible_via_gplv3: true,
-                forbidden_nonfree_components: vec![
-                    "ParMETIS (optional non-free partitioner)".into(),
-                ],
-                free_build_requirements: vec![
-                    "Use Scotch (CeCILL-C) or KaHIP (MIT) mesh decomposition".into(),
-                ],
-                preferred_oci_runtimes: free_oci_runtimes(),
-            },
-        },
-        SolverDescriptor {
-            id: SolverBackendId::Su2,
-            license: SolverLicense::Lgpl21OrLater,
-            executable_names: vec!["SU2_CFD".into()],
-            container_image: "su2code/su2:8.1.0".into(),
-            binary_available: binary_on_path(&["SU2_CFD"]),
-            in_process: false,
-            validity: ValidityBand {
-                re_min: 1.0e2,
-                re_max: 1.0e9,
-                mach_min: 0.02,
-                mach_max: 25.0,
-                kn_min: 0.0,
-                kn_max: 1.0e-2,
-                supports_fsi: true,
-                supports_non_equilibrium: true,
-                supports_native_sphere: false,
-                supports_channel_1d: false,
-                supports_general_geometry: true,
-            },
-            compliance: FreeSoftwareCompliance {
-                fsf_free: true,
-                agpl3_compatible_via_gplv3: true,
-                forbidden_nonfree_components: vec![
-                    "ParMETIS (University of Minnesota non-free)".into(),
-                ],
-                free_build_requirements: vec![
-                    "Disable externals/parmetis; use METIS (Apache-2.0) or PT-Scotch (CeCILL-C)"
-                        .into(),
-                ],
-                preferred_oci_runtimes: free_oci_runtimes(),
-            },
-        },
-        SolverDescriptor {
-            id: SolverBackendId::Eilmer4,
-            license: SolverLicense::Gpl3,
-            executable_names: vec!["e4shared".into(), "e4-nk-shared".into()],
-            container_image: "uqgdtk/eilmer4:latest".into(),
-            binary_available: binary_on_path(&["e4shared", "e4-nk-shared"]),
-            in_process: false,
-            validity: ValidityBand {
-                re_min: 1.0e2,
-                re_max: 1.0e9,
-                mach_min: 0.5,
-                mach_max: 40.0,
-                kn_min: 0.0,
-                kn_max: 1.0e-2,
-                supports_fsi: false,
-                supports_non_equilibrium: true,
-                supports_native_sphere: false,
-                supports_channel_1d: false,
-                supports_general_geometry: true,
-            },
-            compliance: FreeSoftwareCompliance {
-                fsf_free: true,
-                agpl3_compatible_via_gplv3: true,
-                forbidden_nonfree_components: Vec::new(),
-                free_build_requirements: vec!["GPL-3.0 UQ GDTk toolchain".into()],
-                preferred_oci_runtimes: free_oci_runtimes(),
-            },
-        },
-        SolverDescriptor {
-            id: SolverBackendId::SpartaDsmc,
-            license: SolverLicense::Gpl2OrLater,
-            executable_names: vec!["spa_mpi".into(), "sparta".into()],
-            container_image: "sandialabs/sparta:latest".into(),
-            binary_available: binary_on_path(&["spa_mpi", "sparta"]),
-            in_process: false,
-            validity: ValidityBand {
-                re_min: 0.0,
-                re_max: 1.0e5,
-                mach_min: 0.0,
-                mach_max: 50.0,
-                kn_min: 1.0e-3,
-                kn_max: f64::INFINITY,
-                supports_fsi: false,
-                supports_non_equilibrium: true,
-                supports_native_sphere: false,
-                supports_channel_1d: false,
-                supports_general_geometry: true,
-            },
-            compliance: FreeSoftwareCompliance {
-                fsf_free: true,
-                agpl3_compatible_via_gplv3: true,
-                forbidden_nonfree_components: Vec::new(),
-                free_build_requirements: vec!["GPL-2.0-or-later Sandia SPARTA build".into()],
-                preferred_oci_runtimes: free_oci_runtimes(),
-            },
-        },
-    ]
-}
-
 fn covers(desc: &SolverDescriptor, spec: &FluidProblemSpec, regime: &RegimeClassification) -> bool {
     let v = desc.validity;
     let m = regime.metrics;
@@ -355,12 +155,18 @@ fn covers(desc: &SolverDescriptor, spec: &FluidProblemSpec, regime: &RegimeClass
     if spec.physics.non_equilibrium_chemistry && !v.supports_non_equilibrium {
         return false;
     }
+    if spec.physics.reactive_detonation && !v.supports_detonation {
+        return false;
+    }
     match spec.geometry {
         GeometrySpec::SphereForebody { .. } => {
             v.supports_native_sphere || v.supports_general_geometry
         }
         GeometrySpec::Channel1D { .. } => v.supports_channel_1d,
         GeometrySpec::OctreeBody3D { .. } => v.supports_channel_1d || v.supports_general_geometry,
+        GeometrySpec::AnnularRde2DUnwrapped { .. }
+        | GeometrySpec::AnnularRde3D { .. }
+        | GeometrySpec::InletIsolatorRdeCoupled { .. } => v.supports_detonation,
         _ => v.supports_general_geometry,
     }
 }
@@ -371,6 +177,12 @@ fn score_backend(
     regime: &RegimeClassification,
 ) -> i32 {
     let m = regime.metrics;
+    let is_rde_geom = matches!(
+        spec.geometry,
+        GeometrySpec::AnnularRde2DUnwrapped { .. }
+            | GeometrySpec::AnnularRde3D { .. }
+            | GeometrySpec::InletIsolatorRdeCoupled { .. }
+    );
     let mut score = 0;
     if desc.in_process {
         score += 40;
@@ -384,6 +196,9 @@ fn score_backend(
         {
             score += 60;
         }
+        SolverBackendId::AceUgksNative if is_rde_geom || spec.physics.reactive_detonation => {
+            score += 90;
+        }
         SolverBackendId::AceUgksNative
             if matches!(
                 spec.geometry,
@@ -391,6 +206,15 @@ fn score_backend(
             ) =>
         {
             score += 80;
+        }
+        SolverBackendId::Eilmer4
+            if matches!(spec.geometry, GeometrySpec::InletIsolatorRdeCoupled { .. })
+                || (spec.physics.reactive_detonation && m.mach >= 1.5) =>
+        {
+            score += 65;
+        }
+        SolverBackendId::OpenFoam if is_rde_geom || spec.physics.reactive_detonation => {
+            score += 60;
         }
         SolverBackendId::OpenFoam
             if m.mach < 0.35 || spec.physics.fsi_coupled || m.reynolds < 1.0e4 =>

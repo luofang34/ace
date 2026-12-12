@@ -3,6 +3,7 @@
 mod eilmer4;
 mod native_ace_cfd;
 mod native_ace_ugks;
+mod native_rde;
 mod openfoam;
 mod sparta;
 mod su2;

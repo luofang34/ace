@@ -95,6 +95,75 @@ pub enum GeometrySpec {
         /// Enable Park 2-T Landau-Teller vibrational non-equilibrium.
         two_temperature: bool,
     },
+    /// Unwrapped 2D periodic azimuthal–axial rotating detonation channel (`ace-cfd`).
+    #[serde(rename = "annular_rde_2d_unwrapped")]
+    AnnularRde2DUnwrapped {
+        /// Periodic annulus mean circumference $\pi D_m$ in metres.
+        circumference_m: f64,
+        /// Combustor axial length in metres.
+        axial_length_m: f64,
+        /// Azimuthal periodic cell count (`>= 8`).
+        azimuthal_cells: usize,
+        /// Axial cell count (`>= 4`).
+        axial_cells: usize,
+    },
+    /// Full 3D curvilinear annular rotating detonation combustor (`ace-cfd`).
+    #[serde(rename = "annular_rde_3d")]
+    AnnularRde3D {
+        /// Annulus inner hub radius in metres.
+        inner_radius_m: f64,
+        /// Annulus outer shroud radius in metres.
+        outer_radius_m: f64,
+        /// Axial combustor length in metres.
+        axial_length_m: f64,
+        /// Annular sector sweep angle in radians (`2*PI` for full annulus).
+        sector_angle_rad: f64,
+        /// Grid dimensions `[n_theta, n_radial, n_axial]`.
+        dims: [usize; 3],
+    },
+    /// Coupled supersonic inlet, constant-area isolator shock-train duct, and RDE combustor.
+    #[serde(rename = "inlet_isolator_rde_coupled")]
+    InletIsolatorRdeCoupled {
+        /// Isolator duct length in metres.
+        isolator_length_m: f64,
+        /// RDE combustor length in metres.
+        combustor_length_m: f64,
+        /// Duct / annulus channel height in metres.
+        channel_height_m: f64,
+        /// Axial cells across the isolator.
+        nx_isolator: usize,
+        /// Axial cells across the combustor.
+        nx_combustor: usize,
+        /// Transverse/radial cells across the channel.
+        ny_cells: usize,
+    },
+}
+
+/// Fuel selection for reactive rotating detonation and RBCC combustion.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum DetonationFuel {
+    /// Gaseous hydrogen $\text{H}_2$ (two-step CJ/ZND or 7-species Evans–Schexnayder).
+    Hydrogen,
+    /// Methane $\text{CH}_4$ (6-species skeletal / two-step).
+    Methane,
+}
+
+/// Operating conditions for rotating detonation combustor and choked micro-injectors.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+pub struct DetonationSpec {
+    /// Detonation fuel species.
+    pub fuel: DetonationFuel,
+    /// Fuel-air equivalence ratio $\phi$ (`> 0`).
+    pub equivalence_ratio: f64,
+    /// Injector feed manifold total pressure $p_{0,\text{inj}}$ in Pa.
+    pub plenum_pressure_pa: f64,
+    /// Injector feed manifold total temperature $T_{0,\text{inj}}$ in K.
+    pub plenum_temperature_k: f64,
+    /// Geometric injector throat-to-annulus area ratio `(0..=1]`.
+    pub injector_area_ratio: f64,
+    /// Downstream back-pressure in Pa.
+    pub back_pressure_pa: f64,
 }
 
 impl GeometrySpec {
@@ -111,6 +180,11 @@ impl GeometrySpec {
             } => reference_length_m,
             Self::BluntCapsule { diameter_m, .. } => diameter_m,
             Self::Channel1D { length_m, .. } => length_m,
+            Self::AnnularRde2DUnwrapped { axial_length_m, .. }
+            | Self::AnnularRde3D { axial_length_m, .. } => axial_length_m,
+            Self::InletIsolatorRdeCoupled {
+                channel_height_m, ..
+            } => channel_height_m,
         }
     }
 
@@ -118,6 +192,9 @@ impl GeometrySpec {
     pub fn unsteady_frequency_hz(&self) -> Option<f64> {
         match *self {
             Self::FlappingWing { frequency_hz, .. } => Some(frequency_hz),
+            Self::AnnularRde2DUnwrapped {
+                circumference_m, ..
+            } => Some(2_000.0 / circumference_m),
             _ => None,
         }
     }
@@ -178,6 +255,9 @@ pub struct PhysicsFlags {
     pub rarefied_dsmc: bool,
     /// Transient time-accurate integration.
     pub unsteady: bool,
+    /// Finite-rate multi-species detonation & choked-injector pressure gain combustion.
+    #[serde(default)]
+    pub reactive_detonation: bool,
 }
 
 /// Accuracy vs. cost preference.
@@ -210,6 +290,9 @@ pub struct FluidProblemSpec {
     /// Requested fidelity tier.
     #[serde(default)]
     pub fidelity: FidelityTarget,
+    /// Optional rotating detonation combustor / micro-injector operating point.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub detonation: Option<DetonationSpec>,
 }
 
 impl FluidProblemSpec {
@@ -251,6 +334,23 @@ impl FluidProblemSpec {
                 field: "freestream.gamma",
                 detail: "gamma must be > 1".into(),
             });
+        }
+        if let Some(det) = self.detonation {
+            let checks = [
+                ("detonation.equivalence_ratio", det.equivalence_ratio),
+                ("detonation.plenum_pressure_pa", det.plenum_pressure_pa),
+                ("detonation.plenum_temperature_k", det.plenum_temperature_k),
+                ("detonation.injector_area_ratio", det.injector_area_ratio),
+                ("detonation.back_pressure_pa", det.back_pressure_pa),
+            ];
+            for (field, val) in checks {
+                if !val.is_finite() || val <= 0.0 {
+                    return Err(OrchestratorError::InvalidProblem {
+                        field,
+                        detail: format!("must be finite and positive, got {val}"),
+                    });
+                }
+            }
         }
         Ok(())
     }
